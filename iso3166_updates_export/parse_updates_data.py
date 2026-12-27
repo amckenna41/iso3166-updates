@@ -106,7 +106,8 @@ def parse_updates_table(alpha2: str, iso3166_updates_table: list) -> pd.DataFram
     iso3166_df['Source'] = iso3166_df['Source'].apply(remove_extra_spacing)
 
     #set the issue date & link of newsletter sourced updates
-    iso3166_df = iso3166_df.apply(normalise_newsletter, axis=1)
+    #copy as pandas 3 can return read-only columns from a row-wise apply, which the .loc assignments below would fail on
+    iso3166_df = iso3166_df.apply(normalise_newsletter, axis=1).copy()
 
     #create a mask of rows where the "Change" column is == (TBD) as seen on several wiki pages
     tbd_change_mask = iso3166_df["Change"] == "(TBD)."

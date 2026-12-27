@@ -14,18 +14,40 @@ on:
         required: true
 
 jobs:
+  #a TestPyPI run can succeed without deploying (its deploy job skipped when the package didn't change, or for
+  #a pull request's test run), so check the deploy job itself succeeded; only follows a TestPyPI deploy of main,
+  #a manual TestPyPI run doesn't release to PyPI
+  testpypi_deployed:
+    name: Check TestPyPI deployed
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_branch == 'main' }}
+    permissions:
+      actions: read
+    outputs:
+      deployed: ${{ steps.check.outputs.deployed }}
+    steps:
+    - name: Check the TestPyPI deploy job's result
+      id: check
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        result=$(gh api "${{ github.event.workflow_run.jobs_url }}" --jq '[.jobs[] | select(.name | startswith("Deploy to TestPyPI")) | .conclusion] | first // "missing"')
+        echo "TestPyPI deploy job: $result"
+        echo "deployed=$([ "$result" = success ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   test_success:
     timeout-minutes: 10
     name: Deploy to PyPI 📦
     runs-on: ubuntu-latest         #platform: [ubuntu-latest, macos-latest, windows-latest]
-    #only follows a TestPyPI deploy of main, a manual TestPyPI run doesn't release to PyPI
-    if: ${{ (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.head_branch == 'main') || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'release') }}
+    needs: [testpypi_deployed]
+    #always() so a confirmed manual run still deploys when testpypi_deployed is skipped
+    if: ${{ always() && (needs.testpypi_deployed.outputs.deployed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'release')) }}
     #write access to push the release tag
     permissions:
       contents: write
     strategy:
       matrix:
-        python-version: [3.10]  #deploying using one Python version on 1 runner
+        python-version: ["3.10"]  #deploying using one Python version on 1 runner
     steps:
     #actions pinned to the commit SHA of their tag, so a retagged/moved
     #tag can't silently change what runs in CI
@@ -66,9 +88,9 @@ jobs:
   test_failure:
     name: Test workflow failure
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' }}
     steps:
-      - run: echo "Test workflow failure, package not deployed to PyPI server"
+      - run: echo "TestPyPI workflow ${{ github.event.workflow_run.conclusion }}, package not deployed to PyPI server"
 
   #redeploy Vercel API app once new version of iso3166-updates PyPI software deployed    
   vercel_redeploy:

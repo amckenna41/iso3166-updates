@@ -31,6 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New architecture diagram of the Cloud Run check-for-updates service, `gcp_architecture.svg`, replacing the outdated PNG
 - Test badge uses the `build_test.yml` workflow URL limited to `main`; the README and docs dataset counts and `stats()` examples match the current data
 - Docstrings of the new functions follow the package's docstring format
+- TestPyPI and PyPI deploys only run when the package (`iso3166_updates/` or `pyproject.toml`) changed since the last release tag; commits that only touch the export scripts, tests, docs or workflows are still tested by `build_test.yml` but not deployed
+- `gunicorn` 26.0.0 → 27.0.1 in the Cloud Run service (Dependabot #39)
+- Export `selenium` minimum 4.46.0 → 4.55.0 on Python 3.10+, which 4.55 requires; Python 3.9 keeps 4.46.0 (Dependabot #38)
 
 ### Fixed
 - Selenium export test is skipped instead of failing when the ISO website serves its bot check
@@ -67,6 +70,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Corrections for `VN` 2011 (former codes), `GN` 2007 (second edition note moved to the description) and `GB` 2010 (ISO wording); citation links moved to the Source use https (`VA`)
 - `tests/test_data_integrity.py` checks the dataset is in alphabetical order, has only paired straight quotes and that the CSV matches the JSON
 - Cloud Run script lost the wiki text of several updates (e.g. `GB`, `FR`, `NO`, `IQ`); its wiki parsing functions are now identical to the export package's, enforced by `tests/test_wiki_extraction.py`
+- A failed test run no longer releases to PyPI: the TestPyPI workflow now fails when the test workflow didn't succeed, and the PyPI workflow checks that the TestPyPI deploy job itself succeeded, not just that the TestPyPI run did (v1.9.0 was released after a failed test run)
+- Parsing failed under pandas 3 with `ValueError: assignment destination is read-only`; the frame is copied after the row-wise `apply` in `parse_updates_table` and the Cloud Run copy
+- Deploy workflows' `python-version: [3.10]` read by YAML as `3.1`
+- Python 3.9 tests failed to start: it is end of life and has no build for `ubuntu-latest` (now Ubuntu 26.04), so 3.9 is tested on `ubuntu-24.04` only; the test matrix no longer cancels every other job when one fails (`fail-fast: false`)
 
 ### Removed
 - Unused, outdated copy of `iso3166-3.json` in `iso3166_updates_export/`

@@ -11,15 +11,43 @@ on:
 
 #build and deploy to Test PyPI server if test workflow was successful or manual trigger was selected
 jobs:
+  #only a successful test run of a push to main can deploy, test runs of pull requests don't; and only if the
+  #packaged code (iso3166_updates/, incl. its data) or pyproject.toml changed since the last release tag (vX.Y.Z,
+  #pushed by deploy_pypi.yml), so commits that only touch the export scripts, tests, docs or workflows don't release
+  package_changes:
+    name: Check for package changes
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' }}
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        ref: ${{ github.event.workflow_run.head_sha }}
+        fetch-depth: 0     #full history and tags, to diff against the last release
+    - name: Compare package with the last release
+      id: diff
+      run: |
+        last_release=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
+        if [ -z "$last_release" ]; then
+          echo "No release tag found, deploying"; changed=true
+        elif git diff --quiet "$last_release" HEAD -- iso3166_updates pyproject.toml; then
+          echo "Package unchanged since $last_release, not deploying"; changed=false
+        else
+          echo "Package changed since $last_release:"; git diff --stat "$last_release" HEAD -- iso3166_updates pyproject.toml; changed=true
+        fi
+        echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
   test_success:
     timeout-minutes: 10
     name: Deploy to TestPyPI 📦
     runs-on: ubuntu-latest         # platform: [ubuntu-latest, macos-latest, windows-latest]
-    #only a successful test run of a push to main deploys, test runs of pull requests don't
-    if: ${{ (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') || github.event_name == 'workflow_dispatch' }}
+    needs: [package_changes]
+    #always() so a manual run still deploys when package_changes is skipped
+    if: ${{ always() && (needs.package_changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
     strategy:
       matrix:
-        python-version: [3.10]  #deploying using one Python version on 1 runner
+        python-version: ["3.10"]  #deploying using one Python version on 1 runner
     steps:
     #actions pinned to the commit SHA of their tag, like deploy_pypi.yml
     #build the commit that was tested, not whatever main is now
@@ -47,10 +75,13 @@ jobs:
         pip install -i https://test.pypi.org/simple/ iso3166_updates --upgrade
         echo "iso3166_updates successfully installed"
         
-  #test workflow was not successful so package not deployed to Test PyPI or PyPI
+  #test workflow was not successful so package not deployed to Test PyPI or PyPI; this job fails
+  #so the run's conclusion is failure, otherwise it would read as success and trigger deploy_pypi.yml
   test_failure:
     name: Test workflow failure
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' }}
     steps:
-      - run: echo "Test workflow failure, package not deployed to Test PyPI server"
+      - run: |
+          echo "Test workflow ${{ github.event.workflow_run.conclusion }}, package not deployed to Test PyPI server"
+          exit 1
