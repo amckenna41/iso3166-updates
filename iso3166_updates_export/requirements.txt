@@ -1,7 +1,7 @@
 beautifulsoup4
 pandas
 requests>=2.28.0,<3.0.0
-selenium>=4.46.0
+selenium>=4.55.0
 tqdm
 fake_useragent
 free-proxy
