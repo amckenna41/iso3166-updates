@@ -11,7 +11,7 @@
 
 Requirements
 ------------
-* [python][python] >= 3.9
+* [python][python] >= 3.10
 * [iso3166][iso3166] >= 2.1.1 
 * [python-dateutil][python-dateutil] >= 2.9.0
 * [thefuzz][thefuzz] >= 0.22.1

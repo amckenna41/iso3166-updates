@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "iso3166-updates"
-version = "1.9.0"
+version = "1.9.1"
 description = "Get the latest updates & changes to all ISO 3166 listed countries, dependent territories, and special areas of geographical interest." 
 authors = ["AJ McKenna <amckenna41@qub.ac.uk>"]
 maintainers = ["AJ McKenna <amckenna41@qub.ac.uk>"]
@@ -15,7 +15,6 @@ classifiers = [
         "License :: OSI Approved :: MIT License",
         "License :: Free For Educational Use",
         "Natural Language :: English",
-        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",	
         "Programming Language :: Python :: 3.12",	
@@ -34,13 +33,13 @@ packages = [{include = "iso3166_updates"}]
 iso3166-updates = "iso3166_updates.iso3166_updates:main"
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.10"
 thefuzz = "^0.22.1"
 requests = ">=2.28.0,<3.0.0"
 pycountry = "^24.6.1"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.3.0"  # 8.x supports Python 3.8+; 9.x needs 3.10+ and breaks the ^3.9 range
+pytest = ">=8.3.0,<10"
 pytest-cov = "^5.0.0"
 
 [tool.poetry.urls]

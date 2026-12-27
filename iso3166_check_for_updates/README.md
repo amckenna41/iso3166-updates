@@ -19,7 +19,7 @@ GCP Cloud Architecture
 
 Requirements
 ------------
-* [python][python] >= 3.9
+* [python][python] >= 3.10
 * [iso3166-updates][iso3166-updates] >= 1.8.2
 * [pandas][pandas] >= 1.4.3
 * [requests][requests] >= 2.28.1

@@ -69,7 +69,7 @@ The list of ISO 3166 updates was last updated on **December 2026**, with **910**
 
 Requirements
 ------------
-* [python][python] >= 3.9
+* [python][python] >= 3.10
 * [pycountry][pycountry] >= 22.3.5
 * [thefuzz][thefuzz] >= 0.22.1
 * [requests][requests] >= 2.28.1

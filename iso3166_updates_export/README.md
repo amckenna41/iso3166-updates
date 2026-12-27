@@ -19,7 +19,7 @@ This directory has all the associated scripts and functionality for exporting al
 
 Requirements
 ------------
-* [python][python] >= 3.9
+* [python][python] >= 3.10
 * [pandas][pandas] >= 1.4.4
 * [requests][requests] >= 2.28.1
 * [beautifulsoup4][beautifulsoup4] >= 4.11.1
