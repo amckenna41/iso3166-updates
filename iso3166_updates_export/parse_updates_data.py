@@ -34,17 +34,28 @@ def parse_updates_table(alpha2: str, iso3166_updates_table: list) -> pd.DataFram
     if not isinstance(iso3166_updates_table, list) or not iso3166_updates_table:
         raise TypeError(f"Expected a non-empty list for updates table, got {type(iso3166_updates_table)}.")
 
-    #lambda function to translate any occurrences of unicode arrow â†’ to normal arrow ->
-    correct_arrow_lambda = lambda table: [[elem.replace('→', '->') for elem in entry if isinstance(elem, str)] for entry in table]
+    #translate unicode arrow → to normal arrow -> in table text, cells missing from a row are set to "" so its other cells keep their column
+    iso3166_updates_table = [[(elem or "").replace('→', '->') for elem in entry] for entry in iso3166_updates_table]
 
-    #translate unicode arrow â†’ to normal arrow -> in table text, using lambda function
-    iso3166_updates_table = correct_arrow_lambda(iso3166_updates_table)
-
-    #update column names to correct naming conventions
+    #update column names to correct naming conventions, a row with extra cells (e.g PE wiki) adds unnamed columns to the header
     cols = correct_columns(iso3166_updates_table[0])
+    while cols and not cols[-1]:
+        cols.pop()
+
+    #align each row to the header
+    rows = []
+    date_col = cols.index("Date Issued")
+    for row in iso3166_updates_table[1:]:
+        #skip empty rows, e.g a stray row separator on CZ wiki
+        if not any(row):
+            continue
+        #remove an extra cell before the date, e.g the source split over 2 cells on PE wiki
+        if len(row) > len(cols) and not re.match(r"\d{4}-\d{2}-\d{2}", row[date_col]) and re.match(r"\d{4}-\d{2}-\d{2}", row[date_col + 1]):
+            row = row[:date_col] + row[date_col + 1:]
+        rows.append(row[:len(cols)])
 
     #convert 2D array into dataframe
-    iso3166_df = pd.DataFrame(iso3166_updates_table[1:], columns=cols)
+    iso3166_df = pd.DataFrame(rows, columns=cols)
 
     #add temporary column that has the "corrected" date for the update, if applicable
     iso3166_df["Corrected Date Issued"] = iso3166_df["Date Issued"].apply(extract_corrected_date)
@@ -81,7 +92,8 @@ def parse_updates_table(alpha2: str, iso3166_updates_table: list) -> pd.DataFram
         iso3166_df["Description of Change"] = ""
 
     #if source column empty or not in correct format, add link to country's OBP source 
-    iso3166_df['Source'] = iso3166_df['Source'].apply(lambda val: "" if 'Online Browsing Platform (OBP)' in val else val)
+    #any source pointing at the OBP, e.g a citation like "'ISO:3166 IN codes' - https://www.iso.org/obp/...", is reset to the standard OBP source
+    iso3166_df['Source'] = iso3166_df['Source'].apply(lambda val: "" if 'Online Browsing Platform (OBP)' in val or 'iso.org/obp' in val else val)
     iso3166_df["Source"] = iso3166_df["Source"].replace('', f"Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:{alpha2}.", regex=True)
     # iso3166_df["Source"] = iso3166_df["Source"].str.replace('Browsing.', "Browsing")
     iso3166_df["Source"] = iso3166_df["Source"].str.replace('Browsing.', "Browsing", regex=False)
@@ -92,6 +104,9 @@ def parse_updates_table(alpha2: str, iso3166_updates_table: list) -> pd.DataFram
     iso3166_df['Change'] = iso3166_df['Change'].apply(remove_extra_spacing)
     iso3166_df['Description of Change'] = iso3166_df['Description of Change'].apply(remove_extra_spacing)
     iso3166_df['Source'] = iso3166_df['Source'].apply(remove_extra_spacing)
+
+    #set the issue date & link of newsletter sourced updates
+    iso3166_df = iso3166_df.apply(normalise_newsletter, axis=1)
 
     #create a mask of rows where the "Change" column is == (TBD) as seen on several wiki pages
     tbd_change_mask = iso3166_df["Change"] == "(TBD)."

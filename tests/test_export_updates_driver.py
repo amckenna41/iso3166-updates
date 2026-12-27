@@ -1,5 +1,4 @@
 from iso3166_updates_export.driver import create_driver
-from selenium.common.exceptions import WebDriverException
 from unittest.mock import MagicMock, patch
 import unittest
 unittest.TestLoader.sortTestMethodsUsing = None
@@ -128,11 +127,12 @@ class ISO3166_Export_Updates_Driver_Tests(unittest.TestCase):
                 "start-maximized",
                 "--window-size=1920,1080",
                 "--disable-popup-blocking",
-                "--ignore-certificate-errors",
                 '--disable-blink-features=AutomationControlled'
             ]
             for option in expected_options:
                 options_instance.add_argument.assert_any_call(option)
+            #TLS errors must never be ignored, scraped data feeds the published dataset
+            self.assertNotIn(unittest.mock.call("--ignore-certificate-errors"), options_instance.add_argument.call_args_list)
 
 if __name__ == '__main__':
     #run all unit tests

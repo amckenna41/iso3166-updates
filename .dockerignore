@@ -1,0 +1,44 @@
+#keep the Docker build context lean - the check_for_updates service only needs the
+#iso3166_check_for_updates/ folder (the iso3166-updates package itself is pip-installed
+#from requirements.txt); everything below is dead weight, local scratch or shouldn't
+#be baked into a published image
+.git
+.github
+.vscode
+.claude
+.pytest_cache
+
+#local virtualenvs and build artefacts
+iso3166_updates_venv
+build
+dist
+*.egg-info
+
+#archived/legacy code and duplicate pipeline copies
+old
+iso3166_updates_export
+!iso3166_updates_export/iso-obp-snapshot.json
+colab_script.py
+
+#docs and repo metadata
+docs
+*.md
+LICENSE
+.readthedocs.yml
+MANIFEST.in
+
+#test and scratch data
+tests
+test-iso3166-updates.*
+successful_tests
+updates_check.txt
+
+#runtime output folders, if present from a local run
+iso3166-updates-output
+archive_iso3166_updates
+
+#caches and OS noise
+__pycache__
+**/__pycache__
+*.pyc
+.DS_Store

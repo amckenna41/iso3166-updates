@@ -1,6 +1,8 @@
 import unittest
 import requests
 import re
+import csv
+import io
 import os
 import sys
 import time
@@ -11,7 +13,8 @@ from datetime import datetime,date
 from importlib.metadata import metadata
 unittest.TestLoader.sortTestMethodsUsing = None
 
-#guard: only load API dependencies when index.py (the Flask app entry point) is present
+#copy of the API repo's tests (amckenna41/iso3166-updates-api), run when the API's index.py is in the repo root,
+#otherwise skipped: only load the API's dependencies when index.py (the Flask app entry point) is present
 _API_ROOT = os.path.join(os.path.dirname(__file__), '..')
 _API_TESTS_AVAILABLE = False
 if os.path.isfile(os.path.join(_API_ROOT, 'index.py')):
@@ -95,7 +98,23 @@ class Updates_Api_Tests(unittest.TestCase):
         testing that the 'generated' timestamp in the metadata envelope is a valid ISO 8601 UTC string.
     test_country_name_aliases:
         testing that common country name aliases from the names_converted mapping resolve correctly.
-    """     
+    test_latest_endpoint:
+        testing /latest endpoint, validating the n most recently published updates are returned, most recent first.
+    test_csv_format:
+        testing the ?format=csv query parameter returns the updates data as CSV.
+    test_pagination_all_endpoints:
+        testing the ?limit and ?offset query parameters on the /search and /date_range endpoints.
+    test_date_range_corrected_date:
+        testing that an update corrected within an input date range is returned, even if published before it.
+    test_search_term_length_limit:
+        testing that an excessively long search term is rejected rather than fuzzy matched over the full dataset.
+    test_invalid_year_rejected:
+        testing that out of range (< 1996) and malformed years return a 400 error.
+    test_openapi_spec_endpoint:
+        testing the OpenAPI specification is served from the /spec and /openapi.yaml endpoints.
+    test_cache_headers:
+        testing responses are cacheable and that a request with a matching ETag returns a 304.
+    """
     @classmethod
     def setUpClass(cls):
         """ One-time class-level setup: build URLs, load the iso3166-updates object and
@@ -175,7 +194,7 @@ class Updates_Api_Tests(unittest.TestCase):
         self.assertEqual(author, "AJ", f"Expected author to be AJ, got {author}.")
 #2.)
         section_list_menu = soup.find(id='section-list-menu').find_all('li')
-        correct_section_menu = ["About", "Attributes", "Query String Parameters", "Endpoints", "All", "Alpha Code", "Country Name", "Year", "Search", "Date Range", "Contributing", "Credits"]
+        correct_section_menu = ["About", "Attributes", "Query String Parameters", "Endpoints", "All", "Alpha Code", "Country Name", "Year", "Search", "Date Range", "Latest", "Contributing", "Credits"]
         for li in section_list_menu:
             self.assertIn(li.text.strip(), correct_section_menu, f"Expected list element {li} to be in list.")
 
@@ -196,7 +215,7 @@ class Updates_Api_Tests(unittest.TestCase):
         self.assertIn("X-RateLimit-Policy", self.test_request_all.headers, "Expected X-RateLimit-Policy header to be present.")
 
         total_updates = sum(len(changes) for changes in self.all_iso3166_updates.values())
-        self.assertEqual(total_updates, 911, f"Expected and observed total updates do not match, got {total_updates}.")
+        self.assertEqual(total_updates, 910, f"Expected and observed total updates do not match, got {total_updates}.")
 #2.)
         for alpha2 in list(all_resp["data"].keys()):
             self.assertIn(alpha2, iso3166.countries_by_alpha2, f"Alpha-2 code {alpha2} not found in list of available country codes.")
@@ -205,7 +224,7 @@ class Updates_Api_Tests(unittest.TestCase):
         sorted_resp = test_request_all_sort_by_date.json()
 
         self.assertIsInstance(sorted_resp["data"], list, f"Expected output object of API to be of type list, got {type(sorted_resp['data'])}.")
-        self.assertEqual(len(sorted_resp["data"]), 911, f"Expected there to be 911 elements in output object, got {len(sorted_resp['data'])}.")
+        self.assertEqual(len(sorted_resp["data"]), 910, f"Expected there to be 910 elements in output object, got {len(sorted_resp['data'])}.")
         self.assertEqual(test_request_all_sort_by_date.status_code, 200, f"Expected 200 status code from request, got {test_request_all_sort_by_date.status_code}.")
         self.assertEqual(test_request_all_sort_by_date.headers["content-type"], "application/json", f"Expected Content type to be application/json, got {test_request_all_sort_by_date.headers['content-type']}.")
 
@@ -288,24 +307,24 @@ class Updates_Api_Tests(unittest.TestCase):
         """ Testing individual total number of updates per country, using /api/all endpoint. """
         #expected updates counts per country
         expected_counts = {'AD': 3, 'AE': 3, 'AF': 6, 'AG': 3, 'AI': 1, 'AL': 6, 'AM': 1, 'AO': 6, 'AQ': 1, 
-                                'AR': 1, 'AS': 1, 'AT': 2, 'AU': 3, 'AW': 3, 'AX': 3, 'AZ': 3, 'BA': 6, 'BB': 3, 
+                                'AR': 1, 'AS': 1, 'AT': 2, 'AU': 3, 'AW': 3, 'AX': 3, 'AZ': 3, 'BA': 5, 'BB': 3, 
                                 'BD': 6, 'BE': 2, 'BF': 3, 'BG': 9, 'BH': 2, 'BI': 4, 'BJ': 3, 'BL': 5, 'BM': 1, 
                                 'BN': 4, 'BO': 5, 'BQ': 7, 'BR': 2, 'BS': 4, 'BT': 5, 'BV': 3, 'BW': 3, 'BY': 5, 
                                 'BZ': 2, 'CA': 4, 'CC': 1, 'CD': 3, 'CF': 3, 'CG': 4, 'CH': 2, 'CI': 4, 'CK': 1, 
                                 'CL': 4, 'CM': 2, 'CN': 6, 'CO': 2, 'CR': 2, 'CU': 2, 'CV': 6, 'CW': 3, 'CX': 1, 
                                 'CY': 5, 'CZ': 10, 'DE': 4, 'DJ': 6, 'DK': 1, 'DM': 3, 'DO': 6, 'DZ': 4, 'EC': 3, 
                                 'EE': 3, 'EG': 4, 'EH': 1, 'ER': 7, 'ES': 9, 'ET': 7, 'FI': 3, 'FJ': 6, 'FK': 1, 
-                                'FM': 4, 'FO': 1, 'FR': 11, 'GA': 2, 'GB': 13, 'GD': 4, 'GE': 5, 'GF': 0, 'GG': 4, 
+                                'FM': 4, 'FO': 1, 'FR': 11, 'GA': 2, 'GB': 13, 'GD': 4, 'GE': 5, 'GF': 2, 'GG': 4, 
                                 'GH': 4, 'GI': 1, 'GL': 3, 'GM': 5, 'GN': 5, 'GP': 3, 'GQ': 3, 'GR': 8, 'GS': 1, 
                                 'GT': 4, 'GU': 1, 'GW': 2, 'GY': 3, 'HK': 2, 'HM': 1, 'HN': 1, 'HR': 3, 'HT': 3, 
-                                'HU': 4, 'ID': 13, 'IE': 4, 'IL': 5, 'IM': 2, 'IN': 9, 'IO': 1, 'IQ': 5, 'IR': 8, 
+                                'HU': 4, 'ID': 14, 'IE': 4, 'IL': 5, 'IM': 2, 'IN': 8, 'IO': 1, 'IQ': 5, 'IR': 8, 
                                 'IS': 6, 'IT': 7, 'JE': 3, 'JM': 2, 'JO': 2, 'JP': 2, 'KE': 4, 'KG': 5, 'KH': 7, 
-                                'KI': 4, 'KM': 7, 'KN': 5, 'KP': 8, 'KR': 5, 'KW': 3, 'KY': 1, 'KZ': 7, 'LA': 9, 
+                                'KI': 4, 'KM': 7, 'KN': 4, 'KP': 8, 'KR': 5, 'KW': 3, 'KY': 1, 'KZ': 7, 'LA': 9, 
                                 'LB': 2, 'LC': 3, 'LI': 3, 'LK': 5, 'LR': 2, 'LS': 2, 'LT': 2, 'LU': 2, 'LV': 2, 
                                 'LY': 7, 'MA': 8, 'MC': 2, 'MD': 11, 'ME': 11, 'MF': 5, 'MG': 3, 'MH': 4, 'MK': 7, 
                                 'ML': 1, 'MM': 6, 'MN': 1, 'MO': 2, 'MP': 1, 'MQ': 2, 'MR': 4, 'MS': 1, 'MT': 3, 
                                 'MU': 2, 'MV': 4, 'MW': 3, 'MX': 5, 'MY': 1, 'MZ': 0, 'NA': 3, 'NC': 1, 'NE': 1, 
-                                'NF': 1, 'NG': 4, 'NI': 3, 'NL': 5, 'NO': 4, 'NP': 10, 'NR': 4, 'NU': 3, 'NZ': 6, 
+                                'NF': 1, 'NG': 4, 'NI': 3, 'NL': 5, 'NO': 4, 'NP': 10, 'NR': 5, 'NU': 3, 'NZ': 6, 
                                 'OM': 2, 'PA': 5, 'PE': 3, 'PF': 2, 'PG': 4, 'PH': 5, 'PK': 5, 'PL': 4, 'PM': 1, 
                                 'PN': 1, 'PR': 1, 'PS': 5, 'PT': 2, 'PW': 2, 'PY': 0, 'QA': 2, 'RE': 3, 'RO': 4, 
                                 'RS': 5, 'RU': 7, 'RW': 3, 'SA': 3, 'SB': 5, 'SC': 4, 'SD': 6, 'SE': 1, 'SG': 1, 
@@ -349,14 +368,14 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Change": "Subdivisions added: 7 parishes.",
                 "Date Issued": "2007-04-17",
                 "Description of Change": "Addition of the administrative subdivisions and of their code elements.",
-                "Source": "Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
+                "Source": "Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
                 }]}
         
         self.assertEqual(test_request_ad, test_alpha_ad_expected, f"Expected and observed outputs do not match:\n{test_request_ad}.")
 #2.)
         test_request_bo = requests.get(self.alpha_base_url + test_alpha_bo, headers=self.user_agent_header).json()["data"] #BOL        
         test_alpha_bo_expected = {"BO": [{
-                "Change": "Change of short name upper case: replace the parentheses with a coma.",
+                "Change": "Change of short name upper case: replace the parentheses with a comma.",
                 "Date Issued": "2024-02-29",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BO."
@@ -476,7 +495,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AU."
                 }
         test_dz_expected = {
-                "Change": "Change of spelling of DZ-28; Update list source.",
+                "Change": "Change of spelling of DZ-28; update list source.",
                 "Date Issued": "2016-11-15",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:DZ."
@@ -535,7 +554,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Change": "Subdivisions added: 9 municipalities.",
                 "Date Issued": "2007-04-17",
                 "Description of Change": "Addition of the administrative subdivisions and of their code elements.",
-                "Source": "Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
+                "Source": "Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
                 }
         #expected key outputs
         test_year_2007_keys = ['AD', 'AG', 'BA', 'BB', 'BG', 'BH', 'BL', 'CI', 'CZ', 'DM', 'DO', 'EG', 'FR', 'GB', 'GD', 'GE', 'GG', 'GN', 'GP', 'HT', 'IM', 'IR', 
@@ -579,7 +598,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Change": "Codes: Gauteng: ZA-GP -> ZA-GT. KwaZulu-Natal: ZA-ZN -> ZA-NL.",
                 "Date Issued": "2007-12-13",
                 "Description of Change": "Second edition of ISO 3166-2 (not announced in a newsletter).",
-                "Source": "ISO 3166-2:2007 - https://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718."
+                "Source": "ISO 3166-2:2007 - https://www.iso.org/standard/39718.html."
                 }
         #expected key outputs
         test_year_2004_2009_keys = ['AD', 'AF', 'AG', 'AL', 'AU', 'BA', 'BB', 'BG', 'BH', 'BL', 'BO', 'CF', 'CI', 'CN', 'CO', 'CZ', 'DJ', 'DM', 'DO', 'EG', 'FR', 
@@ -630,7 +649,7 @@ class Updates_Api_Tests(unittest.TestCase):
         #expected key outputs
         test_year_gt_2017_keys = ['AF', 'AI', 'AL', 'AM', 'AO', 'AQ', 'AS', 'AW', 'AX', 'BA', 'BD', 'BG', 'BI', 'BJ', 'BL', 'BM', 'BN', 'BO', 
                                   'BQ', 'BR', 'BS', 'BT', 'BV', 'BW', 'BY', 'CC', 'CD', 'CH', 'CI', 'CK', 'CL', 'CN', 'CV', 'CW', 'CX', 'CY', 
-                                  'CZ', 'DE', 'DJ', 'DZ', 'EC', 'EE', 'EH', 'ER', 'ES', 'ET', 'FI', 'FK', 'FM', 'FO', 'FR', 'GB', 'GE', 
+                                  'CZ', 'DE', 'DJ', 'DZ', 'EC', 'EE', 'EH', 'ER', 'ES', 'ET', 'FI', 'FK', 'FM', 'FO', 'FR', 'GB', 'GE', 'GF',
                                   'GG', 'GH', 'GI', 'GL', 'GM', 'GN', 'GP', 'GQ', 'GR', 'GS', 'GT', 'GU', 'GW', 'GY', 'HK', 'HM', 'HU', 'ID', 
                                   'IL', 'IM', 'IN', 'IO', 'IQ', 'IR', 'IS', 'IT', 'JE', 'JP', 'KG', 'KH', 'KM', 'KP', 'KR', 'KY', 'KZ', 'LA', 
                                   'LB', 'LK', 'LS', 'LT', 'LV', 'LY', 'MA', 'MC', 'MD', 'ME', 'MF', 'MH', 'MK', 'ML', 'MM', 'MN', 'MO', 'MP', 
@@ -699,7 +718,7 @@ class Updates_Api_Tests(unittest.TestCase):
         test_year_lt_2002_keys = ['AD', 'AE', 'AF', 'AG', 'AI', 'AL', 'AM', 'AO', 'AQ', 'AR', 'AS', 'AT', 'AU', 'AW', 'AX', 'AZ', 'BA', 'BB', 'BD', 'BE', 'BF', 'BG', 
                                   'BH', 'BI', 'BJ', 'BL', 'BM', 'BN', 'BO', 'BQ', 'BR', 'BS', 'BT', 'BV', 'BW', 'BY', 'BZ', 'CA', 'CC', 'CD', 'CF', 'CG', 'CH', 'CI', 
                                   'CK', 'CL', 'CM', 'CN', 'CO', 'CR', 'CU', 'CV', 'CW', 'CX', 'CY', 'CZ', 'DE', 'DJ', 'DM', 'DO', 'DZ', 'EC', 'EE', 'EG', 'EH', 'ER', 
-                                  'ES', 'ET', 'FI', 'FJ', 'FK', 'FM', 'FO', 'FR', 'GA', 'GB', 'GD', 'GE', 'GG', 'GH', 'GI', 'GL', 'GM', 'GN', 'GP', 'GQ', 'GR', 
+                                  'ES', 'ET', 'FI', 'FJ', 'FK', 'FM', 'FO', 'FR', 'GA', 'GB', 'GD', 'GE', 'GF', 'GG', 'GH', 'GI', 'GL', 'GM', 'GN', 'GP', 'GQ', 'GR', 
                                   'GS', 'GT', 'GU', 'GW', 'GY', 'HK', 'HM', 'HR', 'HT', 'HU', 'ID', 'IE', 'IL', 'IM', 'IN', 'IO', 'IQ', 'IR', 'IS', 'IT', 'JE', 'JM', 
                                   'JO', 'JP', 'KE', 'KG', 'KH', 'KI', 'KM', 'KN', 'KP', 'KR', 'KW', 'KY', 'KZ', 'LA', 'LB', 'LC', 'LI', 'LK', 'LR', 'LT', 'LU', 'LV', 
                                   'LY', 'MA', 'MD', 'ME', 'MF', 'MG', 'MH', 'MK', 'ML', 'MM', 'MN', 'MO', 'MP', 'MQ', 'MR', 'MS', 'MT', 'MU', 'MV', 'MW', 'MX', 'MY', 
@@ -845,12 +864,12 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Change": "Subdivision added: PE-LMA Municipalidad Metropolitana de Lima.",
                 "Date Issued": "2010-06-30",
                 "Description of Change": "Update of the administrative structure and languages and update of the list source.",
-                "Source": "Newsletter II-2."
+                "Source": "Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf."
                 }
               ],
               "PR": [
                 {
-                "Change": "Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of the United States (US-PR)).",
+                "Change": "Modification of remark part 2.",
                 "Date Issued": "2018-11-26",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PR."
@@ -921,7 +940,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 {
                 "Change": "Spelling change: TJ-RA Nohiyahoi Tobei Jumhurí -> nohiyahoi tobei jumhurí.",
                 "Date Issued": "2017-11-23",
-                "Description of Change": "Change of subdivision name of TJ-RA; change of spelling of category name in eng, tgk; update List Source; modification of the English remark part 2. (Remark part 2: Remark: The deletion of the region Karategin left one part of the country without name and without code in this part of ISO 3166. This section of the country is designated districts under republic administration (tgk: nohiyahoi tobei jumhurí) and comprises 13 districts (tgk: nohiya) which are administered directly by the central government at first-order level).",
+                "Description of Change": "Change of subdivision name of TJ-RA; change of spelling of category name in eng, tgk; update List Source; modification of the English remark part 2.",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TJ."
                 }]
         
@@ -1033,7 +1052,7 @@ class Updates_Api_Tests(unittest.TestCase):
         test_request_name_zambia_zimbabwe_gt_2015 = requests.get(f'{self.country_name_base_url}{test_name_zambia_zimbabwe_gt_2015[0]}/year/{test_name_zambia_zimbabwe_gt_2015[1]}' , headers=self.user_agent_header).json()["data"] #Zambia, Zimbabwe - >2015
         test_name_year_zambia_zimbabwe_expected = {"ZM": [
                 {
-                "Change": "Addition of an asterisk to ZM-01 to ZM-10; Correction du Code Source.",
+                "Change": "Addition of an asterisk to ZM-01 to ZM-10; Correction of the Code Source.",
                 "Date Issued": "2020-11-24",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ZM."
@@ -1108,8 +1127,8 @@ class Updates_Api_Tests(unittest.TestCase):
             f"Expected and observed country code objects do not match:\n{list(test_request_date_range2)}.")
 #3.)
         test_request_date_range3 = requests.get(self.date_range_url + test_date_range3, headers=self.user_agent_header).json()["data"] #2022-01-01
-        test_request_date_range3_expected = ['BO', 'BS', 'CI', 'DZ', 'ET', 'FI', 'FM', 'GB', 'GP', 'ID', 'IN', 'IQ', 'IR', 'IS', 'KP', 'KR', 
-                                             'KZ', 'ME', 'MQ', 'MX', 'NL', 'NP', 'NZ', 'PA', 'PH', 'PL', 'RE', 'SI', 'TR', 'VE', 'YT']
+        test_request_date_range3_expected = ['BO', 'BS', 'CI', 'DZ', 'ET', 'FI', 'FM', 'GB', 'GF', 'GP', 'ID', 'IN', 'IQ', 'IR', 'IS', 'KP', 'KR', 
+                                             'KZ', 'ME', 'MQ', 'MX', 'NL', 'NP', 'NR', 'NZ', 'PA', 'PH', 'PL', 'RE', 'SI', 'TR', 'VE', 'YT']
 
         for country_code, updates in test_request_date_range3.items():
             for update in updates:
@@ -1167,13 +1186,13 @@ class Updates_Api_Tests(unittest.TestCase):
                 {
                 "Change": "Subdivisions deleted: NO-01 Østfold. NO-02 Akershus. NO-04 Hedmark. NO-05 Oppland. NO-06 Buskerud. NO-07 Vestfold. NO-08 Telemark. NO-09 Aust-Agder. NO-10 Vest-Agder. NO-12 Hordaland. NO-14 Sogn og Fjordane. NO-19 Troms. NO-20 Finnmark. Subdivisions added: NO-30 Viken. NO-34 Innlandet. NO-38 Vestfold og Telemark. NO-42 Agder. NO-46 Vestland. NO-54 Troms og Finnmark.",
                 "Date Issued": "2020-11-24",
-                "Description of Change": "",
+                "Description of Change": "Deletion of county NO-01, NO-02, NO-04, NO-05, NO-06, NO-07, NO-08, NO-09, NO-10, NO-12, NO-14, NO-19, NO-20; Addition of county NO-30, NO-34, NO-38, NO-42, NO-46, NO-54; Addition of county NO-50 in sma; Update List Source.",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NO."
                 },
                 {
-                "Change": "Change of subdivision code from NO-23 to NO-50.",
+                "Change": "Code change: Trøndelag: NO-23 -> NO-50.",
                 "Date Issued": "2019-04-09",
-                "Description of Change": "",
+                "Description of Change": "Change of subdivision code from NO-23 to NO-50.",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NO."
                 }]}
 
@@ -1186,7 +1205,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Change": "Subdivisions added: 16 states.",
                 "Date Issued": "2007-04-17",
                 "Description of Change": "Addition of the administrative subdivisions and of their code elements.",
-                "Source": "Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
+                "Source": "Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
                 }],
                 "QA": [
                 {
@@ -1241,7 +1260,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 "Change": "Subdivisions added: 7 parishes.",
                 "Date Issued": "2007-04-17",
                 "Description of Change": "Addition of the administrative subdivisions and of their code elements.",
-                "Source": "Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
+                "Source": "Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf."
                 },
                 {
                 "Country Code": "AG",
@@ -1266,7 +1285,7 @@ class Updates_Api_Tests(unittest.TestCase):
         test_search2_expected = {
                 'BA': [
                     {'Change': 'Deletion of all cantons BA-01 to BA-10.', 'Date Issued': '2015-11-27', 'Description of Change': '', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BA.'},
-                    {'Change': 'Subdivisions added: 10 cantons.', 'Date Issued': '2007-12-13', 'Description of Change': "Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.", 'Source': 'ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.'}
+                    {'Change': 'Subdivisions added: 10 cantons.', 'Date Issued': '2007-12-13', 'Description of Change': 'Second edition of ISO 3166-2 (this change was not announced in a newsletter).', 'Source': 'ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.'}
                 ],
                 'CH': [{'Change': 'Deletion of canton CH-GR in fra; Update List Source.', 'Date Issued': '2020-11-24', 'Description of Change': '', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CH.'}],
                 'LU': [{'Change': 'Addition of cantons LU-CA, LU-CL, LU-DI, LU-EC, LU-ES, LU-GR, LU-LU, LU-ME, LU-RD, LU-RM, LU-VD, LU-WI; update List Source.', 'Date Issued': '2015-11-27', 'Description of Change': '', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LU.'}]}
@@ -1277,7 +1296,7 @@ class Updates_Api_Tests(unittest.TestCase):
         test_search3_expected = [{
                 "Country Code": "AI",
                 "Match Score": 100,
-                "Change": "Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).",
+                "Change": "Modification of remark part 2.",
                 "Date Issued": "2018-11-26",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AI."
@@ -1285,7 +1304,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 {  
                 "Country Code": "AQ",
                 "Match Score": 100,
-                "Change": "Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).",
+                "Change": "Modification of remark part 2.",
                 "Date Issued": "2018-11-26",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AQ."
@@ -1293,7 +1312,7 @@ class Updates_Api_Tests(unittest.TestCase):
                 {
                 "Country Code": "AS",
                 "Match Score": 100,
-                "Change": "Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of the United States (US-AS)).",
+                "Change": "Modification of remark part 2.",
                 "Date Issued": "2018-11-26",
                 "Description of Change": "",
                 "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AS."
@@ -1374,7 +1393,7 @@ class Updates_Api_Tests(unittest.TestCase):
         self.assertEqual(resp.status_code, 200, f"Expected 200, got {resp.status_code}.")
         data = resp.json()["data"]
         self.assertIsInstance(data, list, f"Expected list when sortBy=dateAsc, got {type(data)}.")
-        self.assertEqual(len(data), 911, f"Expected 911 records, got {len(data)}.")
+        self.assertEqual(len(data), 910, f"Expected 910 records, got {len(data)}.")
 #2.) list must be in ascending date order
         date_list = []
         for item in data:
@@ -1515,6 +1534,101 @@ class Updates_Api_Tests(unittest.TestCase):
             headers=self.user_agent_header).json()["data"]
         self.assertIn("KR", resp_south_korea,
             f"Expected 'KR' in response for alias 'South Korea', got {list(resp_south_korea.keys())}.")
+
+    # @unittest.skip("")
+    def test_latest_endpoint(self):
+        """ Testing '/api/latest' path/endpoint, returning the n most recently published updates. """
+#1.) default n
+        test_request_latest = requests.get(self.base_url + "/latest", headers=self.user_agent_header).json()
+        self.assertEqual(len(test_request_latest["data"]), 20, f"Expected 20 updates by default, got {len(test_request_latest['data'])}.")
+        self.assertIn("Country Code", test_request_latest["data"][0], "Expected Country Code attribute in each latest update object.")
+#2.) explicit n, output should be sorted by publication date, most recent first
+        test_request_latest_5 = requests.get(self.base_url + "/latest?n=5", headers=self.user_agent_header).json()["data"]
+        self.assertEqual(len(test_request_latest_5), 5, f"Expected 5 updates, got {len(test_request_latest_5)}.")
+        latest_dates = [extract_date(update["Date Issued"]) for update in test_request_latest_5]
+        self.assertEqual(latest_dates, sorted(latest_dates, reverse=True), f"Expected updates to be sorted by date descending: {latest_dates}.")
+#3.) invalid n values
+        for invalid_n in ["0", "-1", "abc"]:
+            test_request_latest_invalid = requests.get(self.base_url + f"/latest?n={invalid_n}", headers=self.user_agent_header)
+            self.assertEqual(test_request_latest_invalid.status_code, 400, f"Expected 400 status code for n={invalid_n}.")
+
+    # @unittest.skip("")
+    def test_csv_format(self):
+        """ Testing the format=csv query string parameter returns the updates data as CSV. """
+#1.)
+        test_request_csv = requests.get(self.year_base_url + "2020?format=csv", headers=self.user_agent_header)
+        self.assertEqual(test_request_csv.status_code, 200, f"Expected 200 status code, got {test_request_csv.status_code}.")
+        self.assertIn("text/csv", test_request_csv.headers["content-type"], f"Expected a text/csv response, got {test_request_csv.headers['content-type']}.")
+        csv_rows = list(csv.DictReader(io.StringIO(test_request_csv.text)))
+        self.assertTrue(csv_rows, "Expected at least one CSV row of updates data.")
+        for column in ["Change", "Date Issued", "Country Code"]:
+            self.assertIn(column, csv_rows[0], f"Expected {column} column in CSV output, got {list(csv_rows[0].keys())}.")
+#2.) row count should match the JSON count for the same query
+        test_request_json = requests.get(self.year_base_url + "2020", headers=self.user_agent_header).json()
+        self.assertEqual(len(csv_rows), test_request_json["metadata"]["count"],
+            f"Expected the CSV row count to match the JSON count: {len(csv_rows)} != {test_request_json['metadata']['count']}.")
+
+    # @unittest.skip("")
+    def test_pagination_all_endpoints(self):
+        """ Testing the limit & offset query string parameters on the search and date range endpoints. """
+#1.) search endpoint paginates per update record
+        test_request_search = requests.get(self.search_url + "Paris?likeness=50&limit=1", headers=self.user_agent_header).json()
+        self.assertEqual(len(test_request_search["data"]), 1, f"Expected 1 search result, got {len(test_request_search['data'])}.")
+        self.assertEqual(test_request_search["metadata"]["limit"], 1, "Expected the limit to be echoed in the response metadata.")
+        self.assertGreaterEqual(test_request_search["metadata"]["total"], 1, "Expected the pre-pagination total in the response metadata.")
+#2.) date range endpoint paginates per country
+        test_request_date_range = requests.get(self.date_range_url + "2011-12-13,2011-12-16?limit=1", headers=self.user_agent_header).json()
+        self.assertEqual(len(test_request_date_range["data"]), 1, f"Expected 1 country, got {len(test_request_date_range['data'])}.")
+#3.) invalid pagination values rejected
+        self.assertEqual(requests.get(self.search_url + "Paris?limit=-1", headers=self.user_agent_header).status_code, 400,
+            "Expected 400 status code for a negative limit.")
+
+    # @unittest.skip("")
+    def test_date_range_corrected_date(self):
+        """ Testing that an update corrected within the date range is returned, even if it was originally published before it. """
+#1.) AF's 2011-12-13 update was corrected on 2011-12-15, a range starting after the original publication date should still return it
+        test_request_corrected = requests.get(self.date_range_url + "2011-12-14,2011-12-16", headers=self.user_agent_header).json()["data"]
+        corrected_updates = [update for updates in test_request_corrected.values() for update in updates if "corrected" in update["Date Issued"]]
+        self.assertTrue(corrected_updates, f"Expected at least one corrected update within the date range, got {test_request_corrected}.")
+
+    # @unittest.skip("")
+    def test_search_term_length_limit(self):
+        """ Testing that an excessively long search term is rejected rather than being fuzzy matched over the full dataset. """
+#1.)
+        test_request_long_search = requests.get(self.search_url + ("a" * 5000), headers=self.user_agent_header)
+        self.assertEqual(test_request_long_search.status_code, 400, f"Expected 400 status code, got {test_request_long_search.status_code}.")
+#2.) a term within the limit is still accepted
+        self.assertEqual(requests.get(self.search_url + "addition", headers=self.user_agent_header).status_code, 200,
+            "Expected 200 status code for a search term within the length limit.")
+
+    # @unittest.skip("")
+    def test_invalid_year_rejected(self):
+        """ Testing that out of range and malformed years are rejected by the year endpoint. """
+#1.)
+        for invalid_year in ["1000", "abcd", "2020-", "-2020"]:
+            test_request_invalid_year = requests.get(self.year_base_url + invalid_year, headers=self.user_agent_header)
+            self.assertEqual(test_request_invalid_year.status_code, 400, f"Expected 400 status code for year input {invalid_year}.")
+
+    # @unittest.skip("")
+    def test_openapi_spec_endpoint(self):
+        """ Testing the OpenAPI specification is served from its endpoints. """
+#1.)
+        for spec_path in ["/spec", "/openapi.yaml"]:
+            test_request_spec = requests.get(self.base_url + spec_path, headers=self.user_agent_header)
+            self.assertEqual(test_request_spec.status_code, 200, f"Expected 200 status code for {spec_path}, got {test_request_spec.status_code}.")
+            self.assertIn("openapi", test_request_spec.text[:100], f"Expected an OpenAPI spec from {spec_path}.")
+
+    # @unittest.skip("")
+    def test_cache_headers(self):
+        """ Testing successful API responses are cacheable and that a matching ETag returns a 304. """
+#1.)
+        test_request_all = requests.get(self.all_base_url, headers=self.user_agent_header)
+        self.assertIn("max-age", test_request_all.headers.get("Cache-Control", ""), "Expected a Cache-Control max-age header.")
+        self.assertTrue(test_request_all.headers.get("ETag"), "Expected an ETag header.")
+#2.) conditional request with the same ETag should return an empty 304
+        test_request_conditional = requests.get(self.all_base_url,
+            headers={**self.user_agent_header, "If-None-Match": test_request_all.headers["ETag"]})
+        self.assertEqual(test_request_conditional.status_code, 304, f"Expected 304 status code, got {test_request_conditional.status_code}.")
 
     # @unittest.skip("")
     def test_version(self):

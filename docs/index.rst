@@ -5,8 +5,8 @@ Welcome to ISO 3166 Update's documentation 🌎!
    :target: https://pypi.org/project/iso3166-updates/
    :alt: iso3166_updates
 
-.. image:: https://github.com/amckenna41/iso3166-updates/workflows/Building%20and%20Testing/badge.svg
-   :target: https://github.com/amckenna41/iso3166-updates/actions?query=workflow:Building%20and%20Testing
+.. image:: https://github.com/amckenna41/iso3166-updates/actions/workflows/build_test.yml/badge.svg?branch=main
+   :target: https://github.com/amckenna41/iso3166-updates/actions/workflows/build_test.yml
    :alt: pytest
 
 .. image:: https://img.shields.io/github/license/amckenna41/iso3166-updates
@@ -46,8 +46,8 @@ and naming conventions.
 Each ISO 3166 update entry has 4 main data attributes:
 
 * **Change**: overall summary of change/update made.
-* **Description of Change**: more in-depth info about the change/update that was made, including any remarks listed on the official ISO page.
-* **Date Issued**: date that the change was communicated/published.
+* **Description of Change**: more in-depth info about the change/update that was made. Remarks listed on the official ISO page are not included.
+* **Date Issued**: date that the change was communicated/published. Dates are in the ``YYYY-MM-DD`` format. If the change was in an ISO newsletter that was later corrected and reissued, the date of the corrected version follows in brackets, e.g. ``2010-02-03 (corrected 2010-02-19)``. This only applies to Newsletters II-1 (``2010-02-03 (corrected 2010-02-19)``) and II-3 (``2011-12-13 (corrected 2011-12-15)``). When reading the JSON, CSV or XML files directly, use the first 10 characters to get the original date. In the package, ``date_range()`` matches on either date, while ``year()`` and sorting use the original date.
 * **Source**: name and or edition of newsletter that the ISO 3166 change/update was communicated in (pre 2013), or the link to the country's ISO Online Browsing Platform (OBP) page.
 
 Version
@@ -56,7 +56,7 @@ The **iso3166-updates** software is currently at version |version_link|.
 
 Last Updated
 ============
-The list of ISO 3166 updates was last updated on **August 2025**, with **911** individual published updates. A log of the latest ISO 3166 updates can be seen in the |updates_md_location_link| file.
+The list of ISO 3166 updates was last updated on **December 2026**, with **910** individual published updates, the most recent published on 2026-08-26. A log of the latest ISO 3166 updates can be seen in the |updates_md_location_link| file.
 
 License
 =======
@@ -84,7 +84,7 @@ The Python software and accompanying API are solely developed and maintained by 
 
 .. |version_link| raw:: html
 
-   <a href="https://pypi.org/project/iso3166-updates/" target="_blank">v1.8.8</a>
+   <a href="https://pypi.org/project/iso3166-updates/" target="_blank">v1.9.0</a>
 
 .. |updates_md_location_link| raw:: html
 
@@ -92,7 +92,7 @@ The Python software and accompanying API are solely developed and maintained by 
 
 .. |demo_location_link| raw:: html
 
-   <a href="https://colab.research.google.com/drive/1oGF3j3_9b_g2qAmBtv3n-xO2GzTYRJjf?usp=sharing" target="_blank">here</a>
+   <a href="https://colab.research.google.com/github/amckenna41/iso3166-updates/blob/main/iso3166_updates_demo.ipynb" target="_blank">here</a>
 
 .. |issues_link| raw:: html
 

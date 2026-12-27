@@ -14,7 +14,7 @@ GCP Cloud Architecture
 ----------------------
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/amckenna41/iso3166-updates/refs/heads/main/iso3166_check_for_updates/gcp_architecture.png" alt="gcp_arch" height="500" width="750"/>
+  <img src="gcp_architecture.svg" alt="GCP architecture of the check-for-updates Cloud Run service" width="900"/>
 </p>
 
 Requirements
@@ -25,18 +25,16 @@ Requirements
 * [requests][requests] >= 2.28.1
 * [beautifulsoup4][beautifulsoup4] >= 4.11.1
 * [iso3166][iso3166] >= 2.1.1
-* [google-auth][google-auth] >= 2.17.3
 * [google-cloud-storage][google-cloud-storage] >= 2.8.0
-* [google-api-python-client][google-api-python-client] >= 2.86.0
-* [emoji-country-flag][emoji-country-flag] == 1.3.0
+* [emoji-country-flag][emoji-country-flag] >= 1.3.2
 * [selenium][selenium] >= 4.10.0
 * [flask][flask] >= 2.3.2
 * [gunicorn][gunicorn] >= 23.0.0
-* [lxml][lxml] >=  4.9.3
 * [tqdm][tqdm] >= 4.64.0
 * [PyGithub][PyGithub] >= 2.3.0
 * [python-dateutil] >= 2.9.0.post0
 * [fake_useragent][fake_useragent] >= 1.5.0
+* [free-proxy][free-proxy]
 
 Create check-for-updates microservice
 -------------------------------------
@@ -57,16 +55,16 @@ gcloud beta run deploy {APP_NAME} --image gcr.io/iso3166-updates/{CONTAINER_NAME
   --region {REGION_NAME} --platform managed --memory 1024Mi --timeout 2700 --service-account {SERVICE_ACCOUNT} \
   --update-env-vars MONTH_RANGE="",BUCKET_NAME="",BLOB_NAME="",EXPORT_JSON=1,EXPORT_CSV=1,EXPORT_XML=1,CREATE_ISSUE=1,GITHUB_OWNER="",GITHUB_REPOS="",GITHUB_API_TOKEN="",ALPHA_CODES_RANGE=""
 
-#MONTH_RANGE: number of months from script execution to get updates from (default=6). 
+#MONTH_RANGE: number of months from script execution to get updates from (default=12). 
 #BUCKET_NAME: name of the GCP storage bucket to upload the exported updates data to.
 #BLOB_NAME: name of the file/blob of the exported data to be uploaded to the bucket.
 #EXPORT_JSON: set to 1 to export latest ISO 3166 updates JSON to storage bucket (default=1).
-#EXPORT_CSV: set to 1 to export latest ISO 3166 updates in CSV format to storage bucket (default=1).
-#EXPORT_XML: set to 1 to export latest ISO 3166 updates in XML format to storage bucket (default=1).
+#EXPORT_CSV: set to 1 to export latest ISO 3166 updates in CSV format to storage bucket (default=0).
+#EXPORT_XML: set to 1 to export latest ISO 3166 updates in XML format to storage bucket (default=0).
 #CREATE_ISSUE: set to 1 to create Issues on the GitHub repos outlining the latest ISO 3166 updates (default=0).
 #GITHUB_OWNER: owner of GitHub repos.
 #GITHUB_REPOS: list of GitHub repos where to create Issue outlining the latest ISO 3166 updates.
-#GITHUB_API_TOKEN: GitHub API token for creating an Issue on the repos.
+#GITHUB_API_TOKEN: GitHub API token for creating an Issue on the repos, also used to read the repo's commit history (unauthenticated requests are limited to 60 an hour).
 #ALPHA_CODES_RANGE: subset/range of alpha country codes to get updates data for, primarily used for testing.
 ```
 
@@ -102,14 +100,12 @@ https://stackoverflow.com/questions/53073411/selenium-webdriverexceptionchrome-f
 [pandas]: https://pandas.pydata.org/
 [requests]: https://requests.readthedocs.io/
 [beautifulsoup4]: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
-[google-auth]: https://cloud.google.com/python/docs/reference
 [google-cloud-storage]: https://cloud.google.com/python/docs/reference
-[google-api-python-client]: https://cloud.google.com/python/docs/reference
 [flask]: https://flask.palletsprojects.com/en/2.3.x/
 [emoji-country-flag]: https://pypi.org/project/emoji-country-flag/
+[free-proxy]: https://pypi.org/project/free-proxy/
 [gunicorn]: https://pypi.org/project/gunicorn/
 [selenium]: https://selenium-python.readthedocs.io/index.html
-[lxml]: https://lxml.de/
 [iso3166]: https://github.com/deactivated/python-iso3166
 [tqdm]: https://github.com/tqdm/tqdm
 [PyGithub]: https://github.com/PyGithub/PyGithub

@@ -2,6 +2,14 @@
 
 # ISO 3166 latest changes (2022-) 🔄
 
+## 2026-08-26
+
+| Country Code | Change | Description of Change | Date Issued | Source |   
+|:-------------------|:------------|-----------------------------------:|------------------------:|-------------:|
+| Indonesia (ID)        | Province name corrected - typo: modification from Papua Pengunungan to Papua Pegunungan. | | 2026-08-26 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID. | 
+| Nauru (NR)        | Modification from Nauru to Naoero. | | 2026-08-26 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NR. | 
+
+
 ## 2025-07-22
 
 | Country Code | Change | Description of Change | Date Issued | Source |   
@@ -9,22 +17,15 @@
 | The Bahamas (BS)        | By a letter dated 10 April 2025, the Permanent Representative of The Bahamas confirmed the name of the country, which should be styled with a capital T. | | 2025-07-22 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BS. | 
 
 
-## 2024-11-11
-
-| Country Code | Change | Description of Change | Date Issued | Source |   
-|:-------------------|:------------|-----------------------------------:|------------------------:|-------------:|
-| India (IN)        | IN-DH Dadra and Nagar Haveli and IN-DD Diu and Daman; Addition of Indian system of transliteration. | Deletion of Union territory; Addition of Union territory; Correction of spelling; Update list source and correction of the code source. | 2024-11-11 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN. | 
-
-
 ## 2024-02-29 
 
 | Country Code | Change | Description of Change | Date Issued | Source |   
 |:-------------------|:------------|-----------------------------------:|------------------------:|-------------:|
-| Bolivia (BO)   | Change of short name upper case: replace the parentheses with a coma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BO. | 
-| Micronesia (FM)   | Change of short name upper case: replace the parentheses with a coma and correct the remark in English of the entry of Micronesia Federate states (removing duplicated text). | | 2024-02-29  | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FM.  |
-| Iran (IR)   | Change of short name upper case: replace the parentheses with a coma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IR. | 
-| Korea (KP)   | Change of short name upper case in eng: replace the parentheses with a coma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KP. | 
-| Venezuela (VE)   | Change of short name upper case: replace the parentheses with a coma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VE. | 
+| Bolivia (BO)   | Change of short name upper case: replace the parentheses with a comma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BO. | 
+| Micronesia (FM)   | Change of short name upper case: replace the parentheses with a comma and correct the remark in English of the entry of Micronesia (Federated States of) (removing duplicated text). | | 2024-02-29  | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FM.  |
+| Iran (IR)   | Change of short name upper case: replace the parentheses with a comma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IR. | 
+| Korea (KP)   | Change of short name upper case in eng: replace the parentheses with a comma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KP. | 
+| Venezuela (VE)   | Change of short name upper case: replace the parentheses with a comma. | | 2024-02-29 | Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VE. | 
 
 
 ## 2023-11-23

@@ -110,34 +110,36 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
                 'Alphabetical re-ordering, name change of administrative places, first level prefix addition and source list update.', '2011-12-13 (corrected 2011-12-15)',
                 'Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.'],
                 ['Codes: Naxçıvan: AZ-MM -> AZ-NX.', 'Correction of one code and four spelling errors. Notification of the rayons belonging to the autonomous republic.',
-                '2002-05-21', 'Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.']
+                '2002-05-21', 'Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.']
             ],
             columns=['Change', 'Description of Change', 'Date Issued', 'Source']
         )
 
         try:
             assert_frame_equal(az_updates_df, az_expected_df)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of AZ updates data does not match:\n{az_updates_df}")
 #2.)
         fi_updates_df = get_updates_df_wiki(test_alpha_fi) #Finland
         fi_expected_df = pd.DataFrame(
             [
                 ['Name change: Satakunda -> Satakunta.', 'Change of spelling of FI-17; Update List Source.', '2022-11-29', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FI.'],
+                ['', 'Update Code Source.', '2016-11-15', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FI.'],
                 ['Subdivision layout: 6 provinces -> 19 regions.', 'Administrative re-organization, deletion of useless information and the region names in English and French, source list and source code update.',
-                '2011-12-13 (corrected 2011-12-15)', "Newsletter II-3 - 'Changes in the list of subdivision names and code elements' - http://www.iso.org/iso/iso_3166-2_newsletter_ii-3_2011-12-13.pdf."]
+                '2011-12-13 (corrected 2011-12-15)', "Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf."]
             ],
             columns=['Change', 'Description of Change', 'Date Issued', 'Source']
         )
 
         try:
             assert_frame_equal(fi_updates_df, fi_expected_df)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of FI updates data does not match:\n{fi_updates_df}")
 #3.)
         gh_updates_df = get_updates_df_wiki(test_alpha_gh) #Ghana
         gh_expected_df = pd.DataFrame(
             [
+                ['', 'Correction of the Code Source.', '2020-11-24', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GH.'],
                 ['', 'Deletion of region GH-BA; Addition of regions GH-AF, GH-BE, GH-BO, GH-NE, GH-OT, GH-SV, GH-WN; Update List Source.', '2019-11-22', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GH.'],
                 ['', 'Update List Source.', '2015-11-27', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GH.'],
                 ['', 'Update List Source.', '2014-11-03', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GH.']
@@ -147,7 +149,7 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
 
         try:
             assert_frame_equal(gh_updates_df, gh_expected_df)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of GH updates data does not match:\n{gh_updates_df}")
 #4.)
         ke_updates_df = get_updates_df_wiki(test_alpha_ke) #Kenya
@@ -156,14 +158,14 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
                 ['', 'Update Code Source.', '2016-11-15', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KE.'],
                 ['Deleted codes: KE-110, KE-200, KE-300, KE-400, KE-500, KE-600, KE-700, KE-800. Added codes: KE-01 through KE-47.', 'Delete provinces; add 47 counties; update List Source.', '2014-10-30', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KE.'],
                 ['', 'Update of the list source.', '2010-06-30', 'Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.'],
-                ['Codes: Western: KE-900 -> KE-800.', "Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - https://www.statoids.com/n0801.html.", '2007-12-13', 'ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.']
+                ['Codes: Western: KE-900 -> KE-800.', "Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - https://www.statoids.com/n0801.html.", '2007-12-13', 'ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.']
             ],
             columns=['Change', 'Description of Change', 'Date Issued', 'Source']
         )       
 
         try:
             assert_frame_equal(ke_updates_df, ke_expected_df)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of KE updates data does not match:\n{ke_updates_df}")
 #5.)
         py_updates_df = get_updates_df_wiki(test_alpha_py) #Paraguay
@@ -197,7 +199,11 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
         test_alpha_error_5 = 1234
         test_alpha_error_6 = False
 #1.)
-        bs_updates_df, bs_remarks = get_updates_df_selenium(test_alpha_bs, driver=self.driver) #Barbados
+        #the ISO website is behind a bot check, which can't be passed from CI, so skip rather than fail
+        try:
+            bs_updates_df, bs_remarks = get_updates_df_selenium(test_alpha_bs, driver=self.driver) #Barbados
+        except ISOWebsiteBlockedError as e:
+            self.skipTest(f"ISO website unavailable: {e}.")
         bs_expected_df = pd.DataFrame(
             [
                 ['By a letter dated 10 April 2025, the Permanent Representative of The Bahamas confirmed the name of the country, which should be styled with a capital T.', '', '2025-07-22', 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BS.'],
@@ -215,7 +221,7 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
         
         try:
             assert_frame_equal(bs_updates_df_normalized, bs_expected_df_normalized)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of BS updates data does not match:\n{bs_updates_df}")
         
         # Normalize remarks for comparison
@@ -238,7 +244,7 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
         
         try:
             assert_frame_equal(cm_updates_df_normalized, cm_expected_df_normalized)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of CM updates data does not match:\n{cm_updates_df}")
         
         cm_remarks_normalized = {k: self.normalize_text(v) for k, v in cm_remarks.items()}
@@ -259,7 +265,7 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
         
         try:
             assert_frame_equal(mn_updates_df_normalized, mn_expected_df_normalized)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of MN updates data does not match:\n{mn_updates_df}")
         
         mn_remarks_normalized = {k: self.normalize_text(v) for k, v in mn_remarks.items()}
@@ -285,7 +291,7 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
             si_updates_df_normalized = self.normalize_dataframe(si_updates_df)
             si_expected_df_normalized = self.normalize_dataframe(si_expected_df)
             assert_frame_equal(si_updates_df_normalized, si_expected_df_normalized)
-        except AssertionError as e:
+        except AssertionError:
             self.fail(f"Expected and actual dataframe of SI updates data does not match:\n{si_updates_df}")
         
         si_remarks_normalized = {k: self.normalize_text(v) for k, v in si_remarks.items()}
@@ -315,7 +321,7 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
         # Note: Function creates its own driver if one isn't provided,
         # so these should succeed (not raise RuntimeError)
         try:
-            bs_df_internal_driver, bs_remarks_internal = get_updates_df_selenium(test_alpha_bs)
+            bs_df_internal_driver, _ = get_updates_df_selenium(test_alpha_bs)
             self.assertIsInstance(bs_df_internal_driver, pd.DataFrame, "Should return DataFrame even with internal driver")
         except RuntimeError:
             self.fail("Function should create internal driver if none provided, not raise RuntimeError")
@@ -323,3 +329,31 @@ class ISO3166_Export_Updates_Get_Updates_Data_Tests(unittest.TestCase):
 if __name__ == '__main__':
     #run all unit tests
     unittest.main(verbosity=2)
+class ISO3166_Refresh_Snapshot_Tests(unittest.TestCase):
+    """ Testing refresh_snapshot.py rebuilds a country's ISO snapshot rows from an OBP page saved by hand. """
+    def test_refresh_snapshot(self):
+        import json, tempfile, os
+        from iso3166_updates_export.refresh_snapshot import refresh, dump_snapshot, SNAPSHOT_PATH
+        page = """<html><h3>Change history of country code</h3><table>
+            <tr><th>Effective date of change</th><th>Short description of change (en)</th><th>Short description of change (fr)</th></tr>
+            <tr><td>2026-11-30</td><td>Change of name of<br>FR-75C; update List Source.</td><td>Modification du nom</td></tr>
+            <tr><td>2016-11-15</td><td>Deletion of regions</td><td>Suppression</td></tr></table></html>"""
+        with open(SNAPSHOT_PATH, encoding="utf-8") as f:
+            raw = f.read()
+        snapshot = json.loads(raw)
+        #the snapshot file is written back in the same layout
+        self.assertEqual(dump_snapshot(json.loads(raw)), raw)
+        with tempfile.TemporaryDirectory() as folder:
+            saved, empty = os.path.join(folder, "FR.html"), os.path.join(folder, "DE.html")
+            with open(saved, "w", encoding="utf-8") as f:
+                f.write(page)
+            with open(empty, "w", encoding="utf-8") as f:
+                f.write("<html><p>Loading...</p></html>")
+            old_de = snapshot["updates"]["DE"]
+            summary = refresh([saved, empty], snapshot, "2026-12-27")
+        #nested elements keep their space, the English column is used & the final full stop is dropped
+        self.assertEqual(snapshot["updates"]["FR"], [["2026-11-30", "Change of name of FR-75C; update List Source"], ["2016-11-15", "Deletion of regions"]])
+        self.assertEqual(snapshot["refreshed"], {"FR": "2026-12-27"})
+        #a page saved before its table loaded doesn't wipe the country's rows
+        self.assertEqual(snapshot["updates"]["DE"], old_de)
+        self.assertIn("skipped", summary[-1])

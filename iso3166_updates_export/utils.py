@@ -1,111 +1,245 @@
 import re
 import os 
 import json
+import unicodedata
 from itertools import product
+from difflib import SequenceMatcher
 from datetime import datetime
 from pycountry import countries
 from bs4 import BeautifulSoup, Tag
 import pandas as pd
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
-# import openai
-# from dotenv import load_dotenv
-# import pprint
+
+#translation table converting the Unicode hyphen/dash family to an ASCII hyphen - the
+#ISO Online Browsing Platform (OBP) renders subdivision codes with non-ASCII hyphens
+#e.g U+2010 "‐" (MH‐ALK instead of MH-ALK), which breaks any downstream matching
+#on the subdivision codes (XX-YY)
+UNICODE_HYPHENS = str.maketrans({
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+    "\u2014": "-", "\u2212": "-", "\uFE63": "-", "\uFF0D": "-"
+})
+
+#issue date & canonical link of each ISO 3166-2 newsletter, wiki pages link the same newsletter in different ways & can misdate it (e.g MF)
+NEWSLETTERS = {
+    "I-1": ("2000-06-21", "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_i-1_en.pdf"),
+    "I-2": ("2002-05-21", "https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf"),
+    "I-3": ("2002-08-20", "https://web.archive.org/web/20081218103236/http://www.iso.org/iso/iso_3166-2_newsletter_i-3_en.pdf"),
+    "I-4": ("2002-12-10", "https://web.archive.org/web/20081218103210/http://www.iso.org/iso/iso_3166-2_newsletter_i-4_en.pdf"),
+    "I-5": ("2003-09-05", "https://web.archive.org/web/20081218103244/http://www.iso.org/iso/iso_3166-2_newsletter_i-5_en.pdf"),
+    "I-6": ("2004-03-08", "https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf"),
+    "I-7": ("2005-09-13", "https://web.archive.org/web/20081218103217/http://www.iso.org/iso/iso_3166-2_newsletter_i-7_en.pdf"),
+    "I-8": ("2007-04-17", "https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf"),
+    "I-9": ("2007-11-28", "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/newsletter_i-9.pdf"),
+    "II-1": ("2010-02-03 (corrected 2010-02-19)", "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf"),
+    "II-2": ("2010-06-30", "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf"),
+    "II-3": ("2011-12-13 (corrected 2011-12-15)", "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf")
+}
+
+def normalise_newsletter(update: dict) -> dict:
+    """ Set the issue date & link of an update sourced from an ISO 3166-2 newsletter, or the link of the 2007 second edition. """
+    newsletter = re.match(r"Newsletter (I{1,2}-\d+)\b", update["Source"])
+    if newsletter and newsletter[1] in NEWSLETTERS:
+        date_issued, url = NEWSLETTERS[newsletter[1]]
+        update["Date Issued"], update["Source"] = date_issued, f"{newsletter[0]} - {url}."
+    elif update["Source"].startswith("ISO 3166-2:2007"):
+        update["Source"] = "ISO 3166-2:2007 - https://www.iso.org/standard/39718.html."
+    return update
+
+def normalise_update(update: dict, country_code: str) -> dict:
+    """
+    Normalise a single ISO 3166-2 updates record, prior to it being exported or
+    added to the updates object: any Unicode hyphens/dashes in its text attributes
+    are converted to their ASCII equivalent, and any ISO OBP source URL is
+    corrected to reference the update's own country code. Malformed subdivision codes
+    (e.g "CZ 110", "KH24", "UG- 124") are corrected, and citations & editorial notes
+    are removed from its text; the wording is otherwise left as published. The ISO OBP renders
+    subdivision codes with non-ASCII hyphens e.g U+2010 "‐" (MH‐ALK instead of
+    MH-ALK), which breaks any downstream matching on the subdivision codes, while
+    OBP source URLs have previously pointed at another country's OBP page e.g
+    https://www.iso.org/obp/ui/#iso:code:3166:ET filed under "HU".
+
+    Parameters
+    ==========
+    :update: dict
+        individual updates object with some/all of the attributes "Change",
+        "Description of Change", "Date Issued" and "Source".
+    :country_code: str
+        ISO 3166-1 alpha-2 country code that the update is filed under.
+
+    Returns
+    =======
+    :normalised_update: dict
+        normalised copy of the input updates object.
+    """
+    normalised_update = dict(update)
+
+    #convert any Unicode hyphens/dashes in the update's text attributes to ASCII
+    for attribute in ("Change", "Description of Change", "Source"):
+        if (isinstance(normalised_update.get(attribute), str)):
+            normalised_update[attribute] = unicodedata.normalize("NFC", normalised_update[attribute].translate(UNICODE_HYPHENS))
+
+    for attribute in ("Change", "Description of Change"):
+        text = normalised_update.get(attribute)
+        if not isinstance(text, str):
+            continue
+        #remove citations e.g " - 'Statoid Newsletter January 2008' - http://...", its link is only kept if the Source has none (e.g VA)
+        citation = re.search(r"\s*-\s*'[^']*'\s*-\s*(https?://\S+?)\.?(?=\s|$)", text)
+        if citation:
+            text = text.replace(citation[0], "" if text[:citation.start()].endswith(".") else ".")
+            source = normalised_update.get("Source", "")
+            if source and "http" not in source:
+                normalised_update["Source"] = f"{source.rstrip('.')} - {citation[1].replace('http://', 'https://')}."
+        #remove notes by wiki editors e.g "(ISO's Online Browsing Platform dates this change 2007-09-21)"
+        text = re.sub(r"\s*\(ISO's Online Browsing Platform[^)]*\)", "", text)
+        #correct malformed codes of the country's subdivisions
+        text = re.sub(rf"\b{country_code}(?:\s|-\s+)?(?=\d{{1,3}}\b)", f"{country_code}-", text)
+        text = re.sub(rf",(?={country_code}-)", ", ", text)
+        #1 quote style & no space before punctuation, ISO's text mixes them
+        #quotes are paired so transliteration marks for ʿayn & hamza (e.g YE Şan‘ā’, PK ‘alāqah) are left as is
+        text = re.sub(r"[“”\"]", "'", text)
+        text = re.sub(r"(?<!\w)['‘]([^'‘’]+)['’](?!\w)", r"'\1'", text)
+        normalised_update[attribute] = re.sub(r"\s+(?=[;,])", "", text)
+
+    #enforce the update's own country code in any OBP source URL
+    if (isinstance(normalised_update.get("Source"), str)):
+        normalised_update["Source"] = re.sub(r"(iso:code:3166:)[A-Z]{2}",
+            rf"\g<1>{country_code}", normalised_update["Source"])
+
+    return normalised_update
 
 def remove_duplicates(iso3166_updates_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Remove duplicate update objects rows. There is 3 criterion for what objects are
-    regarded as duplicates in the output object:
-    1. Matching 'Change' + 'Description of Change' + 'Date Issued'
-    2. Matching 'Change' + 'Date Issued'
-    3. Matching 'Description of Change' + 'Date Issued'
+    Remove duplicate update objects rows, in 2 stages:
 
-    If a corrected date exists and overlaps with another Date Issued value,
-    the record with the corrected date is retained, and the other is removed.
+    1. Rows on the same 'Date Issued' that share a non-empty 'Change' and/or 'Description
+       of Change' are the same update; only the most complete row is kept. Empty values
+       never match, so 2 different updates with an empty 'Change' on the same date are
+       both kept (e.g. ME 2018-03-26).
+    2. Rows whose dates overlap (including "corrected" dates) are grouped. Within the wiki
+       (and within ISO) one table's rows are kept for the date, preferring "corrected"
+       dates. Distinct updates published on the same date are all kept (e.g. FR 2016-11-15,
+       IQ 2016-11-15). Rows from the ISO website (the optional '_origin' column == "iso")
+       are then paired with their most similar wiki row and merged into 1 update: the
+       wiki's Change is kept & the official ISO wording becomes the Description of Change
+       (or the Change, if the wiki row has none).
 
     Parameters:
     ==========
     :iso3166_updates_df: pd.DataFrame:
-        The DataFrame containing ISO 3166 updates data.
+        The DataFrame containing ISO 3166 updates data, optionally with an '_origin'
+        column naming the data source of each row.
 
     Returns:
     ========
     :pd.DataFrame:
-        DataFrame with duplicates removed based on the corrected date logic.
+        DataFrame with duplicates removed.
     """
-    #object to store duplicate records 
-    records_by_key = {}
-
     def extract_dates(date_str):
         """ Auxiliary function for extracting all date values from 'Date Issued', including corrected ones. """
-        return re.findall(r"\d{4}-\d{2}-\d{2}", date_str)
+        return set(re.findall(r"\d{4}-\d{2}-\d{2}", date_str))
 
     def get_completeness_score(row):
         """ Auxiliary function that returns a score based on how complete the row is (more fields = higher score). """
         return sum(bool(str(row[col]).strip()) for col in ["Change", "Description of Change", "Source", "Date Issued"])
 
-    #iterate over rows and search for duplicates using removal logic
+    #stage 1: list of [row, keys] of kept rows, a row matching any key of a kept row is its duplicate
+    kept = []
     for _, row in iso3166_updates_df.iterrows():
         change = row["Change"].strip().lower()
         desc_change = row["Description of Change"].strip().lower()
+        #skip rows with no information, ISO lists a few dates with a blank description (e.g KN 2013-08-22)
+        if not change.strip(".") and not desc_change.strip("."):
+            continue
         date_issued = row["Date Issued"].strip()
 
-        #keys for duplicate detection
-        key1 = (change, desc_change, date_issued)  #Change + Desc Change + Date
-        key2 = (change, date_issued)  #Change + Date
-        key3 = (desc_change, date_issued)  #Desc Change + Date
+        #keys for duplicate detection, a key is only used if its text values aren't empty
+        keys = set()
+        if change or desc_change:
+            keys.add((change, desc_change, date_issued))
+        if change:
+            keys.add(("change", change, date_issued))
+        if desc_change:
+            keys.add(("desc", desc_change, date_issued))
 
-        def store_record(key):
-            """ Stores or updates record based on completeness. """
-            if key in records_by_key:
-                existing_entry = records_by_key[key]
-                #keep the most complete entry
-                if get_completeness_score(row) > get_completeness_score(existing_entry):
-                    records_by_key[key] = row  
-            else:
-                records_by_key[key] = row
-
-        #pass current row to store most completed row 
-        store_record(key1)
-        store_record(key2)
-        store_record(key3)
-
-    #convert to DataFrame
-    deduplicated_df = pd.DataFrame(records_by_key.values())
-
-    #object to store duplicate records by date 
-    records_by_date = {}
-
-    #iterate over all rows, searching for duplicates based on similar dates + corrected dates
-    for _, row in deduplicated_df.iterrows():
-        date_issued = row["Date Issued"]
-        date_list = extract_dates(date_issued)
-
-        #check if any date in this row already exists in our records
-        existing_key = None
-        for key, existing_entry in records_by_date.items():
-            existing_dates = extract_dates(existing_entry["Date Issued"])
-            if any(date in existing_dates for date in date_list):
-                existing_key = key
-                break
-        
-        #duplicate date found 
-        if existing_key:
-            existing_entry = records_by_date[existing_key]
-
-            #prefer the entry with "corrected" in its Date Issued field, meaning it has more complete date data
-            if "corrected" in date_issued.lower() and "corrected" not in existing_entry["Date Issued"].lower():
-                records_by_date[existing_key] = row 
-            elif "corrected" not in date_issued.lower() and "corrected" in existing_entry["Date Issued"].lower():
-                pass 
-            else:
-                #keep the more complete entry (fewer empty fields)
-                if row.count() > existing_entry.count():
-                    records_by_date[existing_key] = row
+        match = next((entry for entry in kept if entry[1] & keys), None)
+        if match is None:
+            kept.append([row, keys])
         else:
-            records_by_date[tuple(date_list)] = row  
-    
-    return pd.DataFrame(records_by_date.values())
+            #keep the most complete entry
+            if get_completeness_score(row) > get_completeness_score(match[0]):
+                match[0] = row
+            match[1] |= keys
+
+    #stage 2: group rows with overlapping dates
+    groups = []
+    for row, _ in kept:
+        dates = extract_dates(row["Date Issued"])
+        group = next((g for g in groups if g[0] & dates), None)
+        if group is None:
+            groups.append([dates, [row]])
+        else:
+            group[0] |= dates
+            group[1].append(row)
+
+    def pick_source(rows):
+        """ Auxiliary function that keeps one source's rows for a date. A source is the data source (_origin) & whether
+            the row is OBP or newsletter sourced, as the wiki lists the same update in both its newsletter & OBP tables
+            (e.g GB 2010-06-30). The source listing the most rows is kept, on a tie the newsletter (more detailed Change
+            & corrected dates), then the first seen. If original & "corrected" dates are mixed, the "corrected" rows are kept. """
+        # ponytail: row count picks the source within one data source, as the wiki tables don't share wording to pair on
+        if not rows:
+            return rows
+        origin = lambda row: (row.get("_origin", ""), "Online Browsing Platform" in str(row["Source"]))
+        origins = [origin(row) for row in rows]
+        best_origin = max(dict.fromkeys(origins), key=lambda o: (origins.count(o), not o[1]))
+        rows = [row for row in rows if origin(row) == best_origin]
+        corrected = [row for row in rows if "corrected" in row["Date Issued"].lower()]
+        if corrected and len(corrected) < len(rows) and len({row["Date Issued"] for row in rows}) > 1:
+            rows = corrected
+        #1 update listed in 2 tables, one with only its code changes & the other only its description (e.g NO wiki), is merged
+        if len(rows) == 2:
+            for row, other in (rows, rows[::-1]):
+                if not (row["Description of Change"].strip() or other["Change"].strip()):
+                    row = row.copy()
+                    row["Description of Change"] = other["Description of Change"]
+                    return [row]
+        return rows
+
+    def merge_iso(wiki_rows, iso_rows):
+        """ Auxiliary function that pairs each ISO row with its most similar wiki row, best pairs first. A pair is one
+            update: the wiki's Change (e.g the list of code changes) is kept & the official ISO wording becomes the
+            Description of Change, or the Change if the wiki has none. A newsletter row keeps the newsletter's own wording,
+            unless it's unlike ISO's (e.g SS 2011-12-13). Unpaired rows of either source are kept as is
+            (e.g MK 2020-03-02 "Addition of the article 'the'" is only listed by ISO). """
+        text = lambda row: f"{row['Change']} {row['Description of Change']}".strip().lower()
+        pairs = sorted(((SequenceMatcher(None, text(w), text(i)).ratio(), a, b)
+            for a, w in enumerate(wiki_rows) for b, i in enumerate(iso_rows)), key=lambda p: -p[0])
+        merged, used_wiki, used_iso = list(wiki_rows), set(), set()
+        for _, a, b in pairs:
+            if a in used_wiki or b in used_iso:
+                continue
+            used_wiki.add(a)
+            used_iso.add(b)
+            row = wiki_rows[a].copy()
+            iso_text = iso_rows[b]["Change"] or iso_rows[b]["Description of Change"]
+            wiki_text = row["Description of Change"] or row["Change"]
+            if row["Source"].startswith("Newsletter") and SequenceMatcher(None, wiki_text.lower(), iso_text.lower(), autojunk=False).ratio() >= 0.6:
+                continue
+            if row["Change"].strip():
+                row["Description of Change"] = iso_text
+            else:
+                row["Change"], row["Description of Change"] = iso_text, ""
+            merged[a] = row
+        return merged + [row for b, row in enumerate(iso_rows) if b not in used_iso]
+
+    records = []
+    for _, rows in groups:
+        wiki_rows = pick_source([row for row in rows if row.get("_origin", "") != "iso"])
+        iso_rows = pick_source([row for row in rows if row.get("_origin", "") == "iso"])
+        records.extend(merge_iso(wiki_rows, iso_rows))
+
+    return pd.DataFrame(records, columns=iso3166_updates_df.columns)
 
 def convert_to_alpha2(alpha_code: str) -> str:
     """ 
@@ -498,11 +632,15 @@ def correct_columns(cols: list) -> list:
         "code / subdivision change": "Change"
     }
 
+    #match columns case-insensitively and ignoring spacing around "/", e.g "Code / subdivision change" & "Short description of change (en-gb)" on GB wiki
+    normalise = lambda col: re.sub(r"\s*/\s*", "/", col.strip().rstrip(".")).lower()
+    rename_rules = {normalise(key): value for key, value in rename_rules.items()}
+
     #apply column renaming rules in order
     renamed_cols = []
     for col in cols:
         col_cleaned = col.strip().rstrip(".")  # Remove full stop at end
-        renamed_cols.append(rename_rules.get(col_cleaned, col_cleaned))  
+        renamed_cols.append(rename_rules.get(normalise(col_cleaned), col_cleaned))
 
     return renamed_cols
 
@@ -551,8 +689,15 @@ def table_to_array(table_tag: Tag, soup: BeautifulSoup) -> tuple:
     table = [[None] * colcount for _ in rows]
     rowspans = {}
 
-    #iterate over all table rows (<tr>), extract cell values from tr td table elements 
+    #per row: rowspans of the cells starting on it & whether a cell from an earlier row spans into it
+    row_start_spans = [[] for _ in rows]
+    spanned_from_above = [False] * len(rows)
+    #table positions whose cell only contains a citation (e.g IN wiki Source column)
+    citation_only = set()
+
+    #iterate over all table rows (<tr>), extract cell values from tr td table elements
     for row, row_elem in enumerate(rows):
+        spanned_from_above[row] = bool(rowspans)
         span_offset = 0
         for col, cell in enumerate(row_elem.find_all(['td', 'th'], recursive=False)):
             col += span_offset
@@ -564,18 +709,22 @@ def table_to_array(table_tag: Tag, soup: BeautifulSoup) -> tuple:
             rowspan = rowspans[col] = int(cell.get('rowspan', 1)) or len(rows) - row
             colspan = int(cell.get('colspan', 1)) or colcount - col
             span_offset += colspan - 1
+            row_start_spans[row].append(rowspan)
 
             ## Replace breakpoints <br> at end of lines with a full stop for continuity ##
 
             # convert <br>, </br> and <br/> tags to a unique placeholder before extracting text
             for br in cell.find_all("br"):
-                br.replace_with("|||") 
+                br.replace_with("|||")
+            #list items (e.g "columns list" of code changes on CN wiki) are separated the same as line breaks
+            for li in cell.find_all("li"):
+                li.append("|||")
 
             #extract text after replacing <br> tags
             value = cell.get_text().strip()
 
             #use regex to ensure <br> placeholders are replaced with ". " only after sentences, they shouldn't appear after ":", replace remaining ||| placeholders with space
-            value = re.sub(r'(\w[^\.\n:])\|\|\|', r'\1. ', value) 
+            value = re.sub(r'([^\s\.:;,\|]) *\|\|\|', r'\1. ', value)
             value = re.sub(r':\s*\|\|\|', ': ', value) 
             value = value.replace("|||", " ")  
 
@@ -596,7 +745,8 @@ def table_to_array(table_tag: Tag, soup: BeautifulSoup) -> tuple:
             for link in links:
                 href = link['href']
                 #ignore internal wiki links (/wiki/...) and protocol-relative wikipedia article links (//en.wikipedia.org/wiki/...)
-                if not href.startswith('/wiki/') and '//en.wikipedia.org/wiki/' not in href:
+                #& links to a section of the page itself (#Codes_before_Newsletter_II-3 on LV wiki)
+                if not href.startswith(('/wiki/', '#')) and '//en.wikipedia.org/wiki/' not in href:
                     link_texts.append(href)
 
             #remove citation brackets from text, if applicable
@@ -613,15 +763,21 @@ def table_to_array(table_tag: Tag, soup: BeautifulSoup) -> tuple:
                     link_texts.clear()
 
                     #look for all links within the citation element
+                    #a cell that is only a citation (e.g IN wiki Source column) uses the citation title unquoted, like other Source cells
+                    is_citation_only = value.strip(" .") == ""
+                    if is_citation_only:
+                        citation_only.update(product(range(row, row + rowspan), range(col, col + colspan)))
                     citation_links = citation_elem.find_all('a', href=True)
                     link_texts = [
-                        f"{citation_link.get_text(strip=True)} - {citation_link['href']}"
+                        f"{citation_link.get_text(strip=True).strip(chr(34) + '“”') if is_citation_only else citation_link.get_text(strip=True)} - {citation_link['href']}"
                         for citation_link in citation_links if citation_link['href'].startswith('http')
+                        and '//en.wikipedia.org/wiki/' not in citation_link['href']
                     ]
-        
-            #append links to the value if applicable, strip brackets and "-""
+
+            #append links to the value if applicable, strip brackets and "-", the trailing full stop
+            #of an empty cell would otherwise leave a leading " - " in the value
             if link_texts:
-                value = value.lstrip(" (")
+                value = value.rstrip(".").lstrip(" (")
                 value += " - " + ", ".join(link_texts)
                 value = value.lstrip(" - ")
 
@@ -672,7 +828,29 @@ def table_to_array(table_tag: Tag, soup: BeautifulSoup) -> tuple:
 
     #remove any "." from end of first embedded list which is the list of columns
     if (table):
-        table[0] = [item.rstrip('.') for item in table[0]]
+        table[0] = [(item or "").rstrip('.') for item in table[0]]
+
+        #a citation-only cell is only meaningful in the Source column, empty it elsewhere (e.g IN wiki Changes column)
+        source_cols = {c for c, name in enumerate(correct_columns([item or "" for item in table[0]])) if name == "Source"}
+        for r, c in citation_only:
+            if r > 0 and c not in source_cols:
+                table[r][c] = ""
+
+        #merge rows of a single update split over several rows, i.e 2+ cells (e.g date & source) start on
+        #the same row and span exactly the same rows, with no earlier cell spanning into them (e.g IN wiki)
+        # ponytail: layout heuristic, FR (date span inside a longer source span) & TZ (1 spanned cell) are left unmerged
+        merged_table, r = [table[0]], 1
+        while r < len(table):
+            spans = [s for s in row_start_spans[r] if s > 1]
+            if len(spans) >= 2 and len(set(spans)) == 1 and not spanned_from_above[r]:
+                block = table[r:r + spans[0]]
+                merged_table.append(["; ".join(dict.fromkeys(v.rstrip(".") for v in values if v)) + "." if any(values) else ""
+                    for values in zip(*block)])
+                r += spans[0]
+            else:
+                merged_table.append(table[r])
+                r += 1
+        table = merged_table
 
     return table
 
@@ -778,7 +956,7 @@ def remove_corrected_date(row: str) -> str:
 
     Returns
     =======
-    :re.sub(r'\s+', ' ', cleaned_row.replace('.', '').strip()): str
+    :cleaned_row: str
         row date string with corrected date removed.
     """
     #remove corrected date text within parentheses (e.g., "(corrected ...)")
@@ -925,7 +1103,7 @@ def export_updates(iso3166_updates_data: dict, export_folder: str="iso3166-updat
             if (csv_iso3166_df["Country Code"].nunique() == 1):
                 csv_iso3166_df.drop("Country Code", axis=1, inplace=True)
             else:
-                csv_iso3166_df.sort_values('Country Code', inplace=True)
+                csv_iso3166_df.sort_values('Country Code', kind="stable", inplace=True)
 
             #iterate over dict, removing 'Country Code' from nested dicts which isn't required for JSON export
             iso3166_updates_data = {k: [{key: val for key, val in record.items() if key != 'Country Code'} for record in v] for k, v in iso3166_updates_data.items()}
@@ -1125,7 +1303,66 @@ def add_remarks_data(iso3166_df: pd.DataFrame, remarks_data: dict, add_once_per_
 
     return iso3166_df
 
-def manual_updates(iso3166_updates: dict, year: str, year_range: bool=False, year_greater_than: bool=False, 
+#known spelling, code & punctuation mistakes in the ISO OBP change history text, signed off in the
+#"ISO OBP typo hard fixes" report: (alpha-2 code, Date Issued, text to find, replacement)
+ISO_TYPO_FIXES = [
+    #spelling
+    ("BO", "2024-02-29", "with a coma", "with a comma"),
+    ("FM", "2024-02-29", "with a coma", "with a comma"),
+    ("IR", "2024-02-29", "with a coma", "with a comma"),
+    ("KP", "2024-02-29", "with a coma", "with a comma"),
+    ("VE", "2024-02-29", "with a coma", "with a comma"),
+    ("FM", "2024-02-29", "Micronesia Federate states", "Micronesia (Federated States of)"),
+    ("FR", "2021-11-25", "departemental", "departmental"),
+    ("FR", "2021-11-25", "parent subdivion", "parent subdivision"),
+    ("GR", "2019-11-22", "corrrection", "correction"),
+    ("ID", "2014-10-30", "formely", "formerly"),
+    ("JP", "2015-11-27", "Delation of", "Deletion of"),
+    ("LT", "2014-10-31", "Add of 7 city municipality, 44 district municipality and 9 municipality",
+        "Addition of 7 city municipalities, 44 district municipalities and 9 municipalities"),
+    ("NP", "2022-11-29", "location variation for NP-2", "local variation for NP-P2"),
+    ("OM", "2015-11-27", "governate", "governorate"),
+    ("PK", "2017-11-23", "‘alāqahilaqa", "‘alāqah"),
+    ("ZM", "2020-11-24", "Correction du Code Source", "Correction of the Code Source"),
+    #codes
+    ("LA", "2016-11-15", "LA-O, A-KH", "LA-HO, LA-KH"),
+    ("LA", "2016-11-15", "LA-XI, LA-XI", "LA-XI"),
+    ("MH", "2017-11-23", "MH-WTH, WTJ", "MH-WTH, MH-WTJ"),
+    #punctuation & repetition
+    ("BG", "2013-02-06", "Alignment with ISO 3166-2 of the local short name Alignment with ISO 3166-2 of the local short name",
+        "Alignment with ISO 3166-2 of the local short name"),
+    ("CN", "2017-11-23", "CN-HL CN-JS", "CN-HL, CN-JS"),
+    ("NP", "2022-11-29", "NP-SE: Update", "NP-SE; Update"),
+    ("ID", "2026-08-26", "typo :", "typo:"),
+]
+
+def fix_iso_typos(iso3166_updates: dict) -> dict:
+    """
+    Correct known typos in the ISO OBP text of the updates (ISO_TYPO_FIXES). Each fix only
+    applies to its country's updates whose Date Issued starts with the fix's date (so
+    "(corrected ...)" dates still match), in both the Change and Description of Change
+    attributes. Running it again changes nothing.
+
+    Parameters
+    ==========
+    :iso3166_updates: dict
+        exported updates dict, keyed by alpha-2 code.
+
+    Returns
+    =======
+    :iso3166_updates: dict
+        input updates dict with the typos corrected, edited in place.
+    """
+    # ponytail: exact strings scoped to country + date, no warning when ISO fixes a typo upstream & a fix stops matching
+    for alpha2, date, find, replace in ISO_TYPO_FIXES:
+        for update in iso3166_updates.get(alpha2, []):
+            if update.get("Date Issued", "")[:10] == date:
+                for attribute in ("Change", "Description of Change"):
+                    if isinstance(update.get(attribute), str):
+                        update[attribute] = update[attribute].replace(find, replace)
+    return iso3166_updates
+
+def manual_updates(iso3166_updates: dict, year: str, year_range: bool=False, year_greater_than: bool=False,
     year_less_than: bool=False, year_not_equal: bool=False) -> dict:
     """
     Nothing's perfect, and that includes the data on the wiki and ISO page. 
@@ -1160,32 +1397,44 @@ def manual_updates(iso3166_updates: dict, year: str, year_range: bool=False, yea
     :iso3166_updates: dict
         exported updates dict with manual changes added to it.
     """
-    #updates data that needs to be manually added to object, if there is an Add attribute the full object needs to be added, if there is Delete the object will be deleted, otherwise just the individual attribute values per object will be changed
-    manual_updates = {"AE": [{"Date Issued": "2015-11-27", "Change": "Change of spelling of AE-AJ, AE-RK; addition of local variation of AE-FU, AE-RK, AE-UQ; update List Source."}],
-                            "CN": [{"Date Issued": "2017-11-23", "Description of Change": "Change of subdivision code from CN-15 to CN-NM, CN-45 to CN-GX, CN-54 to CN-XZ, CN-64 to CN-NX, CN-65 to CN-XJ, CN-11 to CN-BJ, CN-12 to CN-TJ, CN-31 to CN-SH, CN-50 to CN-CQ, CN-13 to CN-HE, CN-14 to CN-SX, CN-21 to CN-LN, CN-22 to CN-JL, CN-23 to CN-HL, CN-32 to CN-JS, CN-33 to CN-ZJ, CN-34 to CN-AH, CN-35 to CN-FJ, CN-36 to CN-JX, CN-37 to CN-SD, CN-41 to CN-HA, CN-42 to CN-HB, CN-43 to CN-HN, CN-44 to CN-GD, CN-46 to CN-HI, CN-51 to CN-SC, CN-52 to CN-GZ, CN-53 to CN-YN, CN-61 to CN-SN, CN-62 to CN-GS, CN-63 to CN-QH, CN-71 to CN-TW, CN-91 to CN-HK, CN-92 to CN-MO; change of subdivision name of CN-NM, CN-GX, CN-XZ, CN-NX, CN-XJ, CN-BJ, CN-TJ, CN-SH, CN-CQ, CN-HE, CN-SX, CN-LN, CN-JL, CN-HL, CN-JS, CN-ZJ, CN-AH, CN-FJ, CN-JX, CN-SD, CN-HA, CN-HB, CN-HN, CN-GD, CN-HI, CN-SC, CN-GZ, CN-YN, CN-SN, CN-GS, CN-QH, CN-TW, CN-HK, CN-MO; addition of remark in parentheses to subdivision name for CN-HK, CN-MO in eng; addition of region CN-MO in por; update Code Source; update List Source."}],
-                            "CZ": [{"Date Issued": "2016-11-15", "Description of Change": "Addition of category name of “capital city” in eng, fra, ces; change of subdivision category of CZ-10 from region to capital city; change of spelling of CZ-802, CZ-806, CZ-63; typographical correction of CZ-615; addition of districts CZ-116 to CZ-122; change of parent subdivision from CZ-JC to CZ-31, CZ-JM to CZ-64, CZ-KA to CZ-41, CZ-KR to CZ-52, CZ-LI to CZ-51, Z-O to CZ-80, CZ-OL to CZ-71, CZ-PA to CZ-53, CZ-PL to CZ-32, CZ-ST to CZ-20, CZ-US to CZ-42, CZ-VY to CZ-63, CZ-ZL to CZ-72; change of subdivision code from CZ-621 to CZ 641, CZ-624 to CZ 644; CZ-622 to CZ 642, CZ-623 to CZ 643, CZ‐625 to 645, CZ-611 to CZ 631, CZ-612 to CZ 632, CZ-613 to CZ 633, CZ-10A to CZ 110, CZ-10B to CZ 111, CZ-10C to CZ 112, CZ-10D to CZ 113, CZ-10E to CZ 114, CZ-10F to CZ 115, CZ-614 to CZ 634, CZ-626 to CZ 646, CZ-615 to CZ 635, CZ-627 to CZ 647, CZ-PR to CZ-10; update List Source."}],
-                            "GB": [{"Date Issued": "2014-10-30", "Change": "Add GB-IOS."}, {"Date Issued": "2015-11-27", "Change": "Deletion of district council areas GB-ANT, GB-ARD, GB-ARM, GB-BLA, GB-BLY, GB-BNB, GB-CKF, GB-CSR, GB-CLR, GB-CKT, GB-CGV, GB-DRY, GB-DOW, GB-DGN, GB-FER, GB-LRN, GB-LMV, GB-LSB, GB-MFT, GB-MYL, GB-NYM, GB-NTA, GB-NDN, GB-OMH, GB-STB; change of subdivision category from district council area to district GB-BFS; addition of districts GB-ANN, GB-AND, GB-ABC, GB-CCG, GB-DRS, GB-FMO, GB-LBC, GB-MEA, GB-MUL, GB-NMD; update List Source."}],                            
-                            "FR": [{"Date Issued": "2021-11-25", "Description of Change": "Addition of category European collectivity in eng & fra; Addition of European collectivity FR-6AE; Addition of metropolitan collectivity with special status FR-69M; Change of category name from metropolitan department to metropolitan collectivity with special status for FR-75; Change of subdivision code from FR-75 to FR-75C; Addition of category overseas departemental collectivity in eng & fra; Change of category name from overseas department to overseas departemental collectivity for FR-971, FR-974, FR-976; Addition of category overseas unique territorial collectivity in eng & fra; Change of category name from overseas department to overseas unique territorial collectivity for FR-972, FR-973; Deletion of category name overseas department; Deletion of overseas region FR-GF, FR-GP, FR-MQ, FR-RE, FR-YT; Deletion of category name overseas region; Change of parent subdivision of FR-67, FR-68; Deletion of parent subdivision of FR-971, FR-972, FR-973, FR-974, FR-976; Modification of Remark part 2; Update List Source and Code Source."}, {"Date Issued": "2016-11-15", "Change": "Correction of the OBP entry error as follows: deletion of Clipperton Island, France, Metropolitan in the name field for Territory.", "Add": 1}],
-                            "IQ": [{"Date Issued": "2016-11-15", "Change": "Addition of romanization system BGN/PCGN 2007 (kur); addition of the remark; addition of governorate IQ-SU, IQ-DA, IQ-AR in kur, update list source.", "Add": 1}],
-                            "ME": [{"Date Issued": "2018-03-26", "Change": "Deletion of remark part 2. (Remark part 2: Montenegro was formerly part of former entries: YUGOSLAVIA (YU, YUG, 891) then SERBIA AND MONTENEGRO (CS, SCG, 891)).", "Add": 1}],
-                            "MK": [{"Date Issued": "2020-03-02", "Change": "Addition of the article 'the' before the full name.", "Add": 1}, {"Date Issued": "2020-03-02", "Change": "Deletion of municipality MK-85; Change of subdivision code from MK-02 to MK-802, MK-03 to MK-201, MK-04 to MK-501, MK-05 to MK-401, MK-06 to MK-601, MK-07 to MK-402, MK-08 to MK-602, MK-10 to MK-403, MK-11 to MK-404, MK-12 to MK-301, MK-13 to MK-101, MK-14 to MK-202, MK-16 to MK-603, MK-18 to MK-405, MK-19 to MK-604, MK-20 to MK-102, MK-21 to MK-303, MK-22 to MK-304, MK-23 to MK-203, MK-24 to MK-103, MK-25 to MK-502, MK-26 to MK-406, MK-27 to MK-503, MK-30 to MK-605, MK-32 to MK-806, MK-33 to MK-204, MK-34 to MK-807, MK-35 to MK-606, MK-36 to MK-104, MK-37 to MK-205, MK-40 to MK-307, MK-41 to MK-407, MK-42 to MK-206, MK-43 to MK-701, MK-44 to MK-702, MK-45 to MK-504, MK-46 to MK-505, MK-47 to MK-703, MK-48 to MK-704, MK-49 to MK-105, MK-50 to MK-607, MK-51 to MK-207, MK-52 to MK-308, MK-53 to MK-506, MK-54 to MK-106, MK-55 to MK-507, MK-56 to MK-408, MK-58 to MK-310, MK-59 to MK-810, MK-60 to MK-208, MK-61 to MK-311, MK-62 to MK-508, MK-63 to MK-209, MK-64 to MK-409, MK-65 to MK-705, MK-66 to MK-509, MK-67 to MK-107, MK-69 to MK-108, MK-70 to MK-812, MK-71 to MK-706, MK-72 to MK-312, MK-73 to MK-410, MK-74 to MK-813, MK-75 to MK-608, MK-76 to MK-609, MK-78 to MK-313, MK-80 to MK-109, MK-81 to MK-210, MK-82 to MK-816, MK-83 to MK-211; Typographical correction of subdivision name of MK-816, addition of municipality MK-801, MK-803, MK-804, MK-805, MK-808, MK-809, MK-811, MK-814, MK-815, MK-817; Change of subdivision name of MK-304, MK-607; Update List Source; Update Code Source."}],                            
-                            "NO": [{"Date Issued": "2019-04-09", "Change": "Change of subdivision code from NO-23 to NO-50."}],
-                            "SI": [{"Date Issued": "2010-06-30", "Change": "Subdivisions added: SI-195 Apače. SI-196 Cirkulane. SI-207 Gorje. SI-197 Kostanjevica na Krki. SI-208 Log-Dragomer. SI-198 Makole. SI-199 Mokronog-Trebelno. SI-200 Poljčane. SI-209 Rečica ob Savinji. SI-201 Renče-Vogrsko. SI-202 Središče ob Dravi. SI-203 Straža. SI-204 Sveta Trojica v Slovenskih goricah. SI-210 Sveti Jurij v Slovenskih goricah. SI-205 Sveti Tomaž. SI-211 Šentrupert. SI-206 Šmarješke Toplice.", "Description of Change": "Update of the administrative structure and languages and update of the list source", "Source": "Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf."}],
-                            "SS": [{"Date Issued": "2011-12-13 (corrected 2011-12-15)", "Description of Change": "Addition of code and its administrative subdivisions to align ISO 3166-1 and ISO 3166-2."}],
-                            "TD": [{"Date Issued": "2020-11-24", "Description of Change": "Change of subdivision category region to province; Modification of spelling for TD-BA, TD-LO, TD-LR, TD-TA, TD-WF in ara; Addition of local variation for TD-BG in fra; Addition of subdivision name of TD-EE, TD-EO in ara; Update List Source."}],
-                            "TZ": [{"Date Issued": "2019-02-14", "Delete": 1}],
-                            "XK": []}
-
-    #manual updates for India, error with parsing Indian data from wiki - updated in next version release 
-    manual_updates_in = [{"Change": "IN-DH Dadra and Nagar Haveli and IN-DD Diu and Daman; Addition of Indian system of transliteration.", "Description of Change": "Deletion of Union territory; Addition of Union territory; Correction of spelling; Update list source and correction of the code source.", "Date Issued": "2024-11-11", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "Change of subdivision code from IN-OR to IN-OD, from IN-CT to IN-CG, from IN-TG to IN-TS, from IN-UT to IN-UK; Deletion of the asterisk from IN-JH; Update Code Source.", "Description of Change": "", "Date Issued": "2023-11-23", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "Deletion of Union territory IN-DD, IN-DN; Addition of Union territory IN-DH; Correction of spelling for IN-AR, IN-BR, IN-CH, IN-CT, IN-DH, IN-GJ, IN-HP, IN-HR, IN-JH, IN-JK, IN-KA, IN-LA, IN-MH, IN-ML, IN-NL, IN-RJ, IN-TG, IN-TN, IN-UT; Addition of romanization system 'Indian System of Transliteration'; Update List Source; Correction of the Code Source.", "Description of Change": "", "Date Issued": "2020-11-24", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "Change of subdivision category from state to Union territory for IN-JK; Addition of Union territory IN-LA; Update List Source.", "Description of Change": "", "Date Issued": "2019-11-22", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "Add 1 state IN-TG; change spelling of IN-OR; update List Source and Code Source.", "Description of Change": "", "Date Issued": "2014-10-30", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "Addition of local generic administrative terms, update of the official languages according to ISO 3166-2, addition of a comment and source list update.", "Description of Change": "", "Date Issued": "2011-12-13", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "IN-WB West Bengal/Banga → IN-WB West Bengal.", "Description of Change": "Error correction: Reintroduction of old name form in IN-WB.", "Date Issued": "2002-12-10", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "IN-RJ Rajasthan → IN-RJ Rājasthān; IN-CH Chhattīsgarh → IN-CT Chhattīsgarh.", "Description of Change": "Spelling correction; Error correction: Duplicate use of IN-CH corrected.", "Date Issued": "2002-08-20", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."},
-                        {"Change": "IN-CH Chhattīsgarh. IN-JH Jhārkhand. IN-UL Uttarānchal; IN-WB West Bengal → IN-WB West Bengal/Banga; As per the Indian system of transliteration; ISO 3166 Maintenance Agency.", "Description of Change": "Partial reorganization of subdivision layout with the addition of three new states; Addition of an alternative name for one state; Spelling corrections; New list source.", "Date Issued": "2002-05-21", "Source": "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN."}]
+    #corrections to individual updates, by country & date. "Replace" corrects a part of the update's text & does nothing once the data source
+    #itself is corrected, so prefer it. Otherwise "Add" adds the object, "Delete" deletes it & any other attributes overwrite its values
+    manual_updates = {
+        "CA": [{"Date Issued": "2002-05-21", "Replace": {"Codes: CA-NF Newfoundland -> CA-NL Newfoundland and Labrador": "Name change: CA-NF Newfoundland -> Newfoundland and Labrador"}}],
+        "CZ": [{"Date Issued": "2016-11-15", "Replace": {"CZ-625 to 645": "CZ-625 to CZ-645", ", Z-O to": ", CZ-MO to"}}],
+        "EG": [{"Date Issued": "2007-12-13", "Replace": {"Subdivision added: EG-LX": "Subdivisions added: EG-LX"}}],
+        "ES": [{"Date Issued": "2010-02-03", "Replace": {"Codes: (to correct duplicate use).": "Codes (to correct duplicate use):", "La Rioja: (autonomous": "La Rioja (autonomous"}}],
+        "FI": [{"Date Issued": "2022-11-29", "Replace": {"Name change: Satakunda": "Name change: FI-17 Satakunda"}}],
+        "FR": [{"Date Issued": "2016-11-15", "Replace": {"FR-GR, FR-MQ": "FR-GF, FR-MQ"}}],
+        "GB": [{"Date Issued": "2010-06-30", "Replace": {"Update and reorganisation of the subdivision data, update of the list source.":
+            "Update and reorganization of the subdivision data and update of the list source."}}],
+        #the second edition's note is the description, as for the other countries' 2007-12-13 updates
+        "GN": [{"Date Issued": "2007-12-13", "Change": "Updated or new codes listed in the second edition of ISO 3166-2 (details not given).",
+            "Description of Change": "Second edition of ISO 3166-2 (this change was not announced in a newsletter).",
+            "Source": "ISO 3166-2:2007 - https://www.iso.org/standard/39718.html."}],
+        "GR": [{"Date Issued": "2016-11-15", "Replace": {" R-7,": " GR-17,", "GR-12, GR-31": "GR-12, GR-13, GR-31"}}],
+        "MA": [{"Date Issued": "2018-04-20", "Replace": {"MA-01 - MA-16. MA-MDF. MA-MMD.": "MA-01 - MA-16. MA-MMD."}}],
+        "MV": [{"Date Issued": "2018-11-26", "Replace": {"MV-04 Ari Atholhu Uthuruburi ->": "MV-04 Felidhu Atholhu ->", "MV-14 Ari Atholhu Uthuruburi ->": "MV-14 Nilandhe Atholhu Uthuruburi ->",
+            "MV-27 -> Huvadhuatholhu": "MV-27 Huvadhu Atholhu Uthuruburi -> Huvadhuatholhu", "MV-UN and. MV-US": "MV-UN and MV-US"}}],
+        "PL": [{"Date Issued": "2018-11-26", "Replace": {f"{old} -> {new}.": f"PL-{old} -> PL-{new}." for old, new in (pair.split("-") for pair in
+                "DS-02 KP-04 LB-08 LD-10 LU-06 MA-12 MZ-14 OP-16 PD-20 PK-18 PM-22 SK-26 SL-24 WN-28 WP-30 ZP-32".split())}},
+            {"Date Issued": "2023-11-23", "Replace": {" 04 Kujawsko": " PL-04 Kujawsko", " 28 Warmińsko": " PL-28 Warmińsko"}}],
+        "SD": [{"Date Issued": "2015-11-27", "Replace": {"SD-DN ? ->": "SD-DN ->", "SD-NO ? ->": "SD-NO ->"}}],
+        "TL": [{"Date Issued": "2011-12-13", "Replace": {"Spelling change. TL-DI": "Spelling change: TL-DI"}}],
+        "TW": [{"Date Issued": "2016-11-15", "Replace": {"(each) district -> county (each) municipality -> city": "Subdivision category changes: (each) district -> county; (each) municipality -> city"}},
+            {"Date Issued": "2015-11-27", "Replace": {
+                "Subdivision added: Kinmen (district): TW-KIN. Lienchiang (district): TW-LIE. New Taipei (special municipality): TW-NWT.":
+                    "Subdivisions added: TW-KIN Kinmen (district). TW-LIE Lienchiang (district). TW-NWT New Taipei (special municipality).",
+                "Subdivision deleted: Kaohsiung (district): TW-KHQ. Tainan (district): TW-TNQ. Taipei (district): TW-TPQ. Taichung (district): TW-TXQ.":
+                    "Subdivisions deleted: TW-KHQ Kaohsiung (district). TW-TNQ Tainan (district). TW-TPQ Taipei (district). TW-TXQ Taichung (district).",
+                "Subdivision category changed: Taoyuan (TW-TAO): district": "Subdivision category changes: TW-TAO Taoyuan: district",
+                "Tainan (TW-TNN):": "TW-TNN Tainan:", "Taichung (TW-TXG):": "TW-TXG Taichung:"}}],
+        "UG": [{"Date Issued": "2016-11-15", "Replace": {"UG-314 to G-315": "UG-314 to UG-315", "UG-421 to UG-22, G-422": "UG-421 to UG-422, UG-422"}}],
+        "VN": [{"Date Issued": "2011-12-13", "Replace": {"Subdivision layout: 5 provinces -> 5 municipalities": "Codes: Can Tho: VN-48 -> VN-CT. Da Nang: VN-60 -> VN-DN. Ha Noi: VN-64 -> VN-HN. Hai Phong: VN-62 -> VN-HP. Ho Chi Minh: VN-65 -> VN-SG. "
+            "Subdivision category changes: VN-CT, VN-DN, VN-HN, VN-HP, VN-SG province -> municipality"}}],
+        "YE": [{"Date Issued": "2015-11-27", "Replace": {"YE-AD. YE-AM. YE-BA. YE-DA. YE-MA.": "YE-AD, YE-AM, YE-BA, YE-DA, YE-MA."}}],
+        "ZA": [{"Date Issued": "2004-03-08", "Replace": {"Subdivision: ZA-NP": "Codes: ZA-NP"}}]
+    }
 
     def extract_date(date_str):
         """ Extract original date from Date Issued attribute in YYYY-MM-DD format. """
@@ -1211,6 +1460,15 @@ def manual_updates(iso3166_updates: dict, year: str, year_range: bool=False, yea
             
             #updates per country
             entries = iso3166_updates[country_code]
+
+            #correct parts of the update's text, matching the date without any "corrected" date
+            if "Replace" in update:
+                for entry in entries:
+                    if entry["Date Issued"].startswith(date_issued):
+                        for attribute in ("Change", "Description of Change"):
+                            for old, new in update["Replace"].items():
+                                entry[attribute] = entry[attribute].replace(old, new)
+                continue
 
             #delete object from country's updates if delete attribute is set, using its date
             if delete_flag:
@@ -1243,9 +1501,11 @@ def manual_updates(iso3166_updates: dict, year: str, year_range: bool=False, yea
     for country_code, updates in iso3166_updates.items():
         updates.sort(key=lambda entry: extract_date(entry.get("Date Issued", "")), reverse=True)
 
-    #add manual updates data for India to object
-    if ("IN" in iso3166_updates):    
-        iso3166_updates["IN"] = manual_updates_in
+    #normalise every update in the object, converting any Unicode hyphens in its
+    #attributes to ASCII and enforcing its own country code in any OBP source URL,
+    #guarding against bad data in the scraped updates and manual updates above
+    for country_code, updates in iso3166_updates.items():
+        iso3166_updates[country_code] = [normalise_update(update, country_code) for update in updates]
 
     #object to store year filtered updates
     filtered = {}
@@ -1281,6 +1541,38 @@ def manual_updates(iso3166_updates: dict, year: str, year_range: bool=False, yea
         iso3166_updates = filtered
 
     return iso3166_updates
+
+def validate_updates(iso3166_updates: dict, previous_updates: dict) -> list:
+    """
+    Check an export for errors that would otherwise go unnoticed: updates of the previous
+    export that are missing, & subdivisions listed as both deleted and added by one update.
+
+    Parameters
+    ==========
+    :iso3166_updates: dict
+        exported updates.
+    :previous_updates: dict
+        updates of the previous export, countries not in the new one are skipped.
+
+    Returns
+    =======
+    :warnings: list
+        description of each problem found.
+    """
+    warnings = []
+    for country_code, updates in iso3166_updates.items():
+        dates = {date for update in updates for date in re.findall(r"\d{4}-\d{2}-\d{2}", update["Date Issued"])}
+        for update in previous_updates.get(country_code, []):
+            if update["Date Issued"][:10] not in dates:
+                warnings.append(f"{country_code} {update['Date Issued']}: update in the previous export is missing")
+        for update in updates:
+            #codes listed after each heading, without a name as a code can be reused by a new subdivision (RU-PER) e.g "Subdivisions deleted: MA-MDF. MA-MMD. Subdivisions added: MA-BRR."
+            listed = {"deleted": set(), "added": set()}
+            for heading, action, text in re.findall(r"(Subdivisions? (deleted|added)):(.*?)(?=[A-Z][a-z]+ [^.:]*:|$)", update["Change"]):
+                listed[action] |= set(re.findall(rf"(?:^|\. ?|, ?)\s*({country_code}-[A-Z0-9]+)(?=[.,])", text))
+            for code in sorted(listed["deleted"] & listed["added"]):
+                warnings.append(f"{country_code} {update['Date Issued']}: {code} is listed as both deleted and added")
+    return warnings
 
 def merge_update_files(update_folder_path: str="") -> None:
     """
@@ -1392,7 +1684,7 @@ def export_to_csv_xml(input_json_path: str="", export_filename: str="") -> None:
             if (csv_iso3166_df["Country Code"].nunique() == 1):
                 csv_iso3166_df.drop("Country Code", axis=1, inplace=True)
             else:
-                csv_iso3166_df.sort_values('Country Code', inplace=True)
+                csv_iso3166_df.sort_values('Country Code', kind="stable", inplace=True)
 
             #iterate over dict, removing 'Country Code' from nested dicts which isn't required for JSON export
             iso3166_updates_data = {k: [{key: val for key, val in record.items() if key != 'Country Code'} for record in v] for k, v in iso3166_updates_data.items()}
@@ -1429,251 +1721,3 @@ def export_to_csv_xml(input_json_path: str="", export_filename: str="") -> None:
         f.write(pretty_xml_as_string)
 
     print(f"\nAll ISO 3166 updates exported to XML: {export_filename}.xml.\n")
-
-
-# def compare_updates_files(updates1_filepath: str, updates2_filepath: str, export_differences: bool=0) -> str:
-#     """
-#     This function allows you to import 2 separate exported updates JSON files and
-#     directly compare their object contents. Returned will be any missing or differing
-#     subdivision data between the 2 objects. This is similar to the check_for_updates
-#     function in the main iso3166-updates software but it allows you to import 2 files
-#     directly. check_for_updates is a fixed comparison between two objects.
-
-#     Parameters
-#     ==========
-#     :updates1_filepath: str
-#         filepath for first updates JSON.
-#     :updates2_filepath: str
-#         filepath for second updates JSON.
-#     :export_differences: bool
-#         export the differences between the 2 files to a CSV.
-
-#     Returns
-#     =======
-#     None
-
-#     Raises
-#     ======
-#     OSError:
-#         Invalid filepath to either of the two JSONs
-#     """
-#     #raise error if any of the two input update object files are invalid
-#     if not (os.path.isfile(updates1_filepath)):
-#         raise OSError(f"Invalid filepath for updates file: {updates1_filepath}.")
-#     if not (os.path.isfile(updates2_filepath)):
-#         raise OSError(f"Invalid filepath for updates file: {updates2_filepath}.")
-
-#     #separate object that holds any differences, if applicable, between the 2 objects
-#     iso3166_updates_differences = {}
-
-#     #open 2 updates object JSONs
-#     with open(updates1_filepath, "r", encoding="utf-8") as f:
-#         iso3166_updates_json1 = json.load(f)
-#     with open(updates2_filepath, "r", encoding="utf-8") as f:
-#         iso3166_updates_json2 = json.load(f)
-
-#     # print(iso3166_updates_json2)
-#     #iterate over all ISO 3166 updates data in 1st object, if update/row not found in second json, append to difference object
-#     for alpha_code, entries in iso3166_updates_json1.items():
-#         current_entries = iso3166_updates_json2.get(alpha_code, {})
-#         iso3166_updates_differences[alpha_code] = []
-
-#         #iterate over individual updates entries, add to object if not in existing other updates object
-#         for update in entries:
-#             print("update", update)
-#             print("entries", entries)
-
-#             if update not in current_entries:
-#                 updates_found = True
-#                 iso3166_updates_differences[alpha_code].append(update)
-
-#         #if current alpha-2 code has no new ISO 3166 updates associated with it, remove from temp object
-#         if not iso3166_updates_differences[alpha_code]:
-#             iso3166_updates_differences.pop(alpha_code, None)
-
-#     #print out any found updates 
-#     if (updates_found):
-
-#         print("Differences found between two ISO 3166 Updates data objects\n")
-
-#         #get total sum of new data updates for all countries in json
-#         total_updates = sum(len(v) for v in iso3166_updates_differences.values())
-#         total_countries = len(iso3166_updates_differences)
-        
-#         print(f"{total_updates} update(s) found for {total_countries} country/countries, these are outlined below")
-#         print("===================================================================\n\n")
-        
-#         #iterate over differences data in json
-#         for code in list(iso3166_updates_differences.keys()):
-            
-#             #output current country name and code
-#             print(f"{countries.get(alpha_2=code).name} ({code}):")
-            
-#             #iterate over rows of differences data and pretty print json
-#             for row in range(0, len(iso3166_updates_differences[code])):
-#                 pprint.pprint(iso3166_updates_differences[code][row], compact=True)
-#                 print("\n")
-#     else:
-#         print("No differences found between two input update objects.")
-
-#     print("iso3166_updates_differences")
-#     print(iso3166_updates_differences)
-#     #export the differences between the 2 objects to a CSV
-#     # if (export_differences):
-    
-#     return
-
-# def anomaly_detection(json_path: str, output_csv_path: str = None, api_key: str = None,
-#                       batch_size: int = 20) -> pd.DataFrame:
-#     """
-#     Detects anomalies in the ISO 3166 updates JSON using the OpenAI API.
-#     The dataset is processed in batches of countries to stay within model token limits.
-#     Each update entry is validated for correctness, consistency, structure, and plausibility.
-#     Results are written to a CSV with columns: country_code, anomaly_description.
-
-#     Parameters
-#     ==========
-#     :json_path: str
-#         Path to the iso3166-updates JSON file to analyse.
-#     :output_csv_path: str (optional)
-#         Path where the output CSV file will be saved.
-#         Defaults to 'anomalies.csv' in the current working directory.
-#     :api_key: str (optional)
-#         OpenAI API key. If not provided, attempts to load from the OPENAI_API_KEY
-#         environment variable (with dotenv support).
-#     :batch_size: int (default=20)
-#         Number of country codes to send in each API request. Reducing this value
-#         lowers per-request token usage at the cost of more API calls.
-
-#     Returns
-#     =======
-#     :pd.DataFrame
-#         DataFrame with columns: country_code, anomaly_description.
-
-#     Raises
-#     ======
-#     FileNotFoundError
-#         If the JSON file does not exist.
-#     ValueError
-#         If no OpenAI API key is found.
-#     """
-#     load_dotenv()
-
-#     if output_csv_path is None:
-#         output_csv_path = "anomalies.csv"
-
-#     if not os.path.exists(json_path):
-#         raise FileNotFoundError(f"JSON file not found: {json_path}")
-
-#     with open(json_path, 'r', encoding='utf-8') as f:
-#         iso3166_data = json.load(f)
-
-#     if api_key is None:
-#         api_key = os.getenv("OPENAI_API_KEY")
-#     if not api_key:
-#         raise ValueError(
-#             "OPENAI_API_KEY not found. Set the environment variable in a .env file "
-#             "or pass api_key as a parameter."
-#         )
-
-#     client = openai.OpenAI(api_key=api_key)
-
-#     system_prompt = (
-#         "You are a data quality auditor for a JSON dataset of ISO 3166-2 update history. "
-#         "You will be given a subset of the dataset (a JSON object mapping ISO 3166-1 alpha-2 "
-#         "country codes to arrays of update entries). Examine every entry of every country in "
-#         "the input and report all anomalies.\n\n"
-
-#         "SCHEMA — each update entry must have:\n"
-#         "  • Change: non-empty string (required)\n"
-#         "  • Description of Change: string (may be empty, but key must exist)\n"
-#         "  • Date Issued: YYYY-MM-DD string, optionally followed by '(corrected YYYY-MM-DD)'\n"
-#         "  • Source: non-empty string — an OBP URL or newsletter reference (required)\n\n"
-
-#         "ANOMALY TYPES TO DETECT:\n"
-#         "  Schema: missing/extra fields, wrong types, empty objects\n"
-#         "  Content: blank Change, missing Source, duplicate entries (same Change+Date+Source)\n"
-#         "  Date: invalid format, impossible calendar values (e.g. month > 12, day > 31), "
-#         "dates before 1974 or after today, malformed correction suffix\n"
-#         "  Source: non-HTTPS URL where HTTPS is expected, malformed OBP URL "
-#         "(pattern: https://www.iso.org/obp/ui/#iso:code:3166:<alpha2>), broken archive.org URL\n"
-#         "  Change text: subdivision codes not matching ISO 3166-2 pattern (<alpha2>-<alphanum>), "
-#         "lowercase codes, logical contradictions (e.g. subdivision deleted then later modified "
-#         "with no reinstatement)\n\n"
-
-#         "SEVERITY:\n"
-#         "  high — missing required field, invalid/impossible date, malformed structure\n"
-#         "  medium — suspicious URL, unexpected format, likely incorrect value\n"
-#         "  low — minor inconsistency (spacing, punctuation, stylistic)\n\n"
-
-#         "RULES:\n"
-#         "  • Report every anomaly individually — do not group or summarise.\n"
-#         "  • Report repeated occurrences separately.\n"
-#         "  • When unsure, flag as a possible anomaly and explain.\n"
-#         "  • Output ONLY a valid JSON object — no prose, no markdown, no trailing commas.\n\n"
-
-#         "OUTPUT FORMAT:\n"
-#         '{"anomalies": [{"country_code": string, "index": number, "attribute": string, '
-#         '"value": any, "issue_type": string, "severity": "low"|"medium"|"high", "details": string}]}\n'
-#         'If no anomalies found: {"anomalies": []}'
-#     )
-
-#     country_codes = list(iso3166_data.keys())
-#     batches = [country_codes[i:i + batch_size] for i in range(0, len(country_codes), batch_size)]
-
-#     all_anomalies: list[dict] = []
-
-#     for batch_idx, batch in enumerate(batches):
-#         batch_data = {code: iso3166_data[code] for code in batch}
-#         print(f"Analysing batch {batch_idx + 1}/{len(batches)} ({len(batch)} countries): {', '.join(batch)}")
-
-#         user_prompt = (
-#             "Analyse the following ISO 3166-2 updates data for anomalies:\n\n"
-#             + json.dumps(batch_data, indent=2)
-#         )
-
-#         try:
-#             response = client.chat.completions.create(
-#                 model="gpt-4o",
-#                 response_format={"type": "json_object"},
-#                 messages=[
-#                     {"role": "system", "content": system_prompt},
-#                     {"role": "user", "content": user_prompt},
-#                 ],
-#             )
-#             response_text = response.choices[0].message.content
-#         except Exception as e:
-#             print(f"Warning: API call failed for batch {batch_idx + 1}: {e}")
-#             continue
-
-#         try:
-#             batch_result = json.loads(response_text)
-#         except json.JSONDecodeError:
-#             print(f"Warning: Could not parse API response for batch {batch_idx + 1}. Skipping.")
-#             continue
-
-#         all_anomalies.extend(batch_result.get("anomalies", []))
-
-#     anomalies_list = [
-#         {
-#             "country_code": a.get("country_code", ""),
-#             "anomaly_description": (
-#                 f"[{a.get('severity', 'unknown').upper()}] "
-#                 f"{a.get('attribute', '')}: {a.get('details', '')} "
-#                 f"(issue: {a.get('issue_type', '')})"
-#             ),
-#         }
-#         for a in all_anomalies
-#     ]
-
-#     anomalies_df = pd.DataFrame(anomalies_list) if anomalies_list else pd.DataFrame(columns=["country_code", "anomaly_description"])
-
-#     if anomalies_df.empty:
-#         print(f"No anomalies detected. Creating empty CSV at {output_csv_path}")
-#     else:
-#         print(f"Found {len(anomalies_df)} anomalies across {anomalies_df['country_code'].nunique()} countries.")
-
-#     anomalies_df.to_csv(output_csv_path, index=False, encoding='utf-8')
-#     print(f"Anomaly detection complete. Results saved to: {output_csv_path}")
-
-#     return anomalies_df

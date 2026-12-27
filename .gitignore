@@ -172,3 +172,14 @@ test-iso3166-updates.csv
 test-iso3166-updates.xml
 
 .claude/
+#generated wiki fixes edit plans
+wiki_fixes/plan/
+
+#local AI-agent skill files
+.agents/
+skills-lock.json
+
+#leftover local test exports, and a stray copy of the package's data file in the repo root
+test-selenium/
+
+/audit

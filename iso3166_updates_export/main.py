@@ -13,7 +13,7 @@ from iso3166_updates_export.get_updates_data import *
 
 def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str="iso3166-updates", export_folder: str="iso3166-updates-output",
         alpha_codes_range: str="", concat_updates: bool=True, export_json: bool=True, export_csv: bool=True, export_xml: bool=True, verbose: bool=True,
-        use_selenium: bool=True, use_wiki: bool=True, include_remarks_data: bool=True, save_each_iteration=True, use_proxy: bool=True) -> Dict[str, Union[List[Dict], pd.DataFrame]]:
+        use_selenium: bool=True, use_wiki: bool=True, include_remarks_data: bool=False, save_each_iteration=True, use_proxy: bool=False) -> Dict[str, Union[List[Dict], pd.DataFrame]]:
     """
     Get all listed changes/updates to a country's ISO 3166-2 subdivision codes/names. The two data
     sources for the updates data are via the "Changes" section on its wiki page as well as any listed
@@ -86,12 +86,12 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
     :use_wiki: bool (default=True)
         Gather all updates data for each country from its official wiki page. By default this 
         data is pulled.
-    :include_remarks_data: bool (default=True)
+    :include_remarks_data: bool (default=False)
         whether to include the remarks text in country updates export. Remarks are additional 
         notes on the change published by the ISO and are prevalent throughout the ISO pages;
         sometimes the remarks may be split up until parts (1 to 4). If True then the remarks 
-        data will be parsed and added in brackets after their mention. By default the remarks
-        are added to ensure all the info is captured from the updates data.
+        data will be parsed and added in brackets after their mention. By default they aren't,
+        as the ISO page only has a country's current remarks & not those at the time of the update.
     :save_each_iteration: bool (default=True)
         if this parameter is set then during each country code iteration, the exported data will be 
         saved to the export dir, rather than at the end all in one go. This was implemented as 
@@ -173,7 +173,9 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
 
     #track countries whose ISO/OBP (Selenium) data could not be retrieved and silently fell back
     #to wiki-only data; wiki pages often lag the OBP so these exports may be missing the latest changes
-    wiki_only_fallbacks = []
+    iso_snapshot_countries = []
+    #countries whose Wikipedia page couldn't be read or parsed, reported at the end of the export
+    wiki_failed_countries = []
 
     #initialize driver to None (will be set if use_selenium is True and driver creation succeeds)
     driver = None
@@ -198,14 +200,14 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
             #If driver creation fails (timeout, browser issue), fall back to wiki-only mode
             if verbose:
                 print(f"[Main] Warning: Failed to initialize Selenium WebDriver: {str(e)}")
-                print(f"[Main] Falling back to wiki-only data extraction")
+                print("[Main] Falling back to wiki-only data extraction")
             use_selenium = False
             
     #Ensure at least one data source is available
     if not (use_wiki or use_selenium):
         use_wiki = True
         if verbose:
-            print(f"[Main] Warning: Both use_wiki and use_selenium are disabled, enabling wiki data source")
+            print("[Main] Warning: Both use_wiki and use_selenium are disabled, enabling wiki data source")
 
     #start elapsed time counter
     start = time.time()
@@ -224,72 +226,52 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
         #initialize remarks_data to empty dict (will be populated if Selenium is used successfully)
         remarks_data = {}
 
-        #pull wiki and ISO data depending on respective parameter bools
-        if (use_wiki and use_selenium):
-
-            #web scrape country's wiki data, convert html table/2D array to dataframe
-            iso3166_df_wiki = get_updates_df_wiki(alpha2, verbose=verbose)
-
-            #use Selenium Chromedriver to parse country's updates data from official ISO website.
-            #the ISO page is an Angular SPA whose change-history table can intermittently fail to
-            #render within the wait window, so retry once before giving up - a silent miss here drops
-            #any OBP-only records (e.g. country-name changes not listed on the wiki) from the export.
-            if verbose:
-                print(f"[Main] Calling get_updates_df_selenium for {alpha2}...")
-            iso_website_df = pd.DataFrame()
-            for attempt in range(2):
-                try:
-                    iso_website_df, remarks_data = get_updates_df_selenium(alpha2, driver, include_remarks_data, verbose=verbose)
-                    if verbose:
-                        print(f"[Main] get_updates_df_selenium returned DataFrame with shape {iso_website_df.shape}")
-                    #a non-empty result is a success; an empty one means the change-history table
-                    #was not found this attempt, so retry
-                    if not iso_website_df.empty:
-                        break
-                    if verbose and attempt == 0:
-                        print(f"[Main] Empty ISO result for {alpha2}, retrying...")
-                except Exception as e:
-                    #Selenium failed (network error, timeout, etc.) - retry once, then fall back to wiki only
-                    if verbose:
-                        print(f"[Main] Warning: Selenium failed for {alpha2} (attempt {attempt + 1}): {str(e)}")
-                    iso_website_df = pd.DataFrame()
-                if attempt == 0:
-                    time.sleep(3)
-
-            #concatenate wiki + ISO data; if ISO data is empty this is wiki-only, so flag it
-            iso3166_df = pd.concat([iso3166_df_wiki, iso_website_df], ignore_index=True, sort=False)
-            if iso_website_df.empty:
-                wiki_only_fallbacks.append(alpha2)
-                if verbose:
-                    print(f"[Main] Falling back to wiki-only data for {alpha2} (ISO/OBP data unavailable)")
-
-
-        #pull just wiki data 
-        elif (use_wiki):
-
-            #web scrape country's wiki data, convert html table/2D array to dataframe
-            iso3166_df = get_updates_df_wiki(alpha2, verbose=verbose)
-
-        #pull just ISO page data 
-        elif (use_selenium):
-
-            #use Selenium Chromedriver to parse country's updates data from official ISO website
-            if verbose:
-                print(f"[Main] Calling get_updates_df_selenium for {alpha2}...")
+        #web scrape country's wiki data, convert html table/2D array to dataframe
+        #a page that can't be read or parsed only loses that country's wiki data, not the whole export
+        iso3166_df_wiki = pd.DataFrame()
+        if use_wiki:
             try:
-                iso3166_df, remarks_data = get_updates_df_selenium(alpha2, driver, include_remarks_data, verbose=verbose)
-                if verbose:
-                    print(f"[Main] get_updates_df_selenium returned DataFrame with shape {iso3166_df.shape}")
+                iso3166_df_wiki = get_updates_df_wiki(alpha2, verbose=verbose)
             except Exception as e:
-                #Selenium failed (network error, timeout, etc.) - use empty dataframe
+                print(f"\nWARNING: Wikipedia data unavailable for {alpha2}, using the ISO data only: {e}")
+                wiki_failed_countries.append(alpha2)
+
+        #use Selenium Chromedriver to parse country's updates data from official ISO website.
+        #the ISO page is an Angular SPA whose change-history table can intermittently fail to
+        #render within the wait window, so retry once before giving up
+        iso_website_df = pd.DataFrame()
+        for attempt in range(2 if use_selenium else 0):
+            try:
+                iso_website_df, remarks_data = get_updates_df_selenium(alpha2, driver, include_remarks_data, verbose=verbose)
                 if verbose:
-                    print(f"[Main] Warning: Selenium failed for {alpha2}: {str(e)}")
-                iso3166_df = pd.DataFrame()
-        
-        #raise error if both bools are set to False, no data being exported
-        else:
-            raise ValueError("No data exported as both bools are set to False, use_selenium & use_wiki = False.")
-        
+                    print(f"[Main] get_updates_df_selenium returned DataFrame with shape {iso_website_df.shape}")
+                #an empty result means the change-history table was not found this attempt, so retry
+                if not iso_website_df.empty:
+                    break
+            except ISOWebsiteBlockedError as e:
+                #every other country would be blocked too, so don't wait for each of them
+                print(f"\nWARNING: {e}, using the ISO snapshot for the rest of the export.")
+                use_selenium = False
+                driver.quit()
+                break
+            except Exception as e:
+                #Selenium failed (network error, timeout, etc.)
+                if verbose:
+                    print(f"[Main] Warning: Selenium failed for {alpha2} (attempt {attempt + 1}): {str(e)}")
+                iso_website_df = pd.DataFrame()
+            if attempt == 0:
+                time.sleep(3)
+
+        #use the last capture of the ISO website if it couldn't be read, a silent miss here drops any
+        #updates that are only listed by ISO (e.g TW 2018-11-26) from the export
+        if iso_website_df.empty:
+            iso_website_df = get_iso_snapshot(alpha2)
+            if not iso_website_df.empty:
+                iso_snapshot_countries.append(alpha2)
+
+        #concatenate wiki + ISO data, tag each row's data source so remove_duplicates doesn't keep the same update from both sources
+        iso3166_df = pd.concat([iso3166_df_wiki.assign(_origin="wiki"), iso_website_df.assign(_origin="iso")], ignore_index=True, sort=False)
+
         #if updates dataframe is empty, skip to next iteration
         if (iso3166_df.empty):
             continue
@@ -303,7 +285,7 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
             continue
             
         #drop any duplicate rows in object, e.g rows that have the same publication date and change/description of change attribute values
-        iso3166_df = remove_duplicates(iso3166_df)
+        iso3166_df = remove_duplicates(iso3166_df).drop(columns="_origin", errors="ignore")
 
         #add remarks data from ISO country summary table, if applicable
         if (use_selenium and include_remarks_data and remarks_data):
@@ -323,8 +305,10 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
             SortDate=pd.to_datetime(iso3166_df['Date Issued'].str.extract(r'^(\d{4}-\d{2}-\d{2})')[0], errors='coerce')
         ).sort_values(by='SortDate', ascending=False).drop(columns=['SortDate']).reset_index(drop=True)
 
-        #add ISO updates to object of all ISO 3166 updates, convert to json
-        all_iso3166_updates[alpha2] = iso3166_df.to_dict(orient="records")
+        #add ISO updates to object of all ISO 3166 updates, convert to json, normalising
+        #each update's Unicode hyphens to ASCII and enforcing its own country code in
+        #any OBP source URL
+        all_iso3166_updates[alpha2] = [normalise_update(update, alpha2) for update in iso3166_df.to_dict(orient="records")]
 
         #save the updates data export at current iteration, useful in the case where the Selenium session might timeout
         #only export JSON during iteration, full exports happen at the end
@@ -351,6 +335,13 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
     #add manual updates data to the output object, filter by year if applicable - temporary function
     all_iso3166_updates = manual_updates(all_iso3166_updates, year, year_range, year_greater_than, year_less_than, year_not_equal)
 
+    #correct known spelling, code & punctuation mistakes in the ISO OBP text
+    all_iso3166_updates = fix_iso_typos(all_iso3166_updates)
+
+    #Kosovo has no ISO 3166-2 page, its empty object is kept in full exports as the package supports its lookup
+    if len(alpha_codes_list) == len(countries):
+        all_iso3166_updates = dict(sorted({**all_iso3166_updates, "XK": []}.items()))
+
     #export all pulled ISO 3166 updates to JSON/CSV
     export_updates(all_iso3166_updates, export_folder, export_filename, export_json, export_csv, export_xml, concat_updates, alpha_codes_list, 
         alpha_codes_range, year, year_range, year_greater_than, year_less_than, year_not_equal)
@@ -360,13 +351,24 @@ def get_iso3166_updates(alpha_codes: str="", year: str="", export_filename: str=
     if (verbose):
         print(f"Total elapsed time for executing script: {round(elapsed/60, 2)} minutes.")
 
-    #loudly report any countries that fell back to wiki-only data so incomplete exports are not silent;
-    #these are the countries most likely to be missing their latest OBP-only changes and should be re-run
-    if wiki_only_fallbacks:
+    #report if the ISO website couldn't be read, any changes ISO published after its snapshot was captured may be missing
+    if iso_snapshot_countries:
         print("\n" + "!"*80)
-        print(f"WARNING: ISO/OBP data unavailable for {len(wiki_only_fallbacks)} country(ies); "
-              f"exported wiki-only data may be missing their latest changes:")
-        print(f"  {', '.join(wiki_only_fallbacks)}")
+        print(f"WARNING: ISO website data unavailable for {len(iso_snapshot_countries)} of {len(alpha_codes_list)} countries, "
+              "used the snapshot in iso-obp-snapshot.json. Any changes ISO published since it was captured are missing.")
+
+    #report countries exported without their Wikipedia data, rerun them once the page is readable
+    if wiki_failed_countries:
+        print(f"\nWARNING: Wikipedia data unavailable for {len(wiki_failed_countries)} countries: {', '.join(wiki_failed_countries)}.")
+
+    #report likely errors in the export, comparing it with the current dataset; a year filter would drop updates on purpose
+    current_dataset = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "iso3166_updates", "iso3166-updates.json")
+    if year in ("", ['']) and os.path.isfile(current_dataset):
+        with open(current_dataset, encoding="utf-8") as f:
+            warnings = validate_updates(all_iso3166_updates, json.load(f))
+        if warnings:
+            print(f"\nWARNING: {len(warnings)} possible error(s) found in the export:")
+            print("\n".join(f"  {warning}" for warning in warnings))
 
     #close Selenium driver if it was created
     if (use_selenium and driver is not None):
@@ -408,7 +410,7 @@ if __name__ == "__main__":
         help='Gather updates from official ISO website for each country using Selenium package.')
     parser.add_argument('-use_wiki', '--use_wiki', required=False, action=argparse.BooleanOptionalAction, default=True, 
         help='Gather updates from wiki page for each country.')
-    parser.add_argument('-include_remarks_data', '--include_remarks_data', required=False, action=argparse.BooleanOptionalAction, default=True, 
+    parser.add_argument('-include_remarks_data', '--include_remarks_data', required=False, action=argparse.BooleanOptionalAction, default=False, 
         help="Append the remarks data from the country's ISO page to each of the updates data objects.")
     parser.add_argument('-save_each_iteration', '--save_each_iteration', required=False, action=argparse.BooleanOptionalAction, default=False, 
         help="Export the updates data per each individual country iteration, useful for if Selenium might timeout and export progress is lost.")

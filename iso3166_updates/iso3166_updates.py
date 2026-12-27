@@ -5,6 +5,9 @@ import json
 import re
 import copy
 import asyncio
+import contextlib
+import tempfile
+import warnings
 from functools import lru_cache
 from datetime import datetime
 from importlib.metadata import version as _pkg_version
@@ -21,6 +24,62 @@ def _load_updates_json(filepath: str) -> dict:
     """Load and cache the ISO 3166 updates JSON, keyed by filepath to avoid repeated disk I/O."""
     with open(filepath, "r", encoding="utf-8") as f:
         return json.load(f)
+
+def _write_json_atomic(filepath: str, data: dict) -> None:
+    """
+    Write the JSON data to a temporary file in the same folder as the filepath, then swap it
+    in place of the file, so a crash mid-write can't leave a truncated file.
+
+    Parameters
+    ==========
+    :filepath: str
+        path of the JSON file to write.
+    :data: dict
+        JSON serializable object to write to the file.
+
+    Returns
+    =======
+    None
+    """
+    directory = os.path.dirname(os.path.abspath(filepath))
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=directory, suffix=".tmp", delete=False) as f:
+        json.dump(data, f, ensure_ascii=False, indent=4)
+    os.replace(f.name, filepath)
+
+#Kosovo uses the user-assigned code XK (XKX), it's in the dataset but not in pycountry
+_KOSOVO_CODES = {"XK", "XKX"}
+
+def _country_name(alpha2: str) -> str:
+    """Country name for an alpha-2 code, including Kosovo which pycountry doesn't list."""
+    country = countries.get(alpha_2=alpha2)
+    if country is not None:
+        return country.name
+    return "Kosovo" if alpha2 == "XK" else alpha2
+
+#keyword patterns for each structural change type, shared by change_type() and stats()
+_CHANGE_TYPE_PATTERNS = {
+    "addition":   re.compile(r"subdivisions?\s+added|addition|added", re.IGNORECASE),
+    "deletion":   re.compile(r"subdivisions?\s+deleted|deletion|deleted|removed", re.IGNORECASE),
+    "correction": re.compile(r"\bcorrect(?:ion|ed)?\b", re.IGNORECASE),
+    "amendment":  re.compile(r"amendment|amended|\bamend\b|modification|modified|\bmodify\b", re.IGNORECASE),
+}
+
+#ETag cache for remote JSON fetches, url -> (etag, data), so repeat checks skip the full download
+_remote_json_cache = {}
+
+def _fetch_remote_json(url: str) -> dict:
+    """GET a JSON document, sending If-None-Match and reusing the cached copy on a 304."""
+    cached = _remote_json_cache.get(url)
+    headers = {"If-None-Match": cached[0]} if cached else {}
+    response = requests.get(url, headers=headers, timeout=15)
+    if cached and response.status_code == 304:
+        return cached[1]
+    response.raise_for_status()
+    data = response.json()
+    etag = response.headers.get("ETag")
+    if isinstance(etag, str):
+        _remote_json_cache[url] = (etag, data)
+    return data
 
 class Updates():
     """
@@ -70,6 +129,8 @@ class Updates():
         example searching for a specific subdivision/country name. The function can also accept a list 
         of keywords. A likeness score is used to allow you to ge the percentage of likeness for search 
         results.
+    history(subdivision_code):
+        get every update that mentions an ISO 3166-2 subdivision code, matched exactly, e.g FR-75.
     stats():
         return a high-level summary dict of the dataset: total updates, number of countries with
         updates, year range covered, most-updated country, most common change type, and the most
@@ -97,8 +158,8 @@ class Updates():
         get total length of ISO 3166 Updates object - number of country updates objects.
     __contains__:
         return True/False if the input country code is in updates object.
-    __sizeof__:
-        get total size of class instance in MB.
+    size_mb:
+        size of the updates JSON file in MB.
 
     Usage
     =====
@@ -146,6 +207,9 @@ class Updates():
     #get all listed country updates/changes data that have Addition or Deletion keywords in them
     iso.search("addition, deletion")
 
+    #get every update that mentions the subdivision code FR-75
+    iso.history("FR-75")
+
     #get all listed country updates/changes data that were published between 2004-10-03 and 2006-07-07, inclusive, sort by date ascending
     iso.date_range("2004-10-03,2006-07-07", sort_by_date="dateAsc")
 
@@ -162,13 +226,14 @@ class Updates():
     len(iso)
 
     #get total size of updates object in MB
-    iso.__sizeof__()
+    iso.size_mb
     """
     def __init__(self, country_code: str="", custom_updates_filepath: str="") -> None:
         
         self.__version__ = _pkg_version("iso3166-updates")
         self.iso3166_updates_json_filename = "iso3166-updates.json"
         self.country_code = country_code
+        self.custom_updates_filepath = custom_updates_filepath
 
         #if not using a custom object filepath, use the default object in module directory 
         if custom_updates_filepath:
@@ -187,7 +252,7 @@ class Updates():
             raise ValueError("Error ❗: The ISO 3166 updates file contains invalid JSON.")
 
         #full list of valid alpha-2 codes from pycountry
-        self.valid_alpha2_codes = {country.alpha_2 for country in countries}
+        self.valid_alpha2_codes = {country.alpha_2 for country in countries} | {"XK"}
 
         #if input country code param set, iterate over data object and get updates data for specified input/inputs
         if self.country_code:
@@ -204,8 +269,8 @@ class Updates():
                 #set valid and converted alpha-2 code to list element
                 self.country_code[i] = converted_alpha_code
 
-                #add country's updates data to temporary object
-                temp_updates_data[converted_alpha_code] = self.all[converted_alpha_code]
+                #add country's updates data to temporary object, a custom updates file may not list every country
+                temp_updates_data[converted_alpha_code] = self.all.get(converted_alpha_code, [])
 
             #replace 'all' class attribute with filtered country/countries updates data
             self.all = temp_updates_data
@@ -355,35 +420,34 @@ class Updates():
                 for update in self.all[code]:
 
                     #extract integer year from Date Issued, stripping corrected date parenthetical if applicable
-                    parsed = Updates._parse_date_issued(update["Date Issued"])
-                    if parsed is None:
+                    #years of the issue date & any corrected date, matching date_range()
+                    update_years = {int(y) for y in re.findall(r"\b(\d{4})-\d{2}-\d{2}\b", update["Date Issued"])}
+                    if not update_years:
                         continue
-                    current_updates_year = parsed.year
 
                     #exclude rows matching the input year/years
                     if (year_not_equal):
-                        if current_updates_year not in [int(y) for y in input_year]:
+                        if not update_years & {int(y) for y in input_year}:
                             country_output_dict[code].append(update)
 
                     #include rows where year >= input year
                     elif (year_greater_than):
-                        if current_updates_year >= int(input_year[0]):
+                        if max(update_years) >= int(input_year[0]):
                             country_output_dict[code].append(update)
 
                     #include rows where year < input year
                     elif (year_less_than):
-                        if current_updates_year < int(input_year[0]):
+                        if min(update_years) < int(input_year[0]):
                             country_output_dict[code].append(update)
 
                     #include rows within year range, inclusive
                     elif (year_range):
-                        if int(input_year[0]) <= current_updates_year <= int(input_year[1]):
+                        if any(int(input_year[0]) <= y <= int(input_year[1]) for y in update_years):
                             country_output_dict[code].append(update)
 
                     #include rows matching the year/list of years
                     else:
-                        for year_ in input_year:
-                            if current_updates_year == int(year_):
+                        if update_years & {int(y) for y in input_year}:
                                 country_output_dict[code].append(update)
 
             #remove any empty objects from dict
@@ -436,7 +500,8 @@ class Updates():
             date_parts = [d.strip() for d in date_parts] 
         #carry out relevant data validation if the input date is a list
         elif isinstance(date, list):
-            date_parts = date
+            #copy so the caller's list isn't mutated when today's date is appended below
+            date_parts = list(date)
         #raise error if input isn't a string or list
         else:
             raise TypeError(f"Input must be a string or a list of two dates , got {date}.")
@@ -497,44 +562,11 @@ class Updates():
             if filtered_changes:
                 date_filtered_data[country_code] = filtered_changes
 
-        #sort the updates output by date descending or ascending, skip if only one data element in output
-        if (sort_by_date.lower() in ("dateasc", "datedesc") and len(date_filtered_data) > 1):
-            
-            #list of flattened outputs
-            flattened_updates = []
-
-            #iterate over object of updates, create copy, add Country Code attribute to identify each
-            for country_code, updates in date_filtered_data.items():
-                for update in updates:
-                    update_with_code = update.copy()
-
-                    #temp var of updates object, append Country Code
-                    update_with_code = {"Country Code": country_code, **update_with_code}
-
-                    #parse the original publication date from attribute, skip row if it can't be parsed
-                    original_date_str = update["Date Issued"].split(" ")[0]
-                    try:
-                        original_date = datetime.strptime(original_date_str, "%Y-%m-%d")
-                    except ValueError:
-                        continue
-
-                    #create new parsed date attribute for sorting
-                    update_with_code["sortable_date"] = original_date
-                    
-                    #append object to list
-                    flattened_updates.append(update_with_code)
-
-            #sort list of outputs by Date Issued, descending or ascending depending on input parameter
-            if (sort_by_date.lower() == "datedesc"):
-                flattened_updates.sort(key=lambda x: x["sortable_date"], reverse=True)
-            else:
-                flattened_updates.sort(key=lambda x: x["sortable_date"], reverse=False)
-
-            #remove parsed temp date attribute
-            for update in flattened_updates:
-                del update["sortable_date"]
-
-            date_filtered_data = flattened_updates
+        #sort the updates output by original publication date, descending or ascending, into a flat list
+        if (sort_by_date.lower() in ("dateasc", "datedesc")):
+            date_filtered_data = sorted(self.flatten(date_filtered_data),
+                key=lambda x: datetime.strptime(x["Date Issued"].split(" ")[0], "%Y-%m-%d"),
+                reverse=(sort_by_date.lower() == "datedesc"))
 
         return date_filtered_data
 
@@ -550,7 +582,9 @@ class Updates():
         fuzzy search algorithm is used to acquire the matching updates via "thefuzz" package.
 
         If a date is explicitly input in one of the search terms the Date Issued attribute will be added
-        to the search space, alongside the Change and Description of Change attributes. 
+        to the search space, alongside the Change and Description of Change attributes. Subdivision
+        code terms (e.g "FR-75") only match that exact code, never a longer code or a fuzzy match.
+        An update matching several search terms is returned once, with its best Match Score.
 
         The attribute Match Score is appended to each output object, indicating the % match the input 
         search terms are to the returned updates objects. Setting include_match_score to False removes
@@ -581,6 +615,7 @@ class Updates():
         ======
         ValueError:
             Invalid likeness score input.
+            Empty search term input.
         TypeError:
             Invalid data type input for search term parameter.
 
@@ -597,58 +632,60 @@ class Updates():
         if not (1 <= likeness_score <= 100):
             raise ValueError(f"Likeness score must be between 1 and 100, got {likeness_score}.")
 
-        #split search terms into comma separated list 
-        search_terms = [term.strip().lower() for term in search_term.split(",")]
+        #split search terms into comma separated list, dropping empty terms (e.g trailing commas) that would match everything
+        search_terms = [term.strip().lower() for term in search_term.split(",") if term.strip()]
+        if not search_terms:
+            raise ValueError("Search term cannot be empty.")
+
+        #convert any date search terms into the YYYY-MM-DD format once, up front
+        parsed_terms = []
+        for term in search_terms:
+            input_date = self.convert_date_format(term)
+            parsed_terms.append((input_date.strftime("%Y-%m-%d"), True) if input_date else (term, False))
 
         #store search results
         search_results = []
 
-        #iterate through main country updates data object 
+        #iterate through main country updates data object
         for country_code, updates in self.all.items():
             for update in updates:
-                #combine main change and description attributes into one search space 
+                #combine main change and description attributes into one search space
                 combined_text = f"{update['Change']} {update.get('Description of Change', '')}".lower()
 
-                #iterate over all input search terms
-                for term in search_terms:
-                    #if input term has a date in it, try to parse into supported YYYY-MM-DD format, else return None
-                    input_date_original = self.convert_date_format(term)
+                #best score across all search terms, so an update matching several terms is only returned once
+                best_score = 0
+                for term, is_date in parsed_terms:
+                    #if term is a date, add Date Issued attribute data to this term's search space
+                    text = f"{combined_text} {update.get('Date Issued', '')}".lower() if is_date else combined_text
 
-                    #if valid date found in search term, add Date Issued attribute data to search space
-                    if not (input_date_original is None):
-                        input_date_converted = str(self.convert_date_format(term)).split(" ")[0]
-                        combined_text = f"{combined_text}{update.get('Date Issued').strip()}".lower()
-                        term = input_date_converted
-
-                    #temp var of updates object, append Country Code
-                    temp_search_result = {"Country Code": country_code, **update}
-
-                    #create regex pattern for term, 2 regex patterns are supported depending on if non-word characters are in the term e.g "2023-11-23"
-                    if re.search(r'\W', term):  # contains non-word characters (like "-", ".", etc.)
+                    #subdivision codes e.g "fr-75" must match as a whole code, not as a prefix of "fr-751" or fuzzily
+                    is_subdivision_code = re.fullmatch(r"[a-z]{2}-[a-z0-9]{1,3}", term) is not None
+                    if is_subdivision_code:
+                        word_pattern = r"(?<![\w-]){}(?![\w-])".format(re.escape(term))
+                    #2 other regex patterns are supported depending on if non-word characters are in the term e.g "2023-11-23"
+                    elif re.search(r'\W', term):
                         word_pattern = re.escape(term)
                     else:
                         word_pattern = r'\b{}\b'.format(re.escape(term))
 
-                    #search for exact match of keyword in combined search text
-                    if re.search(word_pattern, combined_text):
-                        #add Match Score of 100 to object, meaning an exact match
-                        temp_search_result["Match Score"] = 100
-                        search_results.append(temp_search_result)
+                    #search for exact match of keyword in search text, a Match Score of 100 means an exact match
+                    if re.search(word_pattern, text):
+                        score = 100
                     #search for non-exact match, find best fuzzy search score across all words
+                    elif not is_subdivision_code:
+                        words = re.findall(r'\w+', text)
+                        score = max((fuzz.ratio(term, word) for word in words), default=0)
                     else:
-                        words = re.findall(r'\w+', combined_text)
-                        if words:
-                            #get max score across all words in text
-                            score = max(fuzz.ratio(term, word) for word in words)
-                            #if score is greater than likeness score threshold, append to object, add score
-                            if (score >= likeness_score):
-                                temp_search_result["Match Score"] = score
-                                search_results.append(temp_search_result)
+                        score = 0
+                    best_score = max(best_score, score)
+
+                #if score meets the likeness score threshold, append to object with Country Code and Match Score
+                if best_score >= likeness_score:
+                    search_results.append({"Country Code": country_code, **update, "Match Score": best_score})
 
         #no matching data found for search terms
         if not search_results:
-            print(f"No matching updates found with the given search term(s): {search_terms}")
-            return search_results
+            return search_results if include_match_score else {}
         
         #if include_match_score=False, strip scores and return dict sorted by country code
         if not (include_match_score):
@@ -669,6 +706,51 @@ class Updates():
             search_results.sort(key=lambda x: x["Match Score"], reverse=True)
 
         return search_results
+
+    def history(self, subdivision_code: str) -> dict:
+        """
+        Get every update that mentions an ISO 3166-2 subdivision code, newest first, e.g the
+        additions, name changes and deletions of FR-75. The code is matched exactly, so FR-75
+        doesn't match FR-751 or FR-75C. Updates that only give a range of codes, e.g "ZM-01 to
+        ZM-10", match the codes they name, not the codes in between.
+
+        Parameters
+        ==========
+        :subdivision_code: str
+            ISO 3166-2 subdivision code, e.g "FR-75", "GB-BDF", "de-by".
+
+        Returns
+        =======
+        :history: dict
+            updates mentioning the code, keyed by country code.
+
+        Usage
+        =====
+        from iso3166_updates import *
+        iso = Updates()
+        iso.history("FR-75")
+        iso.history("GB-BDF")
+
+        Raises
+        ======
+        TypeError:
+            Input code isn't a string.
+        ValueError:
+            Input isn't in the format of an ISO 3166-2 subdivision code.
+        """
+        if not isinstance(subdivision_code, str):
+            raise TypeError(f"Subdivision code must be a string, got {type(subdivision_code)}.")
+        code = subdivision_code.strip().upper()
+        if not re.fullmatch(r"[A-Z]{2}-[A-Z0-9]{1,3}", code):
+            raise ValueError(f"Invalid ISO 3166-2 subdivision code, expected e.g 'FR-75', got {subdivision_code!r}.")
+        #same exact match as a subdivision code search() term
+        pattern = re.compile(r"(?<![\w-]){}(?![\w-])".format(re.escape(code)))
+        history = {}
+        for country_code, updates in self.all.items():
+            matched = [update for update in updates if pattern.search(f"{update['Change']} {update.get('Description of Change', '')}")]
+            if matched:
+                history[country_code] = matched
+        return Map(history)
 
     def custom_update(self, alpha_code: str, custom_update_object: dict=None, change: str="", date_issued: str="", description_of_change: str="", 
                       source: str="", delete: bool=False, save_new: bool=False, save_new_filename: str="iso3166_updates_copy.json") -> None:
@@ -816,6 +898,10 @@ class Updates():
         if not delete and not custom_update_object and not (change and date_issued):
             raise ValueError("When adding a custom update, either 'custom_update_object' or both 'change' and 'date_issued' parameters must be provided.")
 
+        #raise error if country not loaded, e.g instance created with a different 'country_code'
+        if alpha_code not in self.all:
+            raise ValueError(f"Country {alpha_code} not loaded in this instance, it was created with country_code={self.country_code}.")
+
         #get all updates data for current country updates
         all_updates_data = self.all[alpha_code]
 
@@ -866,20 +952,27 @@ class Updates():
 
         #add new object to main class object
         if (new_update_object):
+            #keep the country's updates newest first, like the rest of the dataset
             self.all[alpha_code].append(custom_updates_data)
+            self.all[alpha_code].sort(key=lambda update: update["Date Issued"][:10], reverse=True)
 
         #raise error if object to be deleted not found in updates object, 
         elif (delete and not delete_object_found):
-            raise ValueError(f"No matching updates object found to delete.")
+            raise ValueError("No matching updates object found to delete.")
+
+        #merge into the full dataset, so an instance filtered by 'country_code' doesn't drop every other country on save
+        full_updates_data = copy.deepcopy(_load_updates_json(self.iso3166_updates_path))
+        full_updates_data.update(self.all)
 
         #export new updates object to custom output if parameter set
         if (save_new):
-            with open(save_new_filename, 'w', encoding='utf-8') as output_json:
-                json.dump(self.all, output_json, ensure_ascii=False, indent=4)  
+            _write_json_atomic(save_new_filename, full_updates_data)
         #export new updates object to existing object
         else:
-            with open(os.path.join(self.iso3166_updates_path), 'w', encoding='utf-8') as output_json:
-                json.dump(self.all, output_json, ensure_ascii=False, indent=4)
+            if not self.custom_updates_filepath:
+                warnings.warn("custom_update() is changing the data file bundled with the package, the change is lost when the package is "
+                    "upgraded. Use save_new=True or custom_updates_filepath to keep it in your own file.", UserWarning, stacklevel=2)
+            _write_json_atomic(self.iso3166_updates_path, full_updates_data)
             #invalidate cache so future instantiations reload the updated file
             _load_updates_json.cache_clear()
 
@@ -930,48 +1023,36 @@ class Updates():
             if since_date_dt is None:
                 raise ValueError(f"Invalid since_date format, got: {since_date!r}. Expected YYYY-MM-DD or another recognised date format.")
 
-        #determine the baseline JSON URL — either a tagged release or the latest main branch
-        if since_version:
-            #validate version string
-            if not re.match(r'^\d+\.\d+(\.\d+)?$', since_version.strip()):
-                raise ValueError(f"Invalid since_version format, expected e.g. '1.8.0', got: {since_version!r}.")
-            updates_url = f"https://raw.githubusercontent.com/amckenna41/iso3166-updates/v{since_version.strip()}/iso3166_updates/iso3166-updates.json"
-        else:
-            updates_url = "https://raw.githubusercontent.com/amckenna41/iso3166-updates/main/iso3166_updates/iso3166-updates.json"
+        #validate version string
+        if since_version and not re.match(r'^\d+\.\d+(\.\d+)?$', since_version.strip()):
+            raise ValueError(f"Invalid since_version format, expected e.g. '1.8.0', got: {since_version!r}.")
 
-        #pull latest (or versioned) data object from repo
+        repo_url = "https://raw.githubusercontent.com/amckenna41/iso3166-updates/{}/iso3166_updates/iso3166-updates.json"
+
+        #new records are those in the *latest main* JSON that aren't in the baseline: either the
+        #JSON at the tagged release (since_version) or the local installed copy
         try:
-            response = requests.get(updates_url, timeout=15)
-            response.raise_for_status()
-            latest_iso3166_updates_json = response.json()
+            compare_against = _fetch_remote_json(repo_url.format("main"))
+            baseline_json = _fetch_remote_json(repo_url.format(f"v{since_version.strip()}")) if since_version else self.all
+        except requests.exceptions.HTTPError as e:
+            #a version without a release tag has no data to compare against, don't report that as no updates
+            if since_version and e.response is not None and e.response.status_code == 404:
+                raise ValueError(f"No release tag v{since_version.strip()} found on the repo to compare against.") from e
+            print(f"Failed to fetch the latest Updates data from repo: {e}.")
+            return {"updates_found": False, "total_updates": 0, "total_countries": 0, "updates": {}}
         except requests.exceptions.RequestException as e:
             print(f"Failed to fetch the latest Updates data from repo: {e}.")
             return {"updates_found": False, "total_updates": 0, "total_countries": 0, "updates": {}}
+
+        #if instance was created with 'country_code', only compare those countries
+        if self.country_code:
+            compare_against = {code: entries for code, entries in compare_against.items() if code in self.all}
 
         #separate object that holds individual data objects that were found on the object in the repo that weren't in the software object
         new_iso3166_updates = {}
 
         #bool to track if any new updates found
         updates_found = False
-
-        #baseline is either the versioned repo JSON (since_version path) or the local installed copy
-        baseline_json = latest_iso3166_updates_json if since_version else self.all
-
-        #when since_version is set, compare *latest main* against the *versioned baseline*
-        #when not set, compare *latest main* against the *local installed copy*
-        compare_against = self.all if not since_version else {}
-        if since_version:
-            #re-fetch latest main to compare against the versioned baseline
-            try:
-                main_response = requests.get(
-                    "https://raw.githubusercontent.com/amckenna41/iso3166-updates/main/iso3166_updates/iso3166-updates.json",
-                    timeout=15
-                )
-                main_response.raise_for_status()
-                compare_against = main_response.json()
-            except requests.exceptions.RequestException as e:
-                print(f"Failed to fetch the latest Updates data from repo: {e}.")
-                return {"updates_found": False, "total_updates": 0, "total_countries": 0, "updates": {}}
 
         #iterate over all ISO 3166 updates data in the compare_against object
         for alpha_code, entries in compare_against.items():
@@ -1013,7 +1094,7 @@ class Updates():
             for code in list(new_iso3166_updates.keys()):
                 
                 #output current country name and code
-                print(f"{countries.get(alpha_2=code).name} ({code}):")
+                print(f"{_country_name(code)} ({code}):")
                 
                 #iterate over rows of new data and print each update as formatted JSON
                 for update_row in new_iso3166_updates[code]:
@@ -1090,26 +1171,16 @@ class Updates():
         if not isinstance(change_type, str):
             raise TypeError(f"change_type must be a string, got {type(change_type)}.")
 
-        _valid_types = {"addition", "deletion", "correction", "amendment"}
-
-        #keywords for each type used in the text matching pass
-        _keywords = {
-            "addition":   re.compile(r"(subdivisions?\s+added|addition|added)", re.IGNORECASE),
-            "deletion":   re.compile(r"(subdivisions?\s+deleted|deletion|deleted|removed)", re.IGNORECASE),
-            "correction": re.compile(r"(correction|corrected|correct)", re.IGNORECASE),
-            "amendment":  re.compile(r"(amendment|amended|amend|modification|modified|modify|change|changed|update|updated)", re.IGNORECASE),
-        }
-
         requested_types = [t.strip().lower() for t in change_type.split(",") if t.strip()]
         for t in requested_types:
-            if t not in _valid_types:
+            if t not in _CHANGE_TYPE_PATTERNS:
                 raise ValueError(
-                    f"Unrecognised change_type {t!r}. Valid types are: {sorted(_valid_types)}."
+                    f"Unrecognised change_type {t!r}. Valid types are: {sorted(_CHANGE_TYPE_PATTERNS)}."
                 )
 
         #build combined regex from all requested types
         combined_pattern = re.compile(
-            "|".join(_keywords[t].pattern for t in requested_types),
+            "|".join(_CHANGE_TYPE_PATTERNS[t].pattern for t in requested_types),
             re.IGNORECASE,
         )
 
@@ -1161,13 +1232,7 @@ class Updates():
         total_updates = 0
         years = []
         updates_per_country = {}
-        change_type_counts = {"addition": 0, "deletion": 0, "correction": 0, "amendment": 0}
-        change_type_patterns = {
-            "addition": re.compile(r"addition|subdivisions? added|added", re.IGNORECASE),
-            "deletion": re.compile(r"deletion|deleted|removed", re.IGNORECASE),
-            "correction": re.compile(r"correction|corrected", re.IGNORECASE),
-            "amendment": re.compile(r"amendment|amended", re.IGNORECASE),
-        }
+        change_type_counts = dict.fromkeys(_CHANGE_TYPE_PATTERNS, 0)
 
         for code, entries in self.all.items():
             count = len(entries)
@@ -1181,7 +1246,7 @@ class Updates():
                     years.append(int(year_match.group(1)))
                 # classify change type
                 combined = f"{update.get('Change', '')} {update.get('Description of Change', '')}"
-                for ctype, pattern in change_type_patterns.items():
+                for ctype, pattern in _CHANGE_TYPE_PATTERNS.items():
                     if pattern.search(combined):
                         change_type_counts[ctype] += 1
 
@@ -1199,7 +1264,7 @@ class Updates():
 
         return {
             "total_updates": total_updates,
-            "total_countries": len(self.all),
+            "total_countries": sum(1 for entries in self.all.values() if entries),
             "year_range": [min(years), max(years)] if years else [],
             "most_updated_country": most_updated_country,
             "most_common_change_type": most_common,
@@ -1250,20 +1315,18 @@ class Updates():
             json.dump(self.all, f, ensure_ascii=False, indent=4)
 
     @staticmethod
-    def _parse_date_issued(date_str: str):
+    def flatten(updates_data: dict) -> list:
         """
-        Parse a raw ``Date Issued`` field value into a datetime, handling the optional
-        ``(corrected YYYY-MM-DD)`` parenthetical suffix.  Returns None if the value
-        cannot be parsed.
+        Flatten an updates object keyed by alpha-2 code, as returned by e.g year(), date_range(),
+        change_type() or search(include_match_score=False), into a single list of updates, each
+        with a leading "Country Code" attribute - the same shape search() returns by default.
+
+        Usage
+        =====
+        iso = Updates()
+        iso.flatten(iso.year("2022"))
         """
-        try:
-            if "corrected" in date_str:
-                cleaned = re.sub(r"[(].*[)]", "", date_str).replace(" ", "").replace(".", "").replace("\n", "")
-            else:
-                cleaned = date_str.replace("\n", "")
-            return datetime.strptime(cleaned, "%Y-%m-%d")
-        except ValueError:
-            return None
+        return [{"Country Code": code, **update} for code, updates in updates_data.items() for update in updates]
 
     @staticmethod
     def _parse_year_filter(input_year: list) -> tuple:
@@ -1296,6 +1359,10 @@ class Updates():
                     raise ValueError(f"Invalid year input, must be a valid year >= 1996, got {year_}.")
                 elif int(y) < 1996:
                     raise ValueError(f"Invalid year input, must be a valid year >= 1996, got {year_}.")
+
+        #range, greater than and less than filters take exactly one value, e.g ">2020,2010" is ambiguous
+        if len(input_year) > 1 and "<>" not in input_year[0] and re.search(r"[-<>]", input_year[0]):
+            raise ValueError(f"A year range, '>' or '<' filter can't be combined with other years: {','.join(input_year)}.")
 
         #a '-' separating 2 years implies a year range
         #a '>' before year means >= specified year
@@ -1370,10 +1437,14 @@ class Updates():
         #uppercase alpha code, initial_alpha_code var maintains the original alpha code pre-uppercasing
         alpha_code = alpha_code.upper()
         initial_alpha_code = alpha_code
-        
+
+        #Kosovo isn't in pycountry, map its alpha-2/alpha-3 codes directly
+        if alpha_code in _KOSOVO_CODES:
+            return "XK"
+
         #use pycountry to find corresponding alpha-2 code from its numeric code, return error if numeric code not found
         if (alpha_code.isdigit()):
-            country = countries.get(numeric=alpha_code)
+            country = countries.get(numeric=alpha_code.zfill(3))
             if country is None:
                 raise ValueError(f"Invalid ISO 3166-1 alpha numeric country code input: {initial_alpha_code}.")
             return country.alpha_2
@@ -1467,8 +1538,26 @@ class Updates():
         f"total_updates={len(self)}, "
         f"source_file={os.path.basename(self.iso3166_updates_path)!r})>")
 
-    def __sizeof__(self) -> float:
-        """ Return size of instance of ISO 3166 Updates JSON in MB. """
+    @property
+    def size_mb(self) -> float:
+        """
+        Get the size of the ISO 3166 Updates JSON file on disk, in MB to 3 decimal places.
+
+        Parameters
+        ==========
+        None
+
+        Returns
+        =======
+        :size_in_mb: float
+            size of the loaded ISO 3166 Updates JSON file in MB.
+
+        Usage
+        =====
+        from iso3166_updates import *
+        iso = Updates()
+        iso.size_mb
+        """
         size_in_bytes = os.path.getsize(self.iso3166_updates_path)  
         size_in_mb = size_in_bytes / (1024 * 1024) 
         return round(size_in_mb, 3)
@@ -1540,7 +1629,7 @@ class AsyncUpdates:
     Async-compatible wrapper around the synchronous :class:`Updates` class.
 
     All data-access methods (``all``, ``year``, ``date_range``, ``search``,
-    ``change_type``, ``last_updated``) delegate synchronously because
+    ``change_type``, ``history``, ``last_updated``, ``size_mb``) delegate synchronously because
     they operate entirely in-memory.  The ``check_for_updates`` method is
     genuinely async — it performs an HTTP fetch using ``asyncio`` with the
     standard library's ``asyncio.to_thread`` helper so it does not block the
@@ -1584,6 +1673,11 @@ class AsyncUpdates:
         """ Proxy to the underlying Updates.last_updated property. """
         return self._updates.last_updated
 
+    @property
+    def size_mb(self) -> float:
+        """ Proxy to the underlying Updates.size_mb property. """
+        return self._updates.size_mb
+
     def __getitem__(self, alpha_code: str) -> dict:
         return self._updates[alpha_code]
 
@@ -1602,11 +1696,16 @@ class AsyncUpdates:
     def change_type(self, change_type: str) -> dict:
         return self._updates.change_type(change_type)
 
+    def history(self, subdivision_code: str) -> dict:
+        return self._updates.history(subdivision_code)
+
     def custom_update(self, *args, **kwargs) -> None:
         return self._updates.custom_update(*args, **kwargs)
 
     def save_to_file(self, filepath: str) -> None:
         return self._updates.save_to_file(filepath)
+
+    flatten = staticmethod(Updates.flatten)
 
     # ------------------------------------------------------------------ #
     #  Async methods                                                       #
@@ -1758,3 +1857,67 @@ class Iso31663:
 
     def __repr__(self) -> str:
         return f"<Iso31663(loaded={len(self.all)}, source_file={os.path.basename(self.iso3166_3_path)!r})>"
+
+def main(argv: list = None) -> None:
+    """
+    Command-line entry point, installed as the `iso3166-updates` command. Prints the
+    requested updates as JSON.
+
+    Usage
+    =====
+    iso3166-updates FR,DE
+    iso3166-updates FR --year ">2020"
+    iso3166-updates --date-range 2022-01-01,2023-01-01 --sort dateDesc
+    iso3166-updates --search "FR-75"
+    iso3166-updates --change-type deletion
+    iso3166-updates --history FR-75
+    iso3166-updates --stats
+    iso3166-updates --check
+    """
+    import argparse
+    parser = argparse.ArgumentParser(prog="iso3166-updates", description="Query ISO 3166 updates/changes data.")
+    parser.add_argument("country_code", nargs="?", default="", help="comma separated ISO 3166-1 alpha-2, alpha-3 or numeric code(s).")
+    query = parser.add_mutually_exclusive_group()
+    query.add_argument("--year", help='year filter, e.g "2016", "2002,2009", "2005-2010", ">2020", "<2009", "<>2010".')
+    query.add_argument("--date-range", help="one or two comma separated dates (YYYY-MM-DD), inclusive.")
+    query.add_argument("--search", help="comma separated search term(s).")
+    query.add_argument("--change-type", help="addition, deletion, correction and/or amendment, comma separated.")
+    query.add_argument("--history", help="every update mentioning a subdivision code, e.g FR-75.")
+    query.add_argument("--stats", action="store_true", help="print a summary of the dataset.")
+    query.add_argument("--check", action="store_true", help="check the repo for updates newer than the installed data.")
+    parser.add_argument("--sort", default="", choices=["", "dateAsc", "dateDesc"], help="sort --date-range output by date.")
+    parser.add_argument("--likeness", type=int, default=100, help="--search likeness score, 1-100 (default=100).")
+    parser.add_argument("--version", action="version", version=_pkg_version("iso3166-updates"))
+    args = parser.parse_args(argv)
+
+    try:
+        #library progress messages go to stderr so stdout stays valid JSON
+        with contextlib.redirect_stdout(sys.stderr):
+            result = _run_cli_query(args)
+    except (ValueError, TypeError) as e:
+        parser.error(str(e))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+def _run_cli_query(args) -> dict|list:
+    """ Run the single query selected by the parsed CLI arguments. """
+    iso = Updates(country_code=args.country_code)
+    if args.year:
+        return iso.year(args.year)
+    if args.date_range:
+        return iso.date_range(args.date_range, sort_by_date=args.sort)
+    if args.search:
+        return iso.search(args.search, likeness_score=args.likeness)
+    if args.change_type:
+        return iso.change_type(args.change_type)
+    if args.history:
+        return iso.history(args.history)
+    if args.stats:
+        return iso.stats()
+    if args.check:
+        return iso.check_for_updates()
+    return iso.all
+
+
+if __name__ == "__main__":
+    main()

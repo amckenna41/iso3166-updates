@@ -3,16 +3,17 @@ import iso3166
 import os
 import re
 import json
+import html
 import flag
 from datetime import datetime
-from operator import itemgetter
 from dateutil.relativedelta import relativedelta
 from iso3166_updates import *
 import requests
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 from get_all_iso3166_updates import *
-from github import Github
+from github import Github, Auth
+from google.cloud import storage
 
 #initialise Flask app
 app = Flask(__name__)
@@ -57,13 +58,13 @@ def check_for_updates_main() -> tuple[dict, int]:
 
     There are 11 env vars supported in the Cloud Run app, an overview of each is below:
 
-    MONTH_RANGE: number of months from script execution to get updates from (default=6). 
+    MONTH_RANGE: number of months from script execution to get updates from (default=12).
     BUCKET_NAME: name of the GCP storage bucket to upload the exported updates data to.
     BLOB_NAME: name of the file/blob of the exported data to be uploaded to the bucket.
-    USE_PROXY: set to 1 to use a proxy IP when parsing the ISO data via Selenium.
+    USE_PROXY: set to 1 to use a proxy IP when parsing the ISO data via Selenium (default=0).
     EXPORT_JSON: set to 1 to export latest ISO 3166 updates JSON to storage bucket (default=1).
-    EXPORT_CSV: set to 1 to export latest ISO 3166 updates in CSV format to storage bucket (default=1).
-    EXPORT_XML: set to 1 to export latest ISO 3166 updates in XML format to storage bucket (default=1).
+    EXPORT_CSV: set to 1 to export latest ISO 3166 updates in CSV format to storage bucket (default=0).
+    EXPORT_XML: set to 1 to export latest ISO 3166 updates in XML format to storage bucket (default=0).
     CREATE_ISSUE: set to 1 to create Issues on the GitHub repos outlining the latest ISO 3166 updates (default=0).
     GITHUB_OWNER: owner of GitHub repos, required for create issue functionality.
     GITHUB_REPOS: list of GitHub repos where to create Issue outlining the latest ISO 3166 updates.
@@ -82,6 +83,12 @@ def check_for_updates_main() -> tuple[dict, int]:
     :success_code/error_code: int
         successful or erroneous status code, 400 or 200, respectively. 
     """
+    #reset per request, module-level values go stale/leak between requests on a warm Cloud Run instance
+    global current_datetime, error_message, success_message
+    current_datetime = datetime.strptime(datetime.today().strftime('%Y-%m-%d'), "%Y-%m-%d")
+    error_message = {"status": 400}
+    success_message = {"status": 200}
+
     #object containing latest iso3166-2 updates after month range date filter applied
     latest_iso3166_updates_after_date_filter = {}
     
@@ -89,7 +96,9 @@ def check_for_updates_main() -> tuple[dict, int]:
     month_range, export_json, export_csv, export_xml, bucket_name, blob_name, create_issue, use_proxy = parse_env_vars()
 
     #get last date that iso3166-updates.json object was updated on the repo, using github client and library
-    github_client = Github()
+    #authenticate with the API token if set, unauthenticated requests are limited to 60 an hour
+    github_token = os.environ.get("GITHUB_API_TOKEN")
+    github_client = Github(auth=Auth.Token(github_token)) if github_token else Github()
     repo = github_client.get_repo("amckenna41/iso3166-updates")
     #the data file lives at iso3166_updates/iso3166-updates.json in the repo
     commits = repo.get_commits(path='iso3166_updates/iso3166-updates.json')
@@ -102,12 +111,14 @@ def check_for_updates_main() -> tuple[dict, int]:
         print("Could not determine when the iso3166-updates.json object was last updated on the repo.")
     else:
         date_diff = relativedelta(current_datetime, latest_commit_date)
-        if (date_diff.months < 1):
+        #relativedelta's months exclude whole years, e.g 14 months is 1 year & 2 months
+        months_since_update = date_diff.years * 12 + date_diff.months
+        if (months_since_update < 1):
             print(f"The iso3166-updates.json object was last updated less than a month ago on: {latest_commit_date.strftime('%Y-%m-%d')}.")
-        elif (date_diff.months == 1):
-            print(f"The iso3166-updates.json object was last updated {date_diff.months} month ago on: {latest_commit_date.strftime('%Y-%m-%d')}.")
+        elif (months_since_update == 1):
+            print(f"The iso3166-updates.json object was last updated {months_since_update} month ago on: {latest_commit_date.strftime('%Y-%m-%d')}.")
         else:
-            print(f"The iso3166-updates.json object was last updated {date_diff.months} months ago on: {latest_commit_date.strftime('%Y-%m-%d')}.")
+            print(f"The iso3166-updates.json object was last updated {months_since_update} months ago on: {latest_commit_date.strftime('%Y-%m-%d')}.")
 
     #call get_updates function to scrape all the latest country updates from data sources
     latest_iso3166_updates = get_iso3166_updates(export_json=export_json, export_csv=export_csv, export_xml=export_xml, use_proxy=use_proxy)
@@ -148,7 +159,7 @@ def check_for_updates_main() -> tuple[dict, int]:
     #export object to bucket if new updates were found and env var is set to true, the successful or erroneous status code is returned
     if ((export_json or export_csv or export_xml) and updates_found):    
         if (bucket_name is None or bucket_name == ""):
-            error_message["message"] = f"Bucket name env var cannot be empty and must be a valid bucket."
+            error_message["message"] = "Bucket name env var cannot be empty and must be a valid bucket."
             return jsonify(error_message), 400
         export_to_bucket_success_code = export_to_bucket(latest_iso3166_updates, bucket_name, blob_name, export_json, export_csv, export_xml)
 
@@ -186,7 +197,7 @@ def check_for_updates_main() -> tuple[dict, int]:
                 success_message["message"] = f"There was an error exporting to the GCP storage bucket, Bucket Name: ({bucket_name}), Blob Name: ({blob_name})."
         #set success message when no updates found and export functionality not enabled
         else:
-            success_message["message"] = f"No new ISO 3166 updates found, object not exported to bucket."
+            success_message["message"] = "No new ISO 3166 updates found, object not exported to bucket."
 
     return jsonify(success_message), 200
 
@@ -217,54 +228,26 @@ def update_json(latest_iso3166_updates: dict, latest_iso3166_updates_after_date_
         updates object on JSON, after date filter applied.
     :missing_individual_updates_json: dict
         dictionary of individual ISO 3166 updates that aren't in existing 
-        updates object on JSON, with no date filter applied.
+        updates object on JSON, issued before the month date range.
     """
-    #set new json object to original one imported from current software version
-    updated_json = current_iso3166_updates.all
-    updates_found = False
-
-    #separate object that holds individual updates that were found with and without date range applied (used in create_github_issue function)
+    #updates that aren't in the current software version's data: those issued within the month range,
+    #& older ones that are missing from it, each update is in only one of the two
     individual_updates_json = {}
     missing_individual_updates_json = {}
-    
-    ## Appending any missing updates to object that were found after date range filter applied ##
-     
-    #iterate over all updates in json, if update/row not found in original json in software version, append to new updated_json object 
-    for code in latest_iso3166_updates_after_date_filter:   
-        individual_updates_json[code] = []
-        for update in latest_iso3166_updates_after_date_filter[code]:
-            if not (update in current_iso3166_updates.all[code]):
-                updated_json[code].append(update)
-                updates_found = True
-                individual_updates_json[code].append(update)
-
-        #updates are appended to end of updates json, need to reorder by Date Issued, most recent first
-        updated_json[code] = sorted(updated_json[code], key=itemgetter('Date Issued'), reverse=True)
-
-        #if current alpha-2 code has no updates associated with it, remove from temp object
-        if (individual_updates_json[code] == []):
-            individual_updates_json.pop(code, None)
-
-    ## Appending any missing updates to object that were found, regardless of date range filter ##
-
-    #iterate over all updates in json, if update/row not found in original json, append to new updated_json object, with date range filter applied
-    for code in latest_iso3166_updates:   
-        missing_individual_updates_json[code] = []
-        for update in latest_iso3166_updates[code]:
-            if not (update in current_iso3166_updates.all[code]):
-                updated_json[code].append(update)
-                updates_found = True
-                missing_individual_updates_json[code].append(update)
-
-        #updates are appended to end of updates json, need to reorder by Date Issued, most recent first
-        updated_json[code] = sorted(updated_json[code], key=itemgetter('Date Issued'), reverse=True)
-
-        #if current alpha-2 code has no updates associated with it, remove from temp object
-        if (missing_individual_updates_json[code] == []):
-            missing_individual_updates_json.pop(code, None)
+    for code, updates in latest_iso3166_updates.items():
+        current_updates = current_iso3166_updates.all.get(code, [])
+        recent_updates = latest_iso3166_updates_after_date_filter.get(code, [])
+        for update in updates:
+            if update not in current_updates:
+                target = individual_updates_json if update in recent_updates else missing_individual_updates_json
+                target.setdefault(code, []).append(update)
+    updates_found = bool(individual_updates_json or missing_individual_updates_json)
 
     return updates_found, individual_updates_json, missing_individual_updates_json
     
+#column order of the update tables in the GitHub issue, rows are filled in this order too
+ISSUE_TABLE_COLUMNS = ("Date Issued", "Change", "Description of Change", "Source")
+
 def create_github_issue(latest_iso3166_updates_after_date_filter: dict, missing_filtered_updates: dict, month_range: int) -> int:
     """
     Create a GitHub issue on the iso3166-2, iso3166-updates and iso3166-flag-icons 
@@ -314,16 +297,16 @@ def create_github_issue(latest_iso3166_updates_after_date_filter: dict, missing_
         for code in list(latest_iso3166_updates_after_date_filter.keys()):
             
             #header displaying current country name, code and flag icon using emoji-country-flag library
-            body += "<h3>" + iso3166.countries_by_alpha2[code].name + " (" + code + ") " + flag.flag(code) + ":</h3>"
+            body += "<h3>" + getattr(iso3166.countries_by_alpha2.get(code), "name", "Kosovo" if code == "XK" else code) + " (" + code + ") " + flag.flag(code) + ":</h3>"
 
             #create table element to store output data
-            body += "<table><tr><th>Date Issued</th><th>Change</th><th>Description of Change</th><th>Source</th></tr>"
+            body += "<table><tr>" + "".join(f"<th>{column}</th>" for column in ISSUE_TABLE_COLUMNS) + "</tr>"
 
             #iterate over all update rows for each country in object, appending to table row 
             for row in latest_iso3166_updates_after_date_filter[code]:
                 body += "<tr>"
-                for _, val in row.items():
-                    body += "<td>" + val + "</td>"
+                for column in ISSUE_TABLE_COLUMNS:
+                    body += "<td>" + html.escape(str(row.get(column, ""))) + "</td>"
                 body += "</tr>"
     
             #close table element 
@@ -343,16 +326,16 @@ def create_github_issue(latest_iso3166_updates_after_date_filter: dict, missing_
         for code in list(missing_filtered_updates.keys()):
             
             #header displaying current country name, code and flag icon using emoji-country-flag library
-            body += "<h3>" + iso3166.countries_by_alpha2[code].name + " (" + code + ") " + flag.flag(code) + ":</h3>"
+            body += "<h3>" + getattr(iso3166.countries_by_alpha2.get(code), "name", "Kosovo" if code == "XK" else code) + " (" + code + ") " + flag.flag(code) + ":</h3>"
 
             #create table element to store output data
-            body += "<table><tr><th>Date Issued</th><th>Change</th><th>Description of Change</th><th>Source</th></tr>"
+            body += "<table><tr>" + "".join(f"<th>{column}</th>" for column in ISSUE_TABLE_COLUMNS) + "</tr>"
 
             #iterate over all update rows for each country in object, appending to table element
             for row in missing_filtered_updates[code]:
                 body += "<tr>"
-                for _, val in row.items():
-                    body += "<td>" + val + "</td>"
+                for column in ISSUE_TABLE_COLUMNS:
+                    body += "<td>" + html.escape(str(row.get(column, ""))) + "</td>"
                 body += "</tr>"                
                 
             #close table element
@@ -361,7 +344,7 @@ def create_github_issue(latest_iso3166_updates_after_date_filter: dict, missing_
     #add attributes to data json 
     issue_json["body"] = body
     issue_json["assignee"] = "amckenna41"
-    issue_json["labels"] = ["iso3166-updates", "iso", "iso3166", "iso3166-1", "iso366-2", "subdivisions", "iso3166-flag-icons", str(current_datetime.strftime('%Y-%m-%d'))]
+    issue_json["labels"] = ["iso3166-updates", "iso", "iso3166", "iso3166-1", "iso3166-2", "subdivisions", "iso3166-flag-icons"]
 
     #raise error if GitHub related env vars not set
     if (os.environ.get("GITHUB_OWNER") is None or os.environ.get("GITHUB_OWNER") == "" or \
@@ -375,7 +358,7 @@ def create_github_issue(latest_iso3166_updates_after_date_filter: dict, missing_
     github_repos = os.environ.get("GITHUB_REPOS")
     
     #make post request to create issue in repos using GitHub api url and headers, if github_repo env vars set
-    if not (github_repos is None and github_repos != ""): 
+    if github_repos:
         #split into list of repos 
         github_repos = github_repos.replace(' ', '').split(';')
 
@@ -384,10 +367,11 @@ def create_github_issue(latest_iso3166_updates_after_date_filter: dict, missing_
             
             #get url of repo and make post request
             issue_url = "https://api.github.com/repos/" + os.environ.get("GITHUB_OWNER") + "/" + repo + "/issues"
-            github_request = requests.post(issue_url, data=json.dumps(issue_json), headers=headers)    
+            github_request = requests.post(issue_url, data=json.dumps(issue_json), headers=headers, timeout=30)    
 
             #print error message if success status code not returned            
-            if (github_request.status_code != 200):  
+            #GitHub returns 201 Created for a new issue
+            if (github_request.status_code != 201):
                 if (github_request.status_code == 401):
                     print(f"Authorisation issue when creating GitHub Issue in repository {repo}, could be an issue with the GitHub PAT.")
                 else:
@@ -422,9 +406,15 @@ def export_to_bucket(latest_iso3166_updates: dict, bucket_name: str, blob_name: 
     Returns
     =======
     :success_code: int
-        return code to indicate if the export to bucket functionality was successful 
+        return code to indicate if the export to bucket functionality was successful
         or there was an error during execution.
     """
+    #normalise all updates prior to export, converting any Unicode hyphens in their
+    #attributes to ASCII and enforcing their own country code in any OBP source URL,
+    #so the ISO OBP's non-ASCII hyphens e.g U+2010 "‐" can never reach the exported data
+    latest_iso3166_updates = {country_code: [normalise_update(update, country_code) for update in updates]
+        for country_code, updates in latest_iso3166_updates.items()}
+
     #initialise storage client
     storage_client = storage.Client()
 
@@ -453,7 +443,7 @@ def export_to_bucket(latest_iso3166_updates: dict, bucket_name: str, blob_name: 
             os.environ["ARCHIVE_FOLDER"] = "archive_iso3166_updates"
         
         #create temp archives folder 
-        os.makedirs(os.environ.get("ARCHIVE_FOLDER"))
+        os.makedirs(os.environ.get("ARCHIVE_FOLDER"), exist_ok=True)
 
         archive_filepath = os.path.join(os.environ.get("ARCHIVE_FOLDER"), os.path.splitext(blob_name)[0] + "_" + str(current_datetime.strftime('%Y-%m-%d')) + ".json")
 
@@ -478,7 +468,7 @@ def export_to_bucket(latest_iso3166_updates: dict, bucket_name: str, blob_name: 
     blob.upload_from_filename(tmp_updated_json_path)
 
     #if exporting to CSV need to add country code column to identify each row's updates
-    if (os.environ.get("EXPORT_CSV") and latest_iso3166_updates):
+    if (export_csv and latest_iso3166_updates):
         #dataframe for csv export
         csv_iso3166_df = pd.DataFrame()
 
@@ -520,7 +510,7 @@ def export_to_bucket(latest_iso3166_updates: dict, bucket_name: str, blob_name: 
             blob.upload_from_filename(tmp_updated_csv_path)            
 
     #EXPORT_XML env var determines if the object is to be exported to a XML on the bucket, true by default
-    if (os.environ.get("EXPORT_XML") and latest_iso3166_updates):
+    if (export_xml and latest_iso3166_updates):
         
         #create XML tree element 
         xml_root = ET.Element("ISO3166Updates")
@@ -555,12 +545,45 @@ def export_to_bucket(latest_iso3166_updates: dict, bucket_name: str, blob_name: 
 
     return 0
 
+def _parse_env_bool(name: str, default: bool) -> bool:
+    """
+    Parse a boolean environment variable, accepting the common 1/0, true/false,
+    yes/no and on/off conventions (case-insensitive). The default value is used
+    when the variable is unset or empty; any value that can't be interpreted
+    prints a warning and falls back to the default, instead of raising and
+    failing the whole request.
+
+    Parameters
+    ==========
+    :name: str
+        name of the environment variable to parse.
+    :default: bool
+        value used when the variable is unset, empty or unrecognised.
+
+    Returns
+    =======
+    :parsed_bool: bool
+        parsed boolean value of the environment variable.
+    """
+    value = os.environ.get(name)
+    if (value is None or value.strip() == ""):
+        return default
+
+    normalised_value = value.strip().lower()
+    if (normalised_value in ("1", "true", "yes", "on")):
+        return True
+    if (normalised_value in ("0", "false", "no", "off")):
+        return False
+
+    print(f"Warning: env var {name} has unrecognised value '{value}', expected a boolean e.g 1/0, true/false, yes/no, using default {default}.")
+    return default
+
 def parse_env_vars() -> tuple[int, bool, bool, bool, str, bool, bool]:
     """
-    Parse, validate and extract the relevant environment variables required for 
+    Parse, validate and extract the relevant environment variables required for
     the export app. If any of the env vars are invalid or not in the correct
-    format then the default values will be used. 
-    
+    format then the default values will be used.
+
     Parameters
     ==========
     None
@@ -568,67 +591,58 @@ def parse_env_vars() -> tuple[int, bool, bool, bool, str, bool, bool]:
     Returns
     =======
     month_range: int
-        number of months to get the exported data from. 
+        number of months to get the exported data from.
     export_json: bool
-        export the exported updates to JSON format. 
+        export the exported updates to JSON format.
     export_csv: bool
-        export the exported updates to CSV format.  
-    export_xml: bool 
-        export the exported updates to XML format. 
-    bucket_name: str 
+        export the exported updates to CSV format.
+    export_xml: bool
+        export the exported updates to XML format.
+    bucket_name: str
         name of GCP storage bucket.
-    blob_name: str 
-        name of blob for object in GCP storage bucket. 
+    blob_name: str
+        name of blob for object in GCP storage bucket.
     create_issue: bool
         whether to create the GitHub Issue or not.
     use_proxy: bool
         whether to use a proxy IP service when parsing ISO data via Selenium.
+
+    Notes
+    =====
+    Boolean env vars (EXPORT_JSON, EXPORT_CSV, EXPORT_XML, CREATE_ISSUE, USE_PROXY)
+    accept 1/0, true/false, yes/no and on/off, case-insensitively, defaulting
+    safely on any other value.
     """
     #month range to get latest updates from, default of 12 months used if env var empty or not a valid int
-    if ((os.environ.get("MONTH_RANGE") is None) or (os.environ.get("MONTH_RANGE") == "") or str(os.environ.get("MONTH_RANGE")).isdigit()):
+    if not str(os.environ.get("MONTH_RANGE", "")).isdigit():
         month_range = 12
     else:
         month_range = int(os.environ.get("MONTH_RANGE")) #convert to int - months should be a whole number
 
     #get export env var which determines if new updates data object JSON is exported to GCP storage bucket
-    if (os.environ.get("EXPORT_JSON") is None or os.environ.get("EXPORT_JSON") == ""):
-        export_json = True
-    else:
-        export_json = int(os.environ.get("EXPORT_JSON")) #env var should be 0 or 1
+    export_json = _parse_env_bool("EXPORT_JSON", True)
 
     #get export env var which determines if new updates data object CSV is exported to GCP storage bucket
-    if (os.environ.get("EXPORT_CSV") is None or os.environ.get("EXPORT_CSV") == ""):
-        export_csv = False
-    else:
-        export_csv = int(os.environ.get("EXPORT_CSV")) #env var should be 0 or 1
+    export_csv = _parse_env_bool("EXPORT_CSV", False)
 
     #get export env var which determines if new updates data object XML is exported to GCP storage bucket
-    if (os.environ.get("EXPORT_XML") is None or os.environ.get("EXPORT_XML") == ""):
-        export_xml = False
-    else:
-        export_xml = int(os.environ.get("EXPORT_XML")) #env var should be 0 or 1
+    export_xml = _parse_env_bool("EXPORT_XML", False)
 
     #get bucket name env var for exporting object to GCP bucket, use a default bucket name if it is empty/None
     bucket_name = os.environ.get("BUCKET_NAME")
     if (bucket_name is None or bucket_name == ""):
         bucket_name = "iso3166-updates"
 
-    #get blob name env var for exporting object to GCP bucket, use a default blob name with the date appended to it if it is empty/None
+    #get blob name env var for exporting object to GCP bucket, use a default blob name with the date appended to it if it's empty/None
     blob_name = os.environ.get("BLOB_NAME")
     if (blob_name is None or blob_name == ""):
         blob_name = f"iso3166-updates-{current_datetime.strftime('%Y-%m-%d')}.json"
 
     #get create_issue bool env var which determines if GitHub Issues are created each time new/missing ISO 3166 updates are found
-    if (os.environ.get("CREATE_ISSUE") is None or os.environ.get("CREATE_ISSUE") == ""):
-        create_issue = False
-    else:
-        create_issue = bool(int(os.environ.get("CREATE_ISSUE"))) #env var should be 0 or 1
+    create_issue = _parse_env_bool("CREATE_ISSUE", False)
 
     #get use_proxy bool env var which determines if a proxy IP is used when parsing ISO data via Selenium
-    if (os.environ.get("USE_PROXY") is None or os.environ.get("USE_PROXY") == ""):
-        use_proxy = False
-    else:
-        use_proxy = bool(int(os.environ.get("USE_PROXY"))) #env var should be 0 or 1
+    use_proxy = _parse_env_bool("USE_PROXY", False)
 
     return month_range, export_json, export_csv, export_xml, bucket_name, blob_name, create_issue, use_proxy
 

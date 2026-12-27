@@ -2,7 +2,6 @@ from iso3166_updates_export.main import *
 import shutil
 import pandas as pd
 import os
-from datetime import datetime
 import unittest
 from unittest.mock import patch
 import io
@@ -182,34 +181,6 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
 #3.)
         test_alpha_id_io_updates = get_iso3166_updates(test_alpha_id_io, export_filename=self.test_export_filename, export_folder=self.test_export_folder, 
                 export_json=True, export_csv=True, export_xml=True, verbose=1, use_selenium=True)    #Indonesia, British Indian Ocean Territory
-        test_id_io_expected = {'ID': [{'Change': 'Addition of province ID-PD; Update List Source.', 'Description of Change': '', 'Date Issued': '2023-11-23', 
-            'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Addition of provinces ID-PE, ID-PS and ID-PT; Update List Source.', 'Description of Change': '', 'Date Issued': '2022-11-29', 
-            'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Correction of the Code Source.', 'Description of Change': 'Correction du Code Source.', 'Date Issued': '2020-11-24', 
-            'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Change of spelling of category name in eng/fra from special district to capital district (ID-JK); change of category name from autonomous province to province for ID-AC; deletion of category autonomous province (eng) / province autonome (fra) / nanggroe (ind); update List Source.', 
-            'Description of Change': '', 'Date Issued': '2017-11-23', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Addition of local variation of ID-JK, ID-YO; change of spelling of ID-BB, update list source.', 'Description of Change': '', 
-            'Date Issued': '2016-11-15', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Update List Source.', 'Description of Change': '', 'Date Issued': '2015-11-27', 
-            'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Add province ID-KU; change code for Papua formerly ID-IJ; update List Source.', 'Description of Change': '', 
-            'Date Issued': '2014-10-30', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.'}, 
-            {'Change': 'Codes: Maluku (geographical unit) ID-MA -> ID-ML.', 'Description of Change': 'Removal of duplicate code.', 
-            'Date Issued': '2011-12-13 (corrected 2011-12-15)', 'Source': 'Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.'}, 
-            {'Change': 'Subdivisions added: ID-PB Papua Barat.', 'Description of Change': 'Addition of the country code prefix as the first code element, alphabetical re-ordering, administrative update.', 
-            'Date Issued': '2010-02-03 (corrected 2010-02-19)', 'Source': 'Newsletter II-1 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf.'}, 
-            {'Change': 'Subdivisions added: ID-SR Sulawesi Barat.', 'Description of Change': "Addition of a new province 'Sulawesi Barat'.", 'Date Issued': '2005-09-13', 
-            'Source': 'Newsletter I-7 - https://web.archive.org/web/20081218103217/http://www.iso.org/iso/iso_3166-2_newsletter_i-7_en.pdf.'}, 
-            {'Change': 'Subdivisions added: ID-KR Kepulauan Riau.', 'Description of Change': "Move 'Aceh' to a new category of 'autonomous province'. Addition of a new province 'Kepulauan Riau'.", 
-            'Date Issued': '2004-03-08', 'Source': 'Newsletter I-6 - https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.'}, 
-            {'Change': 'Change of name of one geographical unit.', 'Description of Change': '', 'Date Issued': '2002-12-10', 
-            'Source': 'Newsletter I-4 - https://web.archive.org/web/20081218103210/http://www.iso.org/iso/iso_3166-2_newsletter_i-4_en.pdf.'}, 
-            {'Change': 'Subdivisions added: ID-BB Bangka Belitung. ID-BT Banten. ID-GO Gorontalo. ID-MU Maluku Utara. Subdivisions deleted: ID-TT Timor Timur (see ISO 3166-2:TL). Codes: (to correct duplicate use). ID-IJ Irian Jaya (province) -> ID-PA Papua.', 
-            'Description of Change': 'Addition of four new provinces and deletion of one (ID-TT). Inclusion of one alternative name form and one changed province name (ID-PA, formerly ID-IJ).', 'Date Issued': '2002-05-21', 
-            'Source': 'Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.'}],
-            'IO': [{'Change': 'Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).', 'Description of Change': 'Modification de la remarque, partie 2.', 'Date Issued': '2018-11-26', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IO.'}]}
         # test_id_expected = [{}] #use_selenium=True
 
         self.assertTrue(os.path.isfile(os.path.join(self.test_export_folder, self.test_export_filename + "_ID,IO.csv")), 
@@ -224,7 +195,6 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
             f"Expected there to be at least 12 output objects in updates object, got {len(list(test_alpha_id_io_updates['ID']))}.") 
         self.assertGreaterEqual(len(list(test_alpha_id_io_updates["IO"])), 0, 
             f"Expected IO to have 0 or more output objects in updates object, got {len(list(test_alpha_id_io_updates['IO']))}.") 
-        # self.assertEqual(test_alpha_id_io_updates, test_id_io_expected, f"Expected and observed outputs do not match:\n{test_alpha_id_io_updates}")
 
         test_id_io_iso3166_csv = pd.read_csv(os.path.join(self.test_export_folder, self.test_export_filename + "_ID,IO.csv")).fillna("")
         io_has_entries = len(list(test_alpha_id_io_updates["IO"])) > 0 if "IO" in test_alpha_id_io_updates else False
@@ -234,8 +204,6 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
         expected_csv_len = len(list(test_alpha_id_io_updates["ID"])) + len(list(test_alpha_id_io_updates["IO"]))
         self.assertEqual(len(test_id_io_iso3166_csv), expected_csv_len, 
             f"Expected there to be {expected_csv_len} output objects in csv, got {len(list(test_id_io_iso3166_csv))}.") 
-        # self.assertEqual(test_id_io_iso3166_csv.to_dict(orient='records'), test_id_io_expected,
-        #     f"Expected and observed outputs do not match:\n{test_id_io_iso3166_csv.to_dict(orient='records')}")
 #4.)
         test_alpha_sk_updates = get_iso3166_updates(test_alpha_sk, export_filename=self.test_export_filename, export_folder=self.test_export_folder, 
                 export_json=True, export_csv=True, export_xml=True, verbose=0, use_selenium=True)   #Slovakia
@@ -614,16 +582,11 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
             {'Change': 'Spelling changes: CL-AI, CL-BI.', 'Description of Change': 'Change spelling of CL-AI and CL-BI; update List Source.', 'Date Issued': '2014-10-29', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CL.'}, 
             {'Change': 'Subdivisions added: CL-AP Arica y Parinacota. CL-LR Los Ríos.', 'Description of Change': 'Update of the administrative structure and of the list source.', 'Date Issued': '2010-06-30', 
             'Source': 'Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.'}]
-        test_alpha_codes_range_ci_cv_updates_expected_cu = [{'Change': 'Update List Source.', 'Description of Change': '', 'Date Issued': '2015-11-27', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CU.'}, 
-            {'Change': 'Update List Source.', 'Description of Change': '', 'Date Issued': '2014-11-03', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CU.'}, 
-            {'Change': 'Add 2 provinces CU-15 and CU-16; delete CU-02; change name of CU-03; update List Source.', 'Description of Change': '', 'Date Issued': '2014-10-29', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CU.'}]
         
         self.assertEqual(list(test_alpha_codes_range_ci_cv_updates), ['CI','CK','CL','CM','CN','CO','CR','CU','CV'], 
             f"Expected and observed list of alpha codes do not match:\n{list(test_alpha_codes_range_ci_cv)}")
         self.assertEqual(test_alpha_codes_range_ci_cv_updates["CL"], test_alpha_codes_range_ci_cv_updates_expected_cl, 
             f"Expected updates output for CL does not match observed:\n{test_alpha_codes_range_ci_cv_updates['CL']}")
-        # self.assertEqual(test_alpha_codes_range_ci_cv_updates["CU"], test_alpha_codes_range_ci_cv_updates_expected_cu, 
-        #     f"Expected updates output for CU does not match observed:\n{test_alpha_codes_range_ci_cv_updates['CU']}")
 #3.)
         test_alpha_codes_range_nr_mn_updates = get_iso3166_updates(alpha_codes_range=test_alpha_codes_range_nr_mn, export_filename=self.test_export_filename,  #Mongolia-Norway
             export_folder=self.test_export_folder, concat_updates=True, export_json=True, export_csv=False, verbose=0, use_selenium=True)
@@ -664,7 +627,7 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
         test_alpha_codes_range_kn_kw = "KN,KP,KR,KW" #St Kitts-Kuwait
         test_alpha_codes_range_pa_pg = "PA-PG" #Panama-Papa New Guinea
 #1.)
-        test_alpha_codes_range_kn_kw_updates = get_iso3166_updates(alpha_codes=test_alpha_codes_range_kn_kw, export_filename=self.test_export_filename, 
+        get_iso3166_updates(alpha_codes=test_alpha_codes_range_kn_kw, export_filename=self.test_export_filename, 
             export_folder=self.test_export_folder, concat_updates=True, export_json=True, export_csv=True, export_xml=True, verbose=0, use_selenium=True, save_each_iteration=True)
         
         self.assertTrue(os.path.isfile(os.path.join(self.test_export_folder, self.test_export_filename + "_KN.json")), 
@@ -676,7 +639,7 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(self.test_export_folder, self.test_export_filename + "_KW.json")), 
             f"Expected output JSON file to exist in folder: {os.path.join(self.test_export_folder, self.test_export_filename + '_KW.json')}.")
 #2.)
-        test_alpha_codes_range_pa_pg_updates = get_iso3166_updates(alpha_codes_range=test_alpha_codes_range_pa_pg, export_filename=self.test_export_filename, 
+        get_iso3166_updates(alpha_codes_range=test_alpha_codes_range_pa_pg, export_filename=self.test_export_filename, 
             export_folder=self.test_export_folder, concat_updates=True, export_json=True, export_csv=False, verbose=0, use_selenium=True, save_each_iteration=True)        
 
         self.assertTrue(os.path.isfile(os.path.join(self.test_export_folder, self.test_export_filename + "_PA.json")), 

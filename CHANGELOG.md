@@ -5,6 +5,85 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-27
+
+### Added
+- `Updates.history()` and `iso3166-updates --history`, every update mentioning a subdivision code, e.g `iso.history("FR-75")`
+- `iso3166_updates_export/refresh_snapshot.py` rebuilds countries' rows in `iso-obp-snapshot.json` from OBP pages saved by hand from a browser; the Selenium scraper and the script share one parser of the ISO changes table
+- Release-gate tests: no plain http URLs outside archive links, and every newsletter update dated on its newsletter's issue date
+- `Updates.size_mb` property, the data file's size in MB
+- `iso3166-updates` command-line tool (`[tool.poetry.scripts]`), e.g. `iso3166-updates FR --year ">2020"`, `--date-range`, `--search`, `--change-type`, `--stats`, `--check`; outputs JSON
+- `Updates.flatten()` — converts any country-keyed result into a flat list of updates with a leading `Country Code`
+- Kosovo (`XK`/`XKX`) lookups in `Updates`, which pycountry doesn't list
+- Exact subdivision-code search in `search()`, e.g. `"FR-75"` no longer matches `FR-751` or fuzzy hits
+- `check_for_updates()` sends `If-None-Match` and reuses the cached JSON on a 304
+- Snapshot of the ISO website's change histories (`iso3166_updates_export/iso-obp-snapshot.json`, captured 2026-11-22), used by both extraction scripts when the website can't be read, so ISO-only updates (e.g. `TW` 2018-11-26, `MF` 2007-09-21) and ISO's wording are no longer lost
+- Export script reports likely errors at the end of a run: updates missing compared to the current dataset, and codes listed as both deleted and added
+- Updated demo notebook, `iso3166_updates_demo.ipynb`, covering the new data and functions, linked from the README and docs through Google Colab
+- `UPDATES.MD` lists the 2026-08-26 updates to Indonesia (`ID`) and Nauru (`NR`)
+
+### Changed
+- `year()` also matches an update on its corrected date's year, like `date_range()`
+- `search()` with `include_match_score=False` returns `{}` when nothing matches, and no longer prints
+- `custom_update()` keeps a country's updates newest first, writes the file atomically and warns when changing the data file bundled with the package
+- `check_for_updates(since_version=...)` raises `ValueError` when the version has no release tag, instead of reporting no updates; PyPI releases are now tagged
+- Remarks are no longer added to the exports by default, use `--include_remarks_data` to add them
+- New architecture diagram of the Cloud Run check-for-updates service, `gcp_architecture.svg`, replacing the outdated PNG
+- Test badge uses the `build_test.yml` workflow URL limited to `main`; the README and docs dataset counts and `stats()` examples match the current data
+- Docstrings of the new functions follow the package's docstring format
+
+### Fixed
+- Selenium export test is skipped instead of failing when the ISO website serves its bot check
+- Invalid `\s` escape sequence in the `remove_corrected_date` docstring
+- Broken test badge link in `iso3166_updates/README.md`
+- A Wikipedia page that can't be read or parsed no longer stops the export, that country is exported from the ISO data and listed at the end; the Cloud Run script no longer drops the country's ISO data with it
+- `sys.getsizeof()` on an `Updates` instance raised `TypeError`; `__sizeof__` replaced by `size_mb`
+- Unpadded numeric country codes, e.g `"4"` for Afghanistan, were rejected
+- ISO website table cells keep the spaces between their nested elements
+- Cloud Run checker: issue tables showed each value under the wrong column, every new update was listed twice, "last updated N months ago" left out whole years, the issue request had no timeout, the `iso3166-2` label was misspelt, a new date label was created on every run, and GitHub requests were unauthenticated when a token was set; a country with no ISO changes table broke its export
+- README stated 33 ISO 3166-3 codes, the bundled dataset has 31
+- `check_for_updates()` compared the local data with itself, so it never reported new updates
+- `custom_update()` on an instance created with `country_code` overwrote the data file with only that country; it also now raises a clear error for a country not loaded
+- `search()` — a trailing/empty term matched every record; updates matching several terms were returned multiple times
+- `date_range()` with `sort_by_date` returned an unsorted dict when only one country matched; a list input was mutated
+- `year()` silently ignored extra years combined with a range, `>` or `<` filter, now raises `ValueError`
+- `stats()` `total_countries` counted countries with no updates; `stats()` and `change_type()` now share one set of change-type patterns, and `amendment` no longer matches "change"/"update"
+- Cloud Run checker (`check_for_updates.py`): missing `google.cloud.storage` import; inverted `MONTH_RANGE` check; GitHub issue creation treated `201 Created` as failure and stopped after the first repo; empty `GITHUB_REPOS` posted to an invalid URL; archive folder creation failed on warm instances; `EXPORT_CSV`/`EXPORT_XML` `"0"` treated as true; date and response messages frozen at import; global updates object mutated across requests; Kosovo crashed issue creation
+- Cloud Run `Dockerfile` pointed `CMD` at the wrong directory; now runs gunicorn as a non-root user
+- `iso3166_updates_export/requirements.txt` invalid `selenium` version specifier
+- Auto-update workflow version bump only replaces the exact version string
+- Wikipedia extraction, following the corrections made to the wiki pages' Changes sections (export package and Cloud Run script):
+  - Wikipedia requests now use a plain user-agent; the random browser ones were rejected with a 429 error
+  - all updates tables of the Changes section are read, and none from later sections
+  - malformed table rows no longer stop the export (`CZ`, `PE`)
+  - an update split over 2 wiki tables is exported once (`NO`)
+  - newsletter updates use the newsletter's own issue date and 1 link per newsletter; malformed codes (`CZ 110`), citations and inconsistent quotes are cleaned, and updates with no text are dropped
+  - errors still on the wiki pages are corrected in `manual_updates`, each correction does nothing once its page is fixed
+- Export script stops retrying the ISO website for every country once it returns a bot check
+- CSV exports list each country's updates in date order
+- Full exports include the empty `XK` object again, in alphabetical order
+- Curly quote pairs are converted together, leaving no mixed quotes (`CG` 2014-10-29); transliteration marks are kept
+- Known spelling, code and punctuation mistakes in the ISO's text are corrected by `fix_iso_typos` (19 updates, e.g. `BO`/`IR`/`KP`/`VE` 2024 "coma", `LA` 2016 and `MH` 2017 codes, `OM` 2015 "governate"), in the export package and Cloud Run script
+- Corrections for `VN` 2011 (former codes), `GN` 2007 (second edition note moved to the description) and `GB` 2010 (ISO wording); citation links moved to the Source use https (`VA`)
+- `tests/test_data_integrity.py` checks the dataset is in alphabetical order, has only paired straight quotes and that the CSV matches the JSON
+- Cloud Run script lost the wiki text of several updates (e.g. `GB`, `FR`, `NO`, `IQ`); its wiki parsing functions are now identical to the export package's, enforced by `tests/test_wiki_extraction.py`
+
+### Removed
+- Unused, outdated copy of `iso3166-3.json` in `iso3166_updates_export/`
+- Outdated `gcp_architecture.png` and commented-out links to the old API architecture diagram
+- India (`IN`) update dated 2024-11-11, listed by neither Wikipedia nor the ISO's change history (its text repeated the 2020-11-24 update), and the blank 2013-08-22 Saint Kitts and Nevis (`KN`) record; removed from `UPDATES.MD` too
+- Unused code: `Updates._parse_date_issued()`, the Cloud Run copy of `merge_update_files()`, the commented-out `compare_updates_files()` and `anomaly_detection()` functions, other commented-out code and unused imports
+- Unused requirements: `iso3166`, `typing-extensions`, `jsonschema`, `thefuzz`, `iso3166-updates`, `emoji-country-flag` and `lxml` from the export's requirements, `lxml` from the Cloud Run service's, `typing-extensions`, `iso3166-updates` and `lxml` from the tests' (which now list `pycountry`), and the unused Sphinx extensions from the docs'; the CI test jobs install `tests/requirements.txt`, and the Cloud Run and export READMEs list their actual requirements
+- Manual overrides for wiki data that has since been corrected: `IN` and `TZ` in the export package, all of them in the Cloud Run script
+
+### Security
+- TestPyPI and PyPI deploys only follow a successful test run of a push to `main`, not of a pull request, and build the commit that was tested; TestPyPI actions pinned to commit SHAs
+- Removed `--ignore-certificate-errors` from Chrome in both scrapers; `use_proxy` now defaults to `False` (random public proxies could tamper with scraped data)
+- Removed the unused `OPENAI_API_KEY` secret from the auto-update workflow
+- PyPI manual deploy now requires `confirm` to be `release`
+- Cloud Run service deployed with `--no-allow-unauthenticated`
+- GitHub issue body values are HTML-escaped
+
 ## [1.8.8] - 2026-07-20
 
 ### Fixed

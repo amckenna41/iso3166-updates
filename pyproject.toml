@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "iso3166-updates"
-version = "1.8.8"
+version = "1.9.0"
 description = "Get the latest updates & changes to all ISO 3166 listed countries, dependent territories, and special areas of geographical interest." 
 authors = ["AJ McKenna <amckenna41@qub.ac.uk>"]
 maintainers = ["AJ McKenna <amckenna41@qub.ac.uk>"]
@@ -20,6 +20,7 @@ classifiers = [
         "Programming Language :: Python :: 3.11",	
         "Programming Language :: Python :: 3.12",	
         "Programming Language :: Python :: 3.13",	
+        "Programming Language :: Python :: 3.14",
         "Programming Language :: Python :: Implementation :: PyPy",
         "Programming Language :: Python :: 3 :: Only",
         "Topic :: Scientific/Engineering",
@@ -28,6 +29,9 @@ classifiers = [
 ]
 keywords = ["iso", "iso3166", "python", "pypi", "countries", "country codes", "csv", "iso3166-2", "subdivisions", "iso3166-1", "alpha-2", "alpha-3"]
 packages = [{include = "iso3166_updates"}]
+
+[tool.poetry.scripts]
+iso3166-updates = "iso3166_updates.iso3166_updates:main"
 
 [tool.poetry.dependencies]
 python = "^3.9"

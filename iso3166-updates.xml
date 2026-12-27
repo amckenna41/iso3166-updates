@@ -17,7 +17,7 @@
       <Change>Subdivisions added: 7 parishes.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="AE">
@@ -37,7 +37,7 @@
       <Change>Spelling correction in AE-RK.</Change>
       <Description_of_Change/>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="AF">
@@ -75,7 +75,7 @@
       <Change>Subdivisions added: AF-KHO Khowst. AF-NUR Nūrestān.</Change>
       <Description_of_Change>Addition of 2 provinces. Update of list source.</Description_of_Change>
       <Date_Issued>2004-03-08</Date_Issued>
-      <Source>Newsletter I-6 - https://web.archive.org/web/20081218103224/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
+      <Source>Newsletter I-6 - https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="AG">
@@ -100,7 +100,7 @@
   </Country>
   <Country code="AI">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AI.</Source>
@@ -135,13 +135,13 @@
       <Change>Change of generic term for administrative divisions. New list source.</Change>
       <Description_of_Change/>
       <Date_Issued>2004-03-08</Date_Issued>
-      <Source>Newsletter I-6 - https://web.archive.org/web/20081218103224/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
+      <Source>Newsletter I-6 - https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
     </Update>
     <Update>
       <Change>Subdivisions added: 12 prefectures (now called counties). Codes: AL-LA Laç -&gt; AL-KB Kurbin.</Change>
       <Description_of_Change>Introduction of 12 prefectures with their code elements. One district name and its code element changed. One district name corrected. Attribution of the prefecture code element to each district.</Description_of_Change>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="AM">
@@ -187,12 +187,12 @@
       <Change>Spelling correction in AO-ZAI.</Change>
       <Description_of_Change/>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="AQ">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AQ.</Source>
@@ -208,7 +208,7 @@
   </Country>
   <Country code="AS">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of the United States (US-AS)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AS.</Source>
@@ -245,12 +245,12 @@
       <Change>Codes: New South Wales: AU-NS -&gt; AU-NSW. Queensland: AU-QL -&gt; AU-QLD. Tasmania: AU-TS -&gt; AU-TAS. Victoria: AU-VI -&gt; AU-VIC. Australian Capital Territory: AU-CT -&gt; AU-ACT.</Change>
       <Description_of_Change>Change of subdivision code in accordance with Australian Standard AS 4212-1994.</Description_of_Change>
       <Date_Issued>2004-03-08</Date_Issued>
-      <Source>Newsletter I-6 - https://web.archive.org/web/20081218103224/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
+      <Source>Newsletter I-6 - https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="AW">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of Netherlands (NL-AW)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AW.</Source>
@@ -270,7 +270,7 @@
   </Country>
   <Country code="AX">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AX.</Source>
@@ -305,7 +305,7 @@
       <Change>Codes: Naxçıvan: AZ-MM -&gt; AZ-NX.</Change>
       <Description_of_Change>Correction of one code and four spelling errors. Notification of the rayons belonging to the autonomous republic.</Description_of_Change>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="BA">
@@ -313,12 +313,6 @@
       <Change>Correction of the romanization system label.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BA.</Source>
-    </Update>
-    <Update>
-      <Change>Correction of the romanization system label.</Change>
-      <Description_of_Change/>
-      <Date_Issued>2018-11-22</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BA.</Source>
     </Update>
     <Update>
@@ -341,9 +335,9 @@
     </Update>
     <Update>
       <Change>Subdivisions added: 10 cantons.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="BB">
@@ -392,7 +386,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BD.</Source>
     </Update>
     <Update>
-      <Change>Subdivisions added: BD-F Rangpur (division). Codes: Barisal (division): BD-1 -&gt; BD-A Chittagong (division): BD-2 -&gt; BD-B Dhaka (division): BD-3 -&gt; BD-C Khulna (division): BD-4 -&gt; BD-D Rajshahi (division): BD-5 -&gt; BD-E Sylhet (division): BD-6 -&gt; BD-G.</Change>
+      <Change>Subdivisions added: BD-F Rangpur (division). Codes: Barisal (division): BD-1 -&gt; BD-A. Chittagong (division): BD-2 -&gt; BD-B. Dhaka (division): BD-3 -&gt; BD-C. Khulna (division): BD-4 -&gt; BD-D. Rajshahi (division): BD-5 -&gt; BD-E. Sylhet (division): BD-6 -&gt; BD-G.</Change>
       <Description_of_Change>Country name romanization adjustment, first level prefix addition, deletion of generic terms, addition of administrative division and source list update.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
       <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
@@ -401,7 +395,7 @@
       <Change>Subdivisions added: BD-6 Sylhet bibhag. Subdivisions deleted: 21 regions.</Change>
       <Description_of_Change>New list source. One division added. 31 regions cancelled. Allocation of districts to divisions instead of regions. Correction of one spelling error.</Description_of_Change>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="BE">
@@ -458,7 +452,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BG.</Source>
     </Update>
     <Update>
-      <Change>Alignment with ISO 3166-2 of the local short name Alignment with ISO 3166-2 of the local short name.</Change>
+      <Change>Alignment with ISO 3166-2 of the local short name.</Change>
       <Description_of_Change/>
       <Date_Issued>2013-02-06</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BG.</Source>
@@ -491,7 +485,7 @@
       <Change>Subdivision layout: 9 regions -&gt; 28 regions.</Change>
       <Description_of_Change>New subdivision layout: Nine regions with former names (two remaining with former code). Ten regions with new names. New references for list source, code source and romanization system.</Description_of_Change>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20081218103157/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="BH">
@@ -556,13 +550,13 @@
   </Country>
   <Country code="BL">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of France (FR-BL)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BL.</Source>
     </Update>
     <Update>
-      <Change>Correction of the OBP entry error as follows: deletion of “Saint-Barthélemy” in the French name field for Territory.</Change>
+      <Change>Correction of the OBP entry error as follows: deletion of 'Saint-Barthélemy' in the French name field for Territory.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-02-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BL.</Source>
@@ -588,7 +582,7 @@
   </Country>
   <Country code="BM">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BM.</Source>
@@ -622,7 +616,7 @@
   </Country>
   <Country code="BO">
     <Update>
-      <Change>Change of short name upper case: replace the parentheses with a coma.</Change>
+      <Change>Change of short name upper case: replace the parentheses with a comma.</Change>
       <Description_of_Change/>
       <Date_Issued>2024-02-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BO.</Source>
@@ -770,7 +764,7 @@
   </Country>
   <Country code="BV">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:BV.</Source>
@@ -868,7 +862,7 @@
       <Source>Newsletter I-4 - https://web.archive.org/web/20081218103210/http://www.iso.org/iso/iso_3166-2_newsletter_i-4_en.pdf.</Source>
     </Update>
     <Update>
-      <Change>Codes: CA-NF Newfoundland -&gt; CA-NL Newfoundland and Labrador.</Change>
+      <Change>Name change: CA-NF Newfoundland -&gt; Newfoundland and Labrador.</Change>
       <Description_of_Change>Correction of name form of CA-NF.</Description_of_Change>
       <Date_Issued>2002-05-21</Date_Issued>
       <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
@@ -882,7 +876,7 @@
   </Country>
   <Country code="CC">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CC.</Source>
@@ -948,7 +942,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CG.</Source>
     </Update>
     <Update>
-      <Change>Change Subdivision category ‘region’ to ‘department’; change ‘capital’ to ‘department’; update List Source.</Change>
+      <Change>Change Subdivision category 'region' to 'department'; change 'capital' to 'department'; update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2014-10-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CG.</Source>
@@ -996,7 +990,7 @@
   </Country>
   <Country code="CK">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CK.</Source>
@@ -1071,7 +1065,7 @@
       <Change>Deletion of one name form in CN-15.</Change>
       <Description_of_Change/>
       <Date_Issued>2004-03-08</Date_Issued>
-      <Source>Newsletter I-6 - https://web.archive.org/web/20081218103224/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
+      <Source>Newsletter I-6 - https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
     </Update>
     <Update>
       <Change>Subdivisions added: CN-92 Macau.</Change>
@@ -1162,7 +1156,7 @@
   </Country>
   <Country code="CW">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of Netherlands (NL-CW)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CW.</Source>
@@ -1182,7 +1176,7 @@
   </Country>
   <Country code="CX">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CX.</Source>
@@ -1229,7 +1223,7 @@
     </Update>
     <Update>
       <Change>Change of subdivision name: CZ-10 Praha, Hlavní mešto -&gt; Praha, Hlavní město. CZ-802 Frýdek Místek -&gt; Frýdek-Místek.</Change>
-      <Description_of_Change>Typographical correction of subdivision name of CZ-10, CZ-802; Typographical correction of subdivision category name in Czech.</Description_of_Change>
+      <Description_of_Change>Typographical correction of subdivision name of CZ-10, CZ-802; Typographical correction of subdivision category name in ces.</Description_of_Change>
       <Date_Issued>2020-03-02</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CZ.</Source>
     </Update>
@@ -1240,8 +1234,8 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CZ.</Source>
     </Update>
     <Update>
-      <Change>Change of subdivision code: CZ-621 -&gt; CZ-641. CZ-624 -&gt; CZ-644. CZ-622 -&gt; CZ-642. CZ-623 -&gt; CZ-643. CZ-611 -&gt; CZ-631. CZ-612 -&gt; CZ-632. CZ-613 -&gt; CZ-633. CZ-10A -&gt; CZ-110. CZ-10B -&gt; CZ-111. CZ-10C -&gt; CZ-112. CZ-10D -&gt; CZ-113. CZ-0E -&gt; CZ-114. CZ-10F -&gt; CZ-115. CZ-614 -&gt; CZ-634. CZ-626 -&gt; CZ-646. CZ-615 -&gt; CZ-635. CZ-627 -&gt; CZ-647. CZ-PR -&gt; CZ-10.</Change>
-      <Description_of_Change>Addition of category name of “capital city” in eng, fra, ces; change of subdivision category of CZ-10 from region to capital city; change of spelling of CZ-802, CZ-806, CZ-63; typographical correction of CZ-615; addition of districts CZ-116 to CZ-122; change of parent subdivision from CZ-JC to CZ-31, CZ-JM to CZ-64, CZ-KA to CZ-41, CZ-KR to CZ-52, CZ-LI to CZ-51, Z-O to CZ-80, CZ-OL to CZ-71, CZ-PA to CZ-53, CZ-PL to CZ-32, CZ-ST to CZ-20, CZ-US to CZ-42, CZ-VY to CZ-63, CZ-ZL to CZ-72; change of subdivision code from CZ-621 to CZ 641, CZ-624 to CZ 644; CZ-622 to CZ 642, CZ-623 to CZ 643, CZ‐625 to 645, CZ-611 to CZ 631, CZ-612 to CZ 632, CZ-613 to CZ 633, CZ-10A to CZ 110, CZ-10B to CZ 111, CZ-10C to CZ 112, CZ-10D to CZ 113, CZ-10E to CZ 114, CZ-10F to CZ 115, CZ-614 to CZ 634, CZ-626 to CZ 646, CZ-615 to CZ 635, CZ-627 to CZ 647, CZ-PR to CZ-10; update List Source.</Description_of_Change>
+      <Change>Change of subdivision code: CZ-621 -&gt; CZ-641. CZ-624 -&gt; CZ-644. CZ-622 -&gt; CZ-642. CZ-623 -&gt; CZ-643. CZ-625 -&gt; CZ-645. CZ-611 -&gt; CZ-631. CZ-612 -&gt; CZ-632. CZ-613 -&gt; CZ-633. CZ-10A -&gt; CZ-110. CZ-10B -&gt; CZ-111. CZ-10C -&gt; CZ-112. CZ-10D -&gt; CZ-113. CZ-10E -&gt; CZ-114. CZ-10F -&gt; CZ-115. CZ-614 -&gt; CZ-634. CZ-626 -&gt; CZ-646. CZ-615 -&gt; CZ-635. CZ-627 -&gt; CZ-647. CZ-PR -&gt; CZ-10.</Change>
+      <Description_of_Change>Addition of category name of 'capital city' in eng, fra, ces; change of subdivision category of CZ-10 from region to capital city; change of spelling of CZ-802, CZ-806, CZ-63; typographical correction of CZ-615; addition of districts CZ-116 to CZ-122; change of parent subdivision from CZ-JC to CZ-31, CZ-JM to CZ-64, CZ-KA to CZ-41, CZ-KR to CZ-52, CZ-LI to CZ-51, CZ-MO to CZ-80, CZ-OL to CZ-71, CZ-PA to CZ-53, CZ-PL to CZ-32, CZ-ST to CZ-20, CZ-US to CZ-42, CZ-VY to CZ-63, CZ-ZL to CZ-72; change of subdivision code from CZ-621 to CZ-641, CZ-624 to CZ-644; CZ-622 to CZ-642, CZ-623 to CZ-643, CZ-625 to CZ-645, CZ-611 to CZ-631, CZ-612 to CZ-632, CZ-613 to CZ-633, CZ-10A to CZ-110, CZ-10B to CZ-111, CZ-10C to CZ-112, CZ-10D to CZ-113, CZ-10E to CZ-114, CZ-10F to CZ-115, CZ-614 to CZ-634, CZ-626 to CZ-646, CZ-615 to CZ-635, CZ-627 to CZ-647, CZ-PR to CZ-10; update List Source.</Description_of_Change>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:CZ.</Source>
     </Update>
@@ -1350,8 +1344,8 @@
     <Update>
       <Change>Local generic term is changed to singular, alphabetical re-ordering by generic term suppression and source list update.</Change>
       <Description_of_Change/>
-      <Date_Issued>2011-12-13</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:DK.</Source>
+      <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
+      <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
     </Update>
   </Country>
   <Country code="DM">
@@ -1401,9 +1395,9 @@
     </Update>
     <Update>
       <Change>Subdivisions added: DO-31 San José de Ocoa. DO-32 Santo Domingo.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
     <Update>
       <Change>Codes: format changed.</Change>
@@ -1414,7 +1408,7 @@
   </Country>
   <Country code="DZ">
     <Update>
-      <Change>Addition of province DZ-49, DZ-50, DZ-51, DZ-52, DZ-53, DZ-54, DZ-55, DZ-56, DZ-57, DZ-58; Update list source.</Change>
+      <Change>Addition of province DZ-49, DZ-50, DZ-51, DZ-52, DZ-53, DZ-54, DZ-55, DZ-56, DZ-57, DZ-58; Update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:DZ.</Source>
@@ -1426,13 +1420,13 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:DZ.</Source>
     </Update>
     <Update>
-      <Change>Change of spelling of DZ-28; Update list source.</Change>
+      <Change>Change of spelling of DZ-28; update list source.</Change>
       <Description_of_Change/>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:DZ.</Source>
     </Update>
     <Update>
-      <Change>Change subdivision name of DZ-11; Update List Source.</Change>
+      <Change>Change subdivision name of DZ-11; update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2014-10-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:DZ.</Source>
@@ -1498,15 +1492,15 @@
       <Source>Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.</Source>
     </Update>
     <Update>
-      <Change>Subdivision added: EG-LX Al Uqşur.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Change>Subdivisions added: EG-LX Al Uqşur.</Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="EH">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:EH.</Source>
@@ -1564,13 +1558,13 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ES.</Source>
     </Update>
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: Remark: In the autonomous communities of Galicia, Catalonia and the Balearics, the respective regional languages are the sole official languages of toponymy. Castilian language forms are given in square brackets for information. For the autonomous communities of Navarra, Valencia and the Basque Country, with the exception of the province names Bizkaia and Gipuzkoa, the regional language has co-official status with Castilian (regional language forms are marked with an asterisk)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ES.</Source>
     </Update>
     <Update>
-      <Change>Modification of the English remark part 2; deletion of asterisk ES-BI, ES-SS. (Remark part 2: Remark: In the autonomous communities of Galicia, Catalonia and the Balearics, the respective regional languages are the sole official languages of toponymy. Castilian language forms are given in square brackets for information. For the autonomous communities of Navarra, Valencia and the Basque Country, with the exception of the province names Bizkaia and Gipuzkoa, the regional language has co-official status with Castilian (regional language forms are marked with an asterisk)).</Change>
+      <Change>Modification of the English remark part 2; deletion of asterisk ES-BI, ES-SS.</Change>
       <Description_of_Change/>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ES.</Source>
@@ -1588,7 +1582,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ES.</Source>
     </Update>
     <Update>
-      <Change>Codes: (to correct duplicate use). Asturias, Principado de: ES-O -&gt; ES-AS. Cantabria (autonomous community): ES-S -&gt; ES-CB. La Rioja: (autonomous community): ES-LO -&gt; ES-RI. Madrid, Comunidad de: ES-M -&gt; ES-MD. Murcia, Región de: ES-MU -&gt; ES-MC. Navarra, Comunidad Foral de: ES-NA -&gt; ES-NC.</Change>
+      <Change>Codes (to correct duplicate use): Asturias, Principado de: ES-O -&gt; ES-AS. Cantabria (autonomous community): ES-S -&gt; ES-CB. La Rioja (autonomous community): ES-LO -&gt; ES-RI. Madrid, Comunidad de: ES-M -&gt; ES-MD. Murcia, Región de: ES-MU -&gt; ES-MC. Navarra, Comunidad Foral de: ES-NA -&gt; ES-NC.</Change>
       <Description_of_Change>Addition of the country code prefix as the first code element, reallocation of 3166-2 alpha-2 codes to avoid duplication, update of the administrative structure, addition of names in administrative languages.</Description_of_Change>
       <Date_Issued>2010-02-03 (corrected 2010-02-19)</Date_Issued>
       <Source>Newsletter II-1 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf.</Source>
@@ -1658,7 +1652,7 @@
   </Country>
   <Country code="FI">
     <Update>
-      <Change>Name change: Satakunda -&gt; Satakunta.</Change>
+      <Change>Name change: FI-17 Satakunda -&gt; Satakunta.</Change>
       <Description_of_Change>Change of spelling of FI-17; Update List Source.</Description_of_Change>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FI.</Source>
@@ -1673,7 +1667,7 @@
       <Change>Subdivision layout: 6 provinces -&gt; 19 regions.</Change>
       <Description_of_Change>Administrative re-organization, deletion of useless information and the region names in English and French, source list and source code update.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
-      <Source>Newsletter II-3 - 'Changes in the list of subdivision names and code elements' - http://www.iso.org/iso/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
+      <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
     </Update>
   </Country>
   <Country code="FJ">
@@ -1696,7 +1690,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FJ.</Source>
     </Update>
     <Update>
-      <Change>Add provinces FJ-01 to FJ 14; update List Source.</Change>
+      <Change>Add provinces FJ-01 to FJ-14; update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2014-10-30</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FJ.</Source>
@@ -1716,7 +1710,7 @@
   </Country>
   <Country code="FK">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FK.</Source>
@@ -1724,7 +1718,7 @@
   </Country>
   <Country code="FM">
     <Update>
-      <Change>Change of short name upper case: replace the parentheses with a coma and correct the remark in English of the entry of Micronesia Federate states (removing duplicated text).</Change>
+      <Change>Change of short name upper case: replace the parentheses with a comma and correct the remark in English of the entry of Micronesia (Federated States of) (removing duplicated text).</Change>
       <Description_of_Change/>
       <Date_Issued>2024-02-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FM.</Source>
@@ -1750,7 +1744,7 @@
   </Country>
   <Country code="FO">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FO.</Source>
@@ -1759,7 +1753,7 @@
   <Country code="FR">
     <Update>
       <Change>Codes added: FR-6AE Alsace. FR-69M Métropole de Lyon. Codes changed: FR-75 Paris (metropolitan department) -&gt; FR-75C Paris (metropolitan collectivity with special status). Codes removed: FR-GF Guyane (française). FR-GP Guadeloupe. FR-MQ Martinique. FR-RE La Réunion. FR-YT Mayotte. Category changes: FR-971 overseas department -&gt; overseas departmental collectivity. FR-972 overseas department -&gt; overseas unique territorial collectivity. FR-973 overseas department -&gt; overseas unique territorial collectivity. FR-974 overseas department -&gt; overseas departmental collectivity. FR-976 overseas department -&gt; overseas departmental collectivity. Parent changes: FR-67 FR-GES -&gt; FR-6AE. FR-68 FR-GES -&gt; FR-6AE.</Change>
-      <Description_of_Change>Addition of category European collectivity in eng &amp; fra; Addition of European collectivity FR-6AE; Addition of metropolitan collectivity with special status FR-69M; Change of category name from metropolitan department to metropolitan collectivity with special status for FR-75; Change of subdivision code from FR-75 to FR-75C; Addition of category overseas departemental collectivity in eng &amp; fra; Change of category name from overseas department to overseas departemental collectivity for FR-971, FR-974, FR-976; Addition of category overseas unique territorial collectivity in eng &amp; fra; Change of category name from overseas department to overseas unique territorial collectivity for FR-972, FR-973; Deletion of category name overseas department; Deletion of overseas region FR-GF, FR-GP, FR-MQ, FR-RE, FR-YT; Deletion of category name overseas region; Change of parent subdivision of FR-67, FR-68; Deletion of parent subdivision of FR-971, FR-972, FR-973, FR-974, FR-976; Modification of Remark part 2; Update List Source and Code Source.</Description_of_Change>
+      <Description_of_Change>Addition of category European collectivity in eng &amp; fra; Addition of European collectivity FR-6AE; Addition of metropolitan collectivity with special status FR-69M; Change of category name from metropolitan department to metropolitan collectivity with special status for FR-75; Change of subdivision code from FR-75 to FR-75C; Addition of category overseas departmental collectivity in eng &amp; fra; Change of category name from overseas department to overseas departmental collectivity for FR-971, FR-974, FR-976; Addition of category overseas unique territorial collectivity in eng &amp; fra; Change of category name from overseas department to overseas unique territorial collectivity for FR-972, FR-973; Deletion of category name overseas department; Deletion of overseas region FR-GF, FR-GP, FR-MQ, FR-RE, FR-YT; Deletion of category name overseas region; Change of parent subdivision of FR-67, FR-68; Deletion of parent subdivision of FR-971, FR-972, FR-973, FR-974, FR-976; Modification of Remark part 2; Update List Source and Code Source.</Description_of_Change>
       <Date_Issued>2021-11-25</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FR.</Source>
     </Update>
@@ -1840,7 +1834,7 @@
   </Country>
   <Country code="GB">
     <Update>
-      <Change>Deletion of two-tier county GB-NTH; addition of unitary authorities GB-NNH, GB-WNH; change of category name from two-tier county to unitary authority for GB-BKM; update list source.</Change>
+      <Change>Deletion of two-tier county GB-NTH; Addition of unitary authority GB-NNH, GB-WNH; Change of category name from two-tier county to unitary authority for GB-BKM; Update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GB.</Source>
@@ -1852,19 +1846,19 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GB.</Source>
     </Update>
     <Update>
-      <Change>Addition of subdivision categories country and province in eng &amp; fra; modification of remark part 2; addition of country GB-ENG, GB-WLS, GB-SCT; addition of province GB-NIR; addition of parent subdivisions. (Remark part 2: BS 6879 gives alternative name forms in Welsh (cy) for some of the Welsh unitary authorities (together with alternative code elements). Since this part of ISO 3166 does not allow for duplicate coding of identical subdivisions, such alternative names in Welsh and code elements are shown for information purposes only in square brackets after the English name of the subdivision. BS 6879 has been superseded but remains the original source of the codes. Included for completeness: EAW England and Wales; GBN Great Britain; UKM United Kingdom).</Change>
+      <Change>Addition of subdivision categories country and province in eng &amp; fra; Modification of remark part 2; Addition of country GB-ENG, GB-WLS, GB-SCT; Addition of province GB-NIR; Addition of parent subdivisions.</Change>
       <Description_of_Change/>
       <Date_Issued>2021-11-25</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GB.</Source>
     </Update>
     <Update>
-      <Change>Deletion of GB-BMH, GB-POL; addition of GB-BCP; correction of spelling for GB-BFS, GB-DRS, GB-DUR, GB-MUL, GB-RCT, GB-SCB; modification of remark, part 2; update list source.</Change>
+      <Change>Deletion of GB-BMH, GB-POL; Addition of GB-BCP; Correction of spelling for GB-BFS, GB-DRS, GB-DUR, GB-MUL, GB-RCT, GB-SCB; Modification of remark, part 2; Update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2020-11-24</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GB.</Source>
     </Update>
     <Update>
-      <Change>Change of subdivision name of GB-ABC, GB-DRS; modification of remark part 2; update list source. (Remark part 2: BS 6879 gives alternative name forms in Welsh (cy) for some of the Welsh unitary authorities (together with alternative code elements). Since this part of ISO 3166 does not allow for duplicate coding of identical subdivisions, such alternative names in Welsh and code elements are shown for information purposes only in square brackets after the English name of the subdivision. BS 6879 has been superseded but remains the original source of the codes. Included for completeness: EAW England and Wales; GBN Great Britain; UKM United Kingdom).</Change>
+      <Change>Change of subdivision name of GB-ABC, GB-DRS; Modification of remark part 2; Update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2019-11-22</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GB.</Source>
@@ -1888,14 +1882,14 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GB.</Source>
     </Update>
     <Update>
-      <Change>Status change: WLS – Wales principality -&gt; country.</Change>
+      <Change>Status change: WLS - Wales principality -&gt; country.</Change>
       <Description_of_Change>NL II-2 correction for administrative name changes.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
       <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
     </Update>
     <Update>
-      <Change>Subdivisions added: GB-BDF – Bedford. GB-CBF – Central Bedfordshire. GB-CHE – Cheshire East. GB-CHW – Cheshire West and Chester. Subdivisions deleted: GB-BDF – Bedfordshire. GB-CHS – Cheshire. GB-IOS – Isles of Scilly.</Change>
-      <Description_of_Change>Update and reorganisation of the subdivision data,. update of the list source.</Description_of_Change>
+      <Change>Subdivisions added: GB-BDF - Bedford. GB-CBF - Central Bedfordshire. GB-CHE - Cheshire East. GB-CHW - Cheshire West and Chester. Subdivisions deleted: GB-BDF - Bedfordshire. GB-CHS - Cheshire. GB-IOS - Isles of Scilly.</Change>
+      <Description_of_Change>Update and reorganization of the subdivision data and update of the list source.</Description_of_Change>
       <Date_Issued>2010-06-30</Date_Issued>
       <Source>Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.</Source>
     </Update>
@@ -1906,16 +1900,16 @@
       <Source>Newsletter I-9 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/newsletter_i-9.pdf.</Source>
     </Update>
     <Update>
-      <Change>Subdivisions deleted: GB-CHA – Channel Islands. GB-IOM – Isle of Man (see ISO 3166-2:IM). GB-GSY – Guernsey (see ISO 3166-2:GG). GB-JSY – Jersey (see ISO 3166-2:JE).</Change>
+      <Change>Subdivisions deleted: GB-CHA - Channel Islands. GB-IOM - Isle of Man (see ISO 3166-2:IM). GB-GSY - Guernsey (see ISO 3166-2:GG). GB-JSY - Jersey (see ISO 3166-2:JE).</Change>
       <Description_of_Change>Modification of the administrative structure.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.ISO.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
     <Update>
       <Change>Various corrections of name forms, i.e., deletion of name adjuncts.</Change>
       <Description_of_Change/>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.ISO.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="GD">
@@ -1976,9 +1970,23 @@
       <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
+  <Country code="GF">
+    <Update>
+      <Change>Modification of remark part 2.</Change>
+      <Description_of_Change/>
+      <Date_Issued>2022-11-29</Date_Issued>
+      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GF.</Source>
+    </Update>
+    <Update>
+      <Change>Modification of remark part 2.</Change>
+      <Description_of_Change/>
+      <Date_Issued>2018-11-26</Date_Issued>
+      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GF.</Source>
+    </Update>
+  </Country>
   <Country code="GG">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GG.</Source>
@@ -2030,7 +2038,7 @@
   </Country>
   <Country code="GI">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GI.</Source>
@@ -2108,10 +2116,10 @@
       <Source>Newsletter II-1 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf.</Source>
     </Update>
     <Update>
-      <Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - https://www.statoids.com/n0801.html.</Change>
-      <Description_of_Change/>
+      <Change>Updated or new codes listed in the second edition of ISO 3166-2 (details not given).</Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - https://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
     <Update>
       <Change>Codes: (to correct duplicate use). Koundara: GN-KD -&gt; GN-KN.</Change>
@@ -2122,13 +2130,13 @@
   </Country>
   <Country code="GP">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of France (FR-971)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GP.</Source>
     </Update>
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of France (FR-971)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GP.</Source>
@@ -2186,7 +2194,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GR.</Source>
     </Update>
     <Update>
-      <Change>Change of spelling of GR-M; deletion of subdivision category department; deletion of departments GR-01, GR-11, GR-12, GR-31, GR-A1, GR-64, GR-94, GR-85, GR-81, GR-52, GR-71, GR-05, GR-04, GR-63, GR-07, GR-06, GR-51, GR-14, GR-53, GR-33, GR-91, GR-41, GR-56, GR-55, GR-23, GR-22, GR-57, GR-15, GR-58, GR-82, GR-16, GR-42, GR-92, GR-24, GR-83, GR-43, GR-07, GR-59, GR-61, GR-34, GR-93, GR-73, GR-84, GR-62, GR-32, GR-54, GR-44, GR-03, GR-72, GR-21; update list source.</Change>
+      <Change>Change of spelling of GR-M; deletion of subdivision category department; deletion of departments GR-01, GR-11, GR-12, GR-13, GR-31, GR-A1, GR-64, GR-94, GR-85, GR-81, GR-52, GR-71, GR-05, GR-04, GR-63, GR-07, GR-06, GR-51, GR-14, GR-53, GR-33, GR-91, GR-41, GR-56, GR-55, GR-23, GR-22, GR-57, GR-15, GR-58, GR-82, GR-16, GR-42, GR-92, GR-24, GR-83, GR-43, GR-17, GR-59, GR-61, GR-34, GR-93, GR-73, GR-84, GR-62, GR-32, GR-54, GR-44, GR-03, GR-72, GR-21; update list source.</Change>
       <Description_of_Change/>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GR.</Source>
@@ -2212,7 +2220,7 @@
   </Country>
   <Country code="GS">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GS.</Source>
@@ -2246,7 +2254,7 @@
   </Country>
   <Country code="GU">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of the United States (US-GU)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:GU.</Source>
@@ -2288,13 +2296,13 @@
   </Country>
   <Country code="HK">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of China (CN-HK)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:HK.</Source>
     </Update>
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of China (CN-HK)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2017-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:HK.</Source>
@@ -2302,7 +2310,7 @@
   </Country>
   <Country code="HM">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:HM.</Source>
@@ -2351,9 +2359,9 @@
     </Update>
     <Update>
       <Change>Subdivisions added: HT-NI Nippes.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="HU">
@@ -2361,7 +2369,7 @@
       <Change>Subdivision renamed: HU-CS Csongrád -&gt; Csongrád-Csanád.</Change>
       <Description_of_Change>Change of name of HU-CS; Update List Source.</Description_of_Change>
       <Date_Issued>2021-11-25</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ET.</Source>
+      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:HU.</Source>
     </Update>
     <Update>
       <Change>Change of spelling of category name in eng; update List Source.</Change>
@@ -2383,6 +2391,12 @@
     </Update>
   </Country>
   <Country code="ID">
+    <Update>
+      <Change>Province name corrected - typo: modification from Papua Pengunungan to Papua Pegunungan.</Change>
+      <Description_of_Change/>
+      <Date_Issued>2026-08-26</Date_Issued>
+      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ID.</Source>
+    </Update>
     <Update>
       <Change>Addition of province ID-PD; Update List Source.</Change>
       <Description_of_Change/>
@@ -2522,7 +2536,7 @@
   </Country>
   <Country code="IM">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IM.</Source>
@@ -2536,63 +2550,57 @@
   </Country>
   <Country code="IN">
     <Update>
-      <Change>IN-DH Dadra and Nagar Haveli and IN-DD Diu and Daman; Addition of Indian system of transliteration.</Change>
-      <Description_of_Change>Deletion of Union territory; Addition of Union territory; Correction of spelling; Update list source and correction of the code source.</Description_of_Change>
-      <Date_Issued>2024-11-11</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
-    </Update>
-    <Update>
-      <Change>Change of subdivision code from IN-OR to IN-OD, from IN-CT to IN-CG, from IN-TG to IN-TS, from IN-UT to IN-UK; Deletion of the asterisk from IN-JH; Update Code Source.</Change>
-      <Description_of_Change/>
+      <Change>Codes: IN-OR Odisha -&gt; IN-OD Odisha. IN-CT Chhattīsgarh -&gt; IN-CG Chhattīsgarh. IN-TG Telangāna -&gt; IN-TS Telangāna. IN-UT Uttarākhand -&gt; IN-UK Uttarākhand. IN-JH* Jhārkhand -&gt; IN-JH Jhārkhand.</Change>
+      <Description_of_Change>Change of subdivision code from IN-OR to IN-OD, from IN-CT to IN-CG, from IN-TG to IN-TS, from IN-UT to IN-UK; Deletion of the asterisk from IN-JH; Update Code Source.</Description_of_Change>
       <Date_Issued>2023-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
     </Update>
     <Update>
-      <Change>Deletion of Union territory IN-DD, IN-DN; Addition of Union territory IN-DH; Correction of spelling for IN-AR, IN-BR, IN-CH, IN-CT, IN-DH, IN-GJ, IN-HP, IN-HR, IN-JH, IN-JK, IN-KA, IN-LA, IN-MH, IN-ML, IN-NL, IN-RJ, IN-TG, IN-TN, IN-UT; Addition of romanization system 'Indian System of Transliteration'; Update List Source; Correction of the Code Source.</Change>
-      <Description_of_Change/>
+      <Change>Subdivisions deleted: IN-DN Dadra and Nagar Haveli. IN-DD Daman and Diu. Subdivision added: IN-DH Dadra and Nagar Haveli and Daman and Diu. Spelling changes: 19 subdivision names. Romanization system added: Indian System of Transliteration.</Change>
+      <Description_of_Change>Deletion of Union territory IN-DD, IN-DN; Addition of Union territory IN-DH; Correction of spelling for IN-AR, IN-BR, IN-CH, IN-CT, IN-DH, IN-GJ, IN-HP, IN-HR, IN-JH, IN-JK, IN-KA, IN-LA, IN-MH, IN-ML, IN-NL, IN-RJ, IN-TG, IN-TN, IN-UT; Addition of romanization system 'Indian System of Transliteration'; Update List Source; Correction of the Code Source.</Description_of_Change>
       <Date_Issued>2020-11-24</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
     </Update>
     <Update>
-      <Change>Change of subdivision category from state to Union territory for IN-JK; Addition of Union territory IN-LA; Update List Source.</Change>
-      <Description_of_Change/>
+      <Change>Category change: IN-JK Jammu and Kashmir: state -&gt; Union territory. Subdivision added: IN-LA Ladakh.</Change>
+      <Description_of_Change>Change of subdivision category from state to Union territory for IN-JK; Addition of Union territory IN-LA; Update List Source.</Description_of_Change>
       <Date_Issued>2019-11-22</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
     </Update>
     <Update>
-      <Change>Add 1 state IN-TG; change spelling of IN-OR; update List Source and Code Source.</Change>
-      <Description_of_Change/>
+      <Change>Subdivision added: IN-TG Telangana. Spelling change: IN-OR Orissa -&gt; Odisha.</Change>
+      <Description_of_Change>Add 1 state IN-TG; change spelling of IN-OR; update List Source and Code Source.</Description_of_Change>
       <Date_Issued>2014-10-30</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
     </Update>
     <Update>
-      <Change>Addition of local generic administrative terms, update of the official languages according to ISO 3166-2, addition of a comment and source list update.</Change>
-      <Description_of_Change/>
-      <Date_Issued>2011-12-13</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
+      <Change>Codes: IN-UL Uttaranchal -&gt; IN-UT Uttarakhand. Name change: IN-PY Pondicherry -&gt; Puducherry (Pondicherry). Spelling changes: reverted from the Indian system of transliteration to the standard system. Languages: India (English) and Bhārat (Hindi). Comment added: The forms used in the list are English-language forms provided by India. Sources added: Statoids, Geonames.</Change>
+      <Description_of_Change>Addition of local generic administrative terms, update of the official languages according to ISO 3166-2, addition of a comment and source list update.</Description_of_Change>
+      <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
+      <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
     </Update>
     <Update>
-      <Change>IN-WB West Bengal/Banga → IN-WB West Bengal.</Change>
+      <Change>Name change: IN-WB West Bengal/Banga -&gt; West Bengal.</Change>
       <Description_of_Change>Error correction: Reintroduction of old name form in IN-WB.</Description_of_Change>
       <Date_Issued>2002-12-10</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
+      <Source>Newsletter I-4 - https://web.archive.org/web/20081218103210/http://www.iso.org/iso/iso_3166-2_newsletter_i-4_en.pdf.</Source>
     </Update>
     <Update>
-      <Change>IN-RJ Rajasthan → IN-RJ Rājasthān; IN-CH Chhattīsgarh → IN-CT Chhattīsgarh.</Change>
-      <Description_of_Change>Spelling correction; Error correction: Duplicate use of IN-CH corrected.</Description_of_Change>
+      <Change>Codes: IN-CH Chhattīsgarh -&gt; IN-CT Chhattīsgarh. Spelling change: IN-RJ Rajasthan -&gt; Rājasthān.</Change>
+      <Description_of_Change>Error correction: Duplicate use of IN-CH corrected. Spelling correction.</Description_of_Change>
       <Date_Issued>2002-08-20</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
+      <Source>Newsletter I-3 - https://web.archive.org/web/20081218103236/http://www.iso.org/iso/iso_3166-2_newsletter_i-3_en.pdf.</Source>
     </Update>
     <Update>
-      <Change>IN-CH Chhattīsgarh. IN-JH Jhārkhand. IN-UL Uttarānchal; IN-WB West Bengal → IN-WB West Bengal/Banga; As per the Indian system of transliteration; ISO 3166 Maintenance Agency.</Change>
-      <Description_of_Change>Partial reorganization of subdivision layout with the addition of three new states; Addition of an alternative name for one state; Spelling corrections; New list source.</Description_of_Change>
+      <Change>Subdivisions added: IN-CH Chhattīsgarh. IN-JH Jhārkhand. IN-UL Uttarānchal. Name change: IN-WB West Bengal -&gt; West Bengal/Banga. Spelling changes: as per the Indian system of transliteration.</Change>
+      <Description_of_Change>Partial reorganization of subdivision layout with the addition of three new states. Addition of an alternative name for one state. Spelling corrections. New list source.</Description_of_Change>
       <Date_Issued>2002-05-21</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IN.</Source>
+      <Source>Newsletter I-2 - https://web.archive.org/web/20120131102127/http://www.iso.org/iso/iso_3166-2_newsletter_i-2_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="IO">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IO.</Source>
@@ -2727,13 +2735,13 @@
     </Update>
     <Update>
       <Change>Name changes: IT-36 Friuli-Venezia Giulia -&gt; Friuli Venezia Giulia. free communal consortia -&gt; free municipal consortium. Subdivisions deleted: IT-AO Aosta. Category changes: IT-23, IT-32, IT-36, IT-82, IT-88: region -&gt; autonomous region. IT-BZ, IT-TN: province -&gt; autonomous province.</Change>
-      <Description_of_Change>Change of spelling of IT-36; Deletion of province IT-AO; Change of spelling of category name in eng from free communal consortia to free municipal consortium; Change of spelling of category name in ita from libero consorzion communale [sic] to libero consorzio comunale; Change of spelling of category name in ita from città metropolitan to città metropolitana; Addition of category name autonomous region and autonomous province; Change of category name from region to autonomous region for IT-23, IT-32, IT-36, IT-82, IT-88; Change of category name from province to autonomous province for IT-BZ, IT-TN; Update List Source.</Description_of_Change>
+      <Description_of_Change>Change of spelling of IT-36; Deletion of province IT-AO; Change of spelling of category name in eng from free communal consortia to free municipal consortium; Change of spelling of category name in ita from libero consorzion communale to libero consorzio comunale; Change of spelling of category name in ita from città metropolitan to città metropolitana; Addition of category name autonomous region and autonomous province; Change of category name from region to autonomous region for IT-23, IT-32, IT-36, IT-82, IT-88; Change of category name from province to autonomous province for IT-BZ, IT-TN; Update List Source.</Description_of_Change>
       <Date_Issued>2019-11-22</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IT.</Source>
     </Update>
     <Update>
       <Change>Subdivisions deleted: 8 provinces. Subdivisions added: IT-SD Sud Sardegna. Category changes: IT-AG, IT-CL, IT-EN, IT-RG, IT-SR, IT-TP: province -&gt; free communal consortia. IT-BA, IT-BO, IT-CA, IT-CT, IT-FI, IT-GE, IT-ME, IT-MI, IT-NA, IT-PA, IT-RC, IT-RM, IT-TO, IT-VE: province -&gt; metropolitan city.</Change>
-      <Description_of_Change>Addition of province IT-SD; Addition of category names free communal consortia and metropolitan cities in eng, fra and ita; Change of category name from province to free communal consortia for IT-AG, IT-CL, IT-EN, IT-RG, IT-SR, IT-TP; Change of category name from province to metropolitan city for IT-BA, IT-BO, IT-CA, IT-CT, IT-FI, IT-GE, IT-ME, IT-MI, IT-NA, IT-PA, IT-RC, IT-RM, IT-TO, IT-VE; Deletion of provinces IT-CI, IT-GO, IT-OG, IT-OT, IT-PN, IT-TS, IT-UD, IT-VS; Update List Source.</Description_of_Change>
+      <Description_of_Change>Addition of province IT-SD; Addition of category names free communal consortia and metropolitan cities in eng,fra and ita; Change of category name from province to free communal consortia for IT-AG, IT-CL, IT-EN, IT-RG, IT-SR, IT-TP; Change of category name from province to metropolitan city for IT-BA, IT-BO, IT-CA, IT-CT, IT-FI, IT-GE, IT-ME, IT-MI, IT-NA, IT-PA, IT-RC, IT-RM, IT-TO, IT-VE; Deletion of provinces IT-CI, IT-GO, IT-OG, IT-OT, IT-PN, IT-TS, IT-UD, IT-VS; Update List Source.</Description_of_Change>
       <Date_Issued>2019-04-09</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:IT.</Source>
     </Update>
@@ -2764,7 +2772,7 @@
   </Country>
   <Country code="JE">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:JE.</Source>
@@ -2818,7 +2826,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:JP.</Source>
     </Update>
     <Update>
-      <Change>Delation of the romanization system for subdivisions in eng.</Change>
+      <Change>Deletion of the romanization system for subdivisions in eng.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-11-27</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:JP.</Source>
@@ -2845,9 +2853,9 @@
     </Update>
     <Update>
       <Change>Codes: Western: KE-900 -&gt; KE-800.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="KG">
@@ -2897,7 +2905,7 @@
     </Update>
     <Update>
       <Change>Name changes: KH-18, KH-23, KH-24. Local variations added: KH-01, KH-02, KH-03, KH-05, KH-06, KH-08, KH-09, KH-10, KH-11, KH-14, KH-15, KH-16, KH-17, KH-18, KH-19, KH-20, KH-21, KH-22, KH-23.</Change>
-      <Description_of_Change>Change of subdivision name of KH-18, KH-23, KH24; Correction of the romanization system label; Addition of local variation of KH-01, KH-02, KH-03, KH-05, KH-06, KH-08, KH-09, KH-10, KH-11, KH-14, KH-15, KH-16, KH-17, KH-18, KH-19, KH-20, KH-21, KH-22, KH-23.</Description_of_Change>
+      <Description_of_Change>Change of subdivision name of KH-18, KH-23, KH-24; Correction of the romanization system label; Addition of local variation of KH-01, KH-02, KH-03, KH-05, KH-06, KH-08, KH-09, KH-10, KH-11, KH-14, KH-15, KH-16, KH-17, KH-18, KH-19, KH-20, KH-21, KH-22, KH-23.</Description_of_Change>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KH.</Source>
     </Update>
@@ -2972,7 +2980,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KM.</Source>
     </Update>
     <Update>
-      <Change>Correction of the Remarks to Parts 1 and 2 concerning the language code “002” to read “The language code '002' refers to the administrative language “Shikomor” that has not been assigned an ISO 639 language code.</Change>
+      <Change>Correction of the Remarks to Parts 1 and 2 concerning the language code '002' to read 'The language code '002' refers to the administrative language 'Shikomor' that has not been assigned an ISO 639 language code.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-02-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KM.</Source>
@@ -3010,12 +3018,6 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KN.</Source>
     </Update>
     <Update>
-      <Change/>
-      <Description_of_Change/>
-      <Date_Issued>2013-08-22</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KN.</Source>
-    </Update>
-    <Update>
       <Change>Addition of the country code prefix as the first code element.</Change>
       <Description_of_Change/>
       <Date_Issued>2010-02-03 (corrected 2010-02-19)</Date_Issued>
@@ -3030,7 +3032,7 @@
   </Country>
   <Country code="KP">
     <Update>
-      <Change>Change of short name upper case in eng: replace the parentheses with a coma.</Change>
+      <Change>Change of short name upper case in eng: replace the parentheses with a comma.</Change>
       <Description_of_Change/>
       <Date_Issued>2024-02-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KP.</Source>
@@ -3125,14 +3127,14 @@
     </Update>
     <Update>
       <Change>Subdivisions added: KW-MU Mubārak al Kabīr.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="KY">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KY.</Source>
@@ -3147,7 +3149,7 @@
     </Update>
     <Update>
       <Change>Subdivision deleted: KZ-BAY Bayqongyr. Name change: KZ-AST Astana -&gt; Nur-Sultan.</Change>
-      <Description_of_Change>Deletion of city KZ-BAY; Change of subdivision name of KZ‐AST; Correction of the Code Source; Update List Source.</Description_of_Change>
+      <Description_of_Change>Deletion of city KZ-BAY; Change of subdivision name of KZ-AST; Correction of the Code Source; Update List Source.</Description_of_Change>
       <Date_Issued>2020-11-24</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:KZ.</Source>
     </Update>
@@ -3208,7 +3210,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LA.</Source>
     </Update>
     <Update>
-      <Change>Deletion of the romanization system 'Taken from old French maps still in use in the Lao People's Democratic Republic'; addition of romanization system “Lao Commission Nationale de Toponymie (CNT)”; change of spelling of LA-VT, LA-VI; addition of local variation of LA-VT, LA-VI; change of the romanization system of LA-VT, LA-AT, LA-BK, LA-BL, LA-CH, LA-O, A-KH, LA-LM, LA-LP, LA-OU, LA-PH, LA-SL, LA-SV, LA-VI, LA-XA, LA-XS, LA-XE, LA-XI, LA-XI.</Change>
+      <Change>Deletion of the romanization system 'Taken from old French maps still in use in the Lao People's Democratic Republic'; addition of romanization system 'Lao Commission Nationale de Toponymie (CNT)'; change of spelling of LA-VT, LA-VI; addition of local variation of LA-VT, LA-VI; change of the romanization system of LA-VT, LA-AT, LA-BK, LA-BL, LA-CH, LA-HO, LA-KH, LA-LM, LA-LP, LA-OU, LA-PH, LA-SL, LA-SV, LA-VI, LA-XA, LA-XS, LA-XE, LA-XI.</Change>
       <Description_of_Change/>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LA.</Source>
@@ -3267,9 +3269,9 @@
     </Update>
     <Update>
       <Change>Subdivisions added: 11 quarters.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="LI">
@@ -3333,9 +3335,9 @@
     </Update>
     <Update>
       <Change>Subdivisions added: LR-GP Gbarpolu. LR-RG River Gee.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
   </Country>
   <Country code="LS">
@@ -3360,7 +3362,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LT.</Source>
     </Update>
     <Update>
-      <Change>Addition of 7 city municipalities, 44 district municipalities, and 9 municipalities.</Change>
+      <Change>Addition of 7 city municipalities, 44 district municipalities and 9 municipalities.</Change>
       <Description_of_Change/>
       <Date_Issued>2014-10-31</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LT.</Source>
@@ -3388,7 +3390,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LV.</Source>
     </Update>
     <Update>
-      <Change>Subdivision layout: 26 districts -&gt; 110 municipalities. Subdivisions added: (republican cities). LV-JKB Jēkabpils. LV-VMR Valmiera - #Codes_before_Newsletter_II-3.</Change>
+      <Change>Subdivision layout: 26 districts -&gt; 110 municipalities. Subdivisions added: (republican cities). LV-JKB Jēkabpils. LV-VMR Valmiera.</Change>
       <Description_of_Change>Administrative re-organization and source list update.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
       <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
@@ -3396,7 +3398,7 @@
   </Country>
   <Country code="LY">
     <Update>
-      <Change>Modification of remark part 2; Correction of the Code Source. (Remark part 2: The subdivision category sha‘bīyah (popularate) is no longer used since the fall of Gaddafi. The word Muḩāfaz̧ah governorate is now sometimes used instead for these subdivisions of Libya, which are those pre-2011. The unrest in Libya means that there is no recognised current administrative structure).</Change>
+      <Change>Modification of remark part 2; Correction of the Code Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2020-11-24</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:LY.</Source>
@@ -3458,8 +3460,8 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MA.</Source>
     </Update>
     <Update>
-      <Change>Subdivisions deleted: MA-01 - MA-16. MA-MDF. MA-MMD. MA-MMN. MA-SYB. Subdivisions added: MA-01 - MA-12. MA-BRR. MA-DRI. MA-FQH. MA-GUF. MA-MAR. MA-MID. MA-OUZ. MA-REH. MA-SIB. MA-SIF. MA-SIL. MA-TAF. MA-TIN. MA-YUS. Category changes: MA-AOU prefecture -&gt; province. MA-FAH prefecture -&gt; province. MA-TET prefecture -&gt; province. Parent changes: MA-AGD MA-13 -&gt; MA-09. MA-AOU MA-16 -&gt; MA-12. MA-ASZ MA-14 -&gt; MA-10. MA-AZI MA-12 -&gt; MA-05. MA-BEM MA-12 -&gt; MA-05. MA-BER MA-04 -&gt; MA-02. MA-BES MA-09 -&gt; MA-06. MA-BOD MA-15 -&gt; MA-11. MA-BOM MA-05 -&gt; MA-03. MA-CHI MA-11 -&gt; MA-07. MA-CHT MA-13 -&gt; MA-06. MA-ERR MA-06 -&gt; MA-08. MA-ESI MA-11 -&gt; MA-07. MA-ESM MA-14 -&gt; MA-11. MA-FES MA-05 -&gt; MA-03. MA-FIG MA-04 -&gt; MA-02. MA-GUE MA-14 -&gt; MA-10. MA-HAJ MA-06 -&gt; MA-03. MA-HAO MA-11 -&gt; MA-07. MA-HOC MA-03 -&gt; MA-01. MA-IFR MA-06 -&gt; MA-03. MA-INE MA-13 -&gt; MA-09. MA-JDI MA-10 -&gt; MA-06. MA-JRA MA-04 -&gt; MA-02. MA-KEN MA-02 -&gt; MA-04. MA-KES MA-11 -&gt; MA-07. MA-KHE MA-07 -&gt; MA-04. MA-KHN MA-06 -&gt; MA-05. MA-KHO MA-09 -&gt; MA-05. MA-LAA MA-15 -&gt; MA-11. MA-MED MA-08 -&gt; MA-06. MA-MEK MA-06 -&gt; MA-03. MA-MOH MA-08 -&gt; MA-06. MA-MOU MA-05 -&gt; MA-03. MA-NAD MA-04 -&gt; MA-02. MA-NOU MA-08 -&gt; MA-04. MA-OUA MA-13 -&gt; MA-08. MA-OUD MA-16 -&gt; MA-12. MA-OUJ MA-04 -&gt; MA-02. MA-RAB MA-07 -&gt; MA-04. MA-SAF MA-10 -&gt; MA-07. MA-SAL MA-07 -&gt; MA-04. MA-SEF MA-05 -&gt; MA-03. MA-SET MA-09 -&gt; MA-08. MA-SIK MA-02 -&gt; MA-06. MA-SKH MA-07 -&gt; MA-04. MA-TAI MA-04 -&gt; MA-02. MA-TAR MA-13 -&gt; MA-09. MA-TAT MA-14 -&gt; MA-09. MA-TIZ MA-13 -&gt; MA-09. MA-TNT MA-14 -&gt; MA-10. MA-ZAG MA-13 -&gt; MA-08.</Change>
-      <Description_of_Change>Modification of remark part 2; deletion of regions MA-01 to MA-16; addition of new regions MA-01 to MA-12; change of spelling of MA-AGD, MA-BES, MA-ESM, MA-FAH, MA-FES, MA-JRA, MA-KES, MA-OUD; change of category name from prefecture to province for MA-AOU, MA-FAH, MA-TET; addition of prefectures MA-MAR, MA-MDF; deletion of prefectures, MA-MMD, MA-MMN, MA-SYB; addition of provinces MA-BRR, MA-DRI, MA-FQH, MA-GUF, MA-MID, MA-OUZ, MA-REH, MA-SIF, MA-SIL, MA-SIB, MA-TAF, MA-TIN, MA-YUS; change of parent subdivision for MA-AGD, MA-AOU, MA-FES, MA-INE, MA-MEK, MA-MOH, MA-OUJ, MA-RAB, MA-SAL, MA-SKH, MA-ASZ, MA-AZI, MA-BEM, MA-BER, MA-BES, MA-BOD, MA-BOM, MA-CHI, MA-CHT, MA-ERR, MA-ESI, MA-ESM, MA-FIG, MA-GUE, MA-HAJ, MA-HAO, MA-HOC, MA-IFR, MA-JDI, MA-JRA, MA-KEN, MA-KES, MA-KHE, MA-KHN, MA-KHO, MA-LAA, MA-MED, MA-MOU, MA-NAD, MA-NOU, MA-OUA, MA-OUD, MA-SAF, MA-SEF, MA-SET, MA-SIK, MA-TAI, MA-TAR, MA-TAT, MA-TIZ, MA-TNT, MA-ZAG; addition of (EH) to MA-LAA; addition of (EH-partial) to MA-ASZ, MA-TNT; update List Source. (Remark part 2: Remark: Entries followed by '(EH)' are located partially or fully in the territory of Western Sahara (ISO 3166 alpha-2 code element EH)).</Description_of_Change>
+      <Change>Subdivisions deleted: MA-01 - MA-16. MA-MMD. MA-MMN. MA-SYB. Subdivisions added: MA-01 - MA-12. MA-BRR. MA-DRI. MA-FQH. MA-GUF. MA-MAR. MA-MDF. MA-MID. MA-OUZ. MA-REH. MA-SIB. MA-SIF. MA-SIL. MA-TAF. MA-TIN. MA-YUS. Category changes: MA-AOU prefecture -&gt; province. MA-FAH prefecture -&gt; province. MA-TET prefecture -&gt; province. Parent changes: MA-AGD MA-13 -&gt; MA-09. MA-AOU MA-16 -&gt; MA-12. MA-ASZ MA-14 -&gt; MA-10. MA-AZI MA-12 -&gt; MA-05. MA-BEM MA-12 -&gt; MA-05. MA-BER MA-04 -&gt; MA-02. MA-BES MA-09 -&gt; MA-06. MA-BOD MA-15 -&gt; MA-11. MA-BOM MA-05 -&gt; MA-03. MA-CHI MA-11 -&gt; MA-07. MA-CHT MA-13 -&gt; MA-06. MA-ERR MA-06 -&gt; MA-08. MA-ESI MA-11 -&gt; MA-07. MA-ESM MA-14 -&gt; MA-11. MA-FES MA-05 -&gt; MA-03. MA-FIG MA-04 -&gt; MA-02. MA-GUE MA-14 -&gt; MA-10. MA-HAJ MA-06 -&gt; MA-03. MA-HAO MA-11 -&gt; MA-07. MA-HOC MA-03 -&gt; MA-01. MA-IFR MA-06 -&gt; MA-03. MA-INE MA-13 -&gt; MA-09. MA-JDI MA-10 -&gt; MA-06. MA-JRA MA-04 -&gt; MA-02. MA-KEN MA-02 -&gt; MA-04. MA-KES MA-11 -&gt; MA-07. MA-KHE MA-07 -&gt; MA-04. MA-KHN MA-06 -&gt; MA-05. MA-KHO MA-09 -&gt; MA-05. MA-LAA MA-15 -&gt; MA-11. MA-MED MA-08 -&gt; MA-06. MA-MEK MA-06 -&gt; MA-03. MA-MOH MA-08 -&gt; MA-06. MA-MOU MA-05 -&gt; MA-03. MA-NAD MA-04 -&gt; MA-02. MA-NOU MA-08 -&gt; MA-04. MA-OUA MA-13 -&gt; MA-08. MA-OUD MA-16 -&gt; MA-12. MA-OUJ MA-04 -&gt; MA-02. MA-RAB MA-07 -&gt; MA-04. MA-SAF MA-10 -&gt; MA-07. MA-SAL MA-07 -&gt; MA-04. MA-SEF MA-05 -&gt; MA-03. MA-SET MA-09 -&gt; MA-08. MA-SIK MA-02 -&gt; MA-06. MA-SKH MA-07 -&gt; MA-04. MA-TAI MA-04 -&gt; MA-02. MA-TAR MA-13 -&gt; MA-09. MA-TAT MA-14 -&gt; MA-09. MA-TIZ MA-13 -&gt; MA-09. MA-TNT MA-14 -&gt; MA-10. MA-ZAG MA-13 -&gt; MA-08.</Change>
+      <Description_of_Change>Modification of remark part 2; deletion of regions MA-01 to MA-16; addition of new regions MA-01 to MA-12; change of spelling of MA-AGD, MA-BES, MA-ESM, MA-FAH, MA-FES, MA-JRA, MA-KES, MA-OUD; change of category name from prefecture to province for MA-AOU, MA-FAH, MA-TET; addition of prefectures MA-MAR, MA-MDF; deletion of prefectures, MA-MMD, MA-MMN, MA-SYB; addition of provinces MA-BRR, MA-DRI, MA-FQH, MA-GUF, MA-MID, MA-OUZ, MA-REH, MA-SIF, MA-SIL, MA-SIB, MA-TAF, MA-TIN, MA-YUS; change of parent subdivision for MA-AGD, MA-AOU, MA-FES, MA-INE, MA-MEK, MA-MOH, MA-OUJ, MA-RAB, MA-SAL, MA-SKH, MA-ASZ, MA-AZI, MA-BEM, MA-BER, MA-BES, MA-BOD, MA-BOM, MA-CHI, MA-CHT, MA-ERR, MA-ESI, MA-ESM, MA-FIG, MA-GUE, MA-HAJ, MA-HAO, MA-HOC, MA-IFR, MA-JDI, MA-JRA, MA-KEN, MA-KES, MA-KHE, MA-KHN, MA-KHO, MA-LAA, MA-MED, MA-MOU, MA-NAD, MA-NOU, MA-OUA, MA-OUD, MA-SAF, MA-SEF, MA-SET, MA-SIK, MA-TAI, MA-TAR, MA-TAT, MA-TIZ, MA-TNT, MA-ZAG; addition of (EH) to MA-LAA; addition of (EH-partial) to MA-ASZ, MA-TNT; update List Source.</Description_of_Change>
       <Date_Issued>2018-04-20</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MA.</Source>
     </Update>
@@ -3590,13 +3592,13 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ME.</Source>
     </Update>
     <Update>
-      <Change>Addition of the alpha 3 administrative language code cnr. Modification of remark part 1. (Remark part 1: Montenegro was formerly part of former entries: YUGOSLAVIA (YU, YUG, 891) then SERBIA AND MONTENEGRO (CS, SCG, 891)).</Change>
+      <Change>Addition of the alpha 3 administrative language code cnr. Modification of remark part 1.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-03-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ME.</Source>
     </Update>
     <Update>
-      <Change>Deletion of remark part 2. (Remark part 2: Montenegro was formerly part of former entries: YUGOSLAVIA (YU, YUG, 891) then SERBIA AND MONTENEGRO (CS, SCG, 891)).</Change>
+      <Change>Deletion of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-03-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ME.</Source>
@@ -3640,13 +3642,13 @@
   </Country>
   <Country code="MF">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of France (FR-MF)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MF.</Source>
     </Update>
     <Update>
-      <Change>Correction of the OBP entry error as follows: deletion of “Saint-Martin, partie nord de” in the French name field for Territory.</Change>
+      <Change>Correction of the OBP entry error as follows: deletion of 'Saint-Martin, partie nord de' in the French name field for Territory.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-02-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MF.</Source>
@@ -3698,7 +3700,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MH.</Source>
     </Update>
     <Update>
-      <Change>Change of spelling of subdivision name in mah of MH‐ALK, MH‐ALL, MH‐ARN, MH‐EBO, MH‐JAB, MH‐JAL, MH‐KWA, MH‐LIB, MH‐MAJ, MH‐MAL, MH‐MEJ, MH‐MIL, MH‐NMK, MH‐NMU, MH‐RON, MH‐UTI, MH‐WTH, WTJ; in mah/eng of MH-ENI, MH-KIL; update List Source.</Change>
+      <Change>Change of spelling of subdivision name in mah of MH-ALK, MH-ALL, MH-ARN, MH-EBO, MH-JAB, MH-JAL, MH-KWA, MH-LIB, MH-MAJ, MH-MAL, MH-MEJ, MH-MIL, MH-NMK, MH-NMU, MH-RON, MH-UTI, MH-WTH, MH-WTJ; in mah/eng of MH-ENI, MH-KIL; update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2017-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MH.</Source>
@@ -3730,7 +3732,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MK.</Source>
     </Update>
     <Update>
-      <Change>Change of the short and full name: Macedonia (the former Yugoslav Republic of) -&gt; North Macedonia; the former Yugoslav Republic of Macedonia -&gt; Republic of North Macedonia.</Change>
+      <Change>Change of the short and full name.</Change>
       <Description_of_Change/>
       <Date_Issued>2019-03-13</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MK.</Source>
@@ -3816,7 +3818,7 @@
   </Country>
   <Country code="MO">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: Subdivision in 2 districts, distrito (pt), which is not relevant for this part of ISO 3166. Included also as a subdivision of China (CN-MO)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2017-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MO.</Source>
@@ -3824,13 +3826,13 @@
     <Update>
       <Change>Change of the English country name. In accordance with ISO 3166-1 Newsletter V-4.</Change>
       <Description_of_Change/>
-      <Date_Issued>2002-05-20</Date_Issued>
+      <Date_Issued>2002-08-20</Date_Issued>
       <Source>Newsletter I-3 - https://web.archive.org/web/20081218103236/http://www.iso.org/iso/iso_3166-2_newsletter_i-3_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="MP">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of the United States (US-MP)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MP.</Source>
@@ -3838,13 +3840,13 @@
   </Country>
   <Country code="MQ">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-972)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MQ.</Source>
     </Update>
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-972)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MQ.</Source>
@@ -3878,7 +3880,7 @@
   </Country>
   <Country code="MS">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MS.</Source>
@@ -3926,7 +3928,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MV.</Source>
     </Update>
     <Update>
-      <Change>Subdivisions deleted: MV-CE Central. MV-NC North Central. MV-NO North. MV-SC South Central. MV-SU South. MV-UN Upper North. MV-US Upper South. Category changes: MV-MLE capital -&gt; city. MV-01 administrative atoll -&gt; city. Spelling changes (dv): MV-00 Ari Atholhu Dhekunuburi -&gt; Ariatholhu Dhekunuburi. MV-02 Ari Atholhu Uthuruburi -&gt; Ariatholhu Uthuruburi. MV-04 Ari Atholhu Uthuruburi -&gt; Felidheatholhu. MV-14 Ari Atholhu Uthuruburi -&gt; Nilandheatholhu Uthuruburi. MV-17 Nilandhe Atholhu Dhekunuburi -&gt; Nilandheatholhu Dhekunuburi. MV-26 Maale Atholhu -&gt; MV-27 -&gt; Maaleatholhu. MV-28 Huvadhu Atholhu Dhekunuburi -&gt; Huvadhuatholhu Dhekunuburi. Spelling changes (en): MV-00 Alifu Dhaalu -&gt; South Ari Atoll. MV-01 Seenu -&gt; Addu City. MV-02 Alifu Alifu -&gt; North Ari Atoll. MV-03 Lhaviyani -&gt; Faadhippolhu. MV-04 Vaavu -&gt; Felidhu Atoll. MV-05 Laamu -&gt; Felidhu Atoll. MV-07 Haa Alifu -&gt; North Thiladhunmathi. MV-08 Thaa -&gt; Kolhumadulu. MV-12 Meemu -&gt; Mulaku Atoll. MV-13 Raa -&gt; Mulaku Atoll. MV-14 Faafu -&gt; North Nilandhe Atoll. MV-17 Dhaalu -&gt; South Nilandhe Atoll. MV-20 Baa -&gt; South Nilandhe Atoll. MV-23 Haa Dhaalu -&gt; South Thiladhunmathi. MV-24 Shaviyani -&gt; North Miladhunmadulu. MV-25 Noonu -&gt; South Miladhunmadulu. MV-26 Kaafu -&gt; South Miladhunmadulu. MV-27 Gaafu Alifu -&gt; North Huvadhu Atoll. MV-28 Gaafu Dhaalu -&gt; North Huvadhu Atoll. MV-29 Gnaviyani -&gt; Fuvammulah. Local variants added: all subdivisions.</Change>
+      <Change>Subdivisions deleted: MV-CE Central. MV-NC North Central. MV-NO North. MV-SC South Central. MV-SU South. MV-UN Upper North. MV-US Upper South. Category changes: MV-MLE capital -&gt; city. MV-01 administrative atoll -&gt; city. Spelling changes (dv): MV-00 Ari Atholhu Dhekunuburi -&gt; Ariatholhu Dhekunuburi. MV-02 Ari Atholhu Uthuruburi -&gt; Ariatholhu Uthuruburi. MV-04 Felidhu Atholhu -&gt; Felidheatholhu. MV-14 Nilandhe Atholhu Uthuruburi -&gt; Nilandheatholhu Uthuruburi. MV-17 Nilandhe Atholhu Dhekunuburi -&gt; Nilandheatholhu Dhekunuburi. MV-26 Maale Atholhu -&gt; Maaleatholhu. MV-27 Huvadhu Atholhu Uthuruburi -&gt; Huvadhuatholhu Uthuruburi. MV-28 Huvadhu Atholhu Dhekunuburi -&gt; Huvadhuatholhu Dhekunuburi. Spelling changes (en): MV-00 Alifu Dhaalu -&gt; South Ari Atoll. MV-01 Seenu -&gt; Addu City. MV-02 Alifu Alifu -&gt; North Ari Atoll. MV-03 Lhaviyani -&gt; Faadhippolhu. MV-04 Vaavu -&gt; Felidhu Atoll. MV-05 Laamu -&gt; Hahdhunmathi. MV-07 Haa Alifu -&gt; North Thiladhunmathi. MV-08 Thaa -&gt; Kolhumadulu. MV-12 Meemu -&gt; Mulaku Atoll. MV-13 Raa -&gt; North Maalhosmadulu. MV-14 Faafu -&gt; North Nilandhe Atoll. MV-17 Dhaalu -&gt; South Nilandhe Atoll. MV-20 Baa -&gt; South Maalhosmadulu. MV-23 Haa Dhaalu -&gt; South Thiladhunmathi. MV-24 Shaviyani -&gt; North Miladhunmadulu. MV-25 Noonu -&gt; South Miladhunmadulu. MV-26 Kaafu -&gt; Male Atoll. MV-27 Gaafu Alifu -&gt; North Huvadhu Atoll. MV-28 Gaafu Dhaalu -&gt; South Huvadhu Atoll. MV-29 Gnaviyani -&gt; Fuvammulah. Local variants added: all subdivisions.</Change>
       <Description_of_Change>Change of spelling in div of MV-00, MV-02, MV-04, MV-14, MV-17, MV-26, MV-27, MV-28; Change of spelling in eng of MV-00, MV-01, MV-02, MV-03, MV-04, MV-05, MV-07, MV-08, MV-12, MV-13, MV-14, MV-17, MV-20, MV-23, MV-24, MV-25, MV-26, MV-27, MV-28, MV-29; Addition of local variation of MV-00, MV-01, MV-02, MV-03, MV-04, MV-05, MV-07, MV-08, MV-12, MV-13, MV-14, MV-17, MV-20, MV-23, MV-24, MV-25, MV-26, MV-27, MV-28, MV-29; Change of category name from capital to city for MV-MLE; Change of category name from administrative atoll to city for MV-01; Removal of parent subdivision of MV-MLE, MV-00, MV-01, MV-02, MV-03, MV-04, MV-05, MV-07, MV-08, MV-12, MV-13, MV-14, MV-17, MV-20, MV-23, MV-24, MV-25, MV-26, MV-27, MV-28, MV-29; Deletion of provinces MV-CE, MV-NC, MV-NO, MV-SC, MV-SU, MV-UN and MV-US; Update List Source.</Description_of_Change>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:MV.</Source>
@@ -4027,7 +4029,7 @@
   </Country>
   <Country code="NC">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-NC)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NC.</Source>
@@ -4043,7 +4045,7 @@
   </Country>
   <Country code="NF">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NF.</Source>
@@ -4130,19 +4132,19 @@
   <Country code="NO">
     <Update>
       <Change>Subdivisions deleted: NO-01 Østfold. NO-02 Akershus. NO-04 Hedmark. NO-05 Oppland. NO-06 Buskerud. NO-07 Vestfold. NO-08 Telemark. NO-09 Aust-Agder. NO-10 Vest-Agder. NO-12 Hordaland. NO-14 Sogn og Fjordane. NO-19 Troms. NO-20 Finnmark. Subdivisions added: NO-30 Viken. NO-34 Innlandet. NO-38 Vestfold og Telemark. NO-42 Agder. NO-46 Vestland. NO-54 Troms og Finnmark.</Change>
-      <Description_of_Change/>
+      <Description_of_Change>Deletion of county NO-01, NO-02, NO-04, NO-05, NO-06, NO-07, NO-08, NO-09, NO-10, NO-12, NO-14, NO-19, NO-20; Addition of county NO-30, NO-34, NO-38, NO-42, NO-46, NO-54; Addition of county NO-50 in sma; Update List Source.</Description_of_Change>
       <Date_Issued>2020-11-24</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NO.</Source>
     </Update>
     <Update>
-      <Change>Change of subdivision code from NO-23 to NO-50.</Change>
-      <Description_of_Change/>
+      <Change>Code change: Trøndelag: NO-23 -&gt; NO-50.</Change>
+      <Description_of_Change>Change of subdivision code from NO-23 to NO-50.</Description_of_Change>
       <Date_Issued>2019-04-09</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NO.</Source>
     </Update>
     <Update>
       <Change>Subdivisions deleted: NO-16 Sør-Trøndelag. NO-17 Nord-Trøndelag. Subdivisions added: NO-23 Trøndelag.</Change>
-      <Description_of_Change/>
+      <Description_of_Change>Deletion of counties NO-16 and NO-17; Addition of county NO-23; Update List Source.</Description_of_Change>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NO.</Source>
     </Update>
@@ -4161,13 +4163,13 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NP.</Source>
     </Update>
     <Update>
-      <Change>Deletion of development regions NP-1, NP-2, NP-3, NP-4, NP-5; Change of subdivision name of NP-P4, NP-P6 in nep; Change of subdivision name of NP-P2, NP-P7 in eng and nep; Change of subdivision name of NP-P3 in eng; Addition of location variation for NP-2 in eng and nep; Modification of local variation for NP-P7 in eng and nep; Deletion of zones NP-BA, NP-BH, NP-DH, NP-GA, NP-JA, NP-KA, NP-KO, NP-LU, NP-MA, NP-ME, NP-NA, NP-RA, NP-SA, NP-SE: Update List Source; Modification of remark part 2. (Remark part 2: In September 2015 Nepal created a new federal structure consisting of seven numbered provinces. Six of these provinces have now been named. The remaining province is identified by number only. These provinces have replaced the zones and development regions).</Change>
+      <Change>Deletion of development regions NP-1, NP-2, NP-3, NP-4, NP-5; Change of subdivision name of NP-P4, NP-P6 in nep; Change of subdivision name of NP-P2, NP-P7 in eng and nep; Change of subdivision name of NP-P3 in eng; Addition of local variation for NP-P2 in eng and nep; Modification of local variation for NP-P7 in eng and nep; Deletion of zones NP-BA, NP-BH, NP-DH, NP-GA, NP-JA, NP-KA, NP-KO, NP-LU, NP-MA, NP-ME, NP-NA, NP-RA, NP-SA, NP-SE; Update List Source; Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NP.</Source>
     </Update>
     <Update>
-      <Change>Change of spelling of NP-P5; Modification of remark part 2; Update List Source. (Remark part 2: In September 2015 Nepal created a new federal structure consisting of seven numbered provinces. Six of these provinces have now been named. The remaining province is identified by number only. These provinces have replaced the zones and development regions).</Change>
+      <Change>Change of spelling of NP-P5; Modification of remark part 2; Update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2021-11-25</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NP.</Source>
@@ -4217,6 +4219,12 @@
   </Country>
   <Country code="NR">
     <Update>
+      <Change>Modification from Nauru to Naoero.</Change>
+      <Description_of_Change/>
+      <Date_Issued>2026-08-26</Date_Issued>
+      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NR.</Source>
+    </Update>
+    <Update>
       <Change>Name changed: NR-05 Baiti -&gt; Baitsi.</Change>
       <Description_of_Change>Change of subdivision name of NR-05; addition of local variation of NR-05, update List Source.</Description_of_Change>
       <Date_Issued>2017-11-23</Date_Issued>
@@ -4243,7 +4251,7 @@
   </Country>
   <Country code="NU">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:NU.</Source>
@@ -4301,7 +4309,7 @@
   </Country>
   <Country code="OM">
     <Update>
-      <Change>Change of subdivision category from region to governate for OM-BA, OM-DA, OM-SH, OM-WU, OM-ZA; change of subdivision code from OM-BA to OM-BJ, from OM-SH to OM-SJ; change of spelling of OM-BJ, OM-SJ; addition of governorates OM-BS, OM-SS; addition of local variations of OM-MA, OM-ZU; update List Source.</Change>
+      <Change>Change of subdivision category from region to governorate for OM-BA, OM-DA, OM-SH, OM-WU, OM-ZA; change of subdivision code from OM-BA to OM-BJ, from OM-SH to OM-SJ; change of spelling of OM-BJ, OM-SJ; addition of governorates OM-BS, OM-SS; addition of local variations of OM-MA, OM-ZU; update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-11-27</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:OM.</Source>
@@ -4362,12 +4370,12 @@
       <Change>Subdivision added: PE-LMA Municipalidad Metropolitana de Lima.</Change>
       <Description_of_Change>Update of the administrative structure and languages and update of the list source.</Description_of_Change>
       <Date_Issued>2010-06-30</Date_Issued>
-      <Source>Newsletter II-2.</Source>
+      <Source>Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.</Source>
     </Update>
   </Country>
   <Country code="PF">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-PF)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PF.</Source>
@@ -4451,7 +4459,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PK.</Source>
     </Update>
     <Update>
-      <Change>Change of spelling of category name from ilaqa to ‘alāqahilaqa, from suba to sūbah, from wafaqi dar-ul-hakumat ka ilaqa to wafāqī dār al ḩikūmat ‘alāqah; change of subdivision name of PK-JK (eng &amp; urd); addition of local variation of PK-JK in eng; update List Source.</Change>
+      <Change>Change of spelling of category name from ilaqa to ‘alāqah, from suba to sūbah, from wafaqi dar-ul-hakumat ka ilaqa to wafāqī dār al ḩikūmat ‘alāqah; change of subdivision name of PK-JK (eng &amp; urd); addition of local variation of PK-JK in eng; update List Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2017-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PK.</Source>
@@ -4471,13 +4479,13 @@
   </Country>
   <Country code="PL">
     <Update>
-      <Change>Name changes: 04 Kujawsko-pomorskie -&gt; Kujawsko-Pomorskie. 28 Warmińsko-mazurskie -&gt; Warmińsko-Mazurskie.</Change>
+      <Change>Name changes: PL-04 Kujawsko-pomorskie -&gt; Kujawsko-Pomorskie. PL-28 Warmińsko-mazurskie -&gt; Warmińsko-Mazurskie.</Change>
       <Description_of_Change>Change of spelling of PL-04, PL-28; Update Code Source and List Source.</Description_of_Change>
       <Date_Issued>2023-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PL.</Source>
     </Update>
     <Update>
-      <Change>Category change: province -&gt; voivodship. Code changes: DS -&gt; 02. KP -&gt; 04. LB -&gt; 08. LD -&gt; 10. LU -&gt; 06. MA -&gt; 12. MZ -&gt; 14. OP -&gt; 16. PD -&gt; 20. PK -&gt; 18. PM -&gt; 22. SK -&gt; 26. SL -&gt; 24. WN -&gt; 28. WP -&gt; 30. ZP -&gt; 32.</Change>
+      <Change>Category change: province -&gt; voivodship. Code changes: PL-DS -&gt; PL-02. PL-KP -&gt; PL-04. PL-LB -&gt; PL-08. PL-LD -&gt; PL-10. PL-LU -&gt; PL-06. PL-MA -&gt; PL-12. PL-MZ -&gt; PL-14. PL-OP -&gt; PL-16. PL-PD -&gt; PL-20. PL-PK -&gt; PL-18. PL-PM -&gt; PL-22. PL-SK -&gt; PL-26. PL-SL -&gt; PL-24. PL-WN -&gt; PL-28. PL-WP -&gt; PL-30. PL-ZP -&gt; PL-32.</Change>
       <Description_of_Change>Change of category name from province to voivodship in eng and from région to voïvodie in fra; Change of subdivision code from PL-DS to PL-02, PL-KP to PL-04, PL-LB to PL-08, PL-LD to PL-10, PL-LU to PL-06, PL-MA to PL-12, PL-MZ to PL-14, PL-OP to PL-16, PL-PD to PL-20, PL-PK to PL-18, PL-PM to PL-22, PL-SK to PL-26, PL-SL to PL-24, PL-WN to PL-28, PL-WP to PL-30 and PL-ZP to PL-32; Update List Source; Update Code Source.</Description_of_Change>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PL.</Source>
@@ -4497,7 +4505,7 @@
   </Country>
   <Country code="PM">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-PM)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PM.</Source>
@@ -4505,7 +4513,7 @@
   </Country>
   <Country code="PN">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PN.</Source>
@@ -4513,7 +4521,7 @@
   </Country>
   <Country code="PR">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of the United States (US-PR)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:PR.</Source>
@@ -4576,7 +4584,7 @@
       <Change>Subdivisions added: 16 states.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="PY"/>
@@ -4596,13 +4604,13 @@
   </Country>
   <Country code="RE">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-974)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:RE.</Source>
     </Update>
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-974)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:RE.</Source>
@@ -4666,10 +4674,10 @@
       <Source>Newsletter II-1 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf.</Source>
     </Update>
     <Update>
-      <Change>Subdivisions added: 1 city, 2 autonomous republics, 29 districts.</Change>
+      <Change>Subdivisions added: 1 city, 2 autonomous provinces, 29 districts.</Change>
       <Description_of_Change>Addition of a new country (in accordance with ISO 3166-1 Newsletter V-12).</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="RU">
@@ -4701,7 +4709,7 @@
       <Change>Subdivisions added: RU-PER Permskiy kray. Subdivisions deleted: RU-PER Permskaya oblast'. RU-KOP Komi-Permyatskiy avtonomnyy okrug.</Change>
       <Description_of_Change>Modification of the administrative structure.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
     <Update>
       <Change>Add local language name to the title Khanty-Mansiyskiy avtonomnyy okrug. Update of list source.</Change>
@@ -4733,7 +4741,7 @@
       <Change>Subdivision layout: 12 prefectures -&gt; 1 town council, 4 provinces.</Change>
       <Description_of_Change>Modification of the administrative structure.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="SA">
@@ -4785,7 +4793,7 @@
       <Change>Subdivisions added: SB-CH Choiseul. SB-RB Rennell and Bellona.</Change>
       <Description_of_Change>Modification of the administrative structure.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="SC">
@@ -4811,7 +4819,7 @@
       <Change>Subdivisions added: 23 districts.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="SD">
@@ -4828,13 +4836,13 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SD.</Source>
     </Update>
     <Update>
-      <Change>Subdivision added: SD-GK Gharb Kurdufān (ar), West Kordofan (en). Spelling changes: SD-DC Zalingei -&gt; Wasaţ Dārfūr Zālinjay. SD-DN ? -&gt; Shamāl Dārfūr. SD-KN Shamāl Kurdufān -&gt; Shiamāl Kurdufān. SD-NO ? -&gt; Ash Shamālīyah. SD-NR An Nīl -&gt; Nahr an Nīl.</Change>
+      <Change>Subdivision added: SD-GK Gharb Kurdufān (ar), West Kordofan (en). Spelling changes: SD-DC Zalingei -&gt; Wasaţ Dārfūr Zālinjay. SD-DN -&gt; Shamāl Dārfūr. SD-KN Shamāl Kurdufān -&gt; Shiamāl Kurdufān. SD-NO -&gt; Ash Shamālīyah. SD-NR An Nīl -&gt; Nahr an Nīl.</Change>
       <Description_of_Change>Additions of state SD-GK; change spelling of SD-NR, SD-NO, SD-DN, SD-KN, SD-DC; update List Source.</Description_of_Change>
       <Date_Issued>2015-11-27</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SD.</Source>
     </Update>
     <Update>
-      <Change>Subdivision layout: 25 states -&gt; 17 states. Subdivisions deleted: 10 states (SD-14 – SD-23) seceded to create South Sudan (SS). Subdivisions added: SD-DE Sharq Dārfūr. SD-DC Zalingei.</Change>
+      <Change>Subdivision layout: 25 states -&gt; 17 states. Subdivisions deleted: 10 states (SD-14 - SD-23) seceded to create South Sudan (SS). Subdivisions added: SD-DE Sharq Dārfūr. SD-DC Zalingei.</Change>
       <Description_of_Change>Administrative adjustment and update.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
       <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
@@ -4896,7 +4904,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SI.</Source>
     </Update>
     <Update>
-      <Change>Addition of remark part 2. (Remark part 2: The Italian and Hungarian languages are locally official in those municipalities where Italian or Hungarian national communities reside. For these municipalities the Hungarian or Italian subdivision name is provided under ‘local variation’).</Change>
+      <Change>Addition of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2021-11-25</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SI.</Source>
@@ -4921,7 +4929,7 @@
     </Update>
     <Update>
       <Change>Subdivisions added: SI-195 Apače. SI-196 Cirkulane. SI-207 Gorje. SI-197 Kostanjevica na Krki. SI-208 Log-Dragomer. SI-198 Makole. SI-199 Mokronog-Trebelno. SI-200 Poljčane. SI-209 Rečica ob Savinji. SI-201 Renče-Vogrsko. SI-202 Središče ob Dravi. SI-203 Straža. SI-204 Sveta Trojica v Slovenskih goricah. SI-210 Sveti Jurij v Slovenskih goricah. SI-205 Sveti Tomaž. SI-211 Šentrupert. SI-206 Šmarješke Toplice.</Change>
-      <Description_of_Change>Update of the administrative structure and languages and update of the list source</Description_of_Change>
+      <Description_of_Change>Update of the administrative structure and languages and update of the list source.</Description_of_Change>
       <Date_Issued>2010-06-30</Date_Issued>
       <Source>Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.</Source>
     </Update>
@@ -4940,7 +4948,7 @@
   </Country>
   <Country code="SJ">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of Norway (NO-21, NO-22)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SJ.</Source>
@@ -4990,7 +4998,7 @@
       <Change>Subdivisions added: 9 municipalities.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="SN">
@@ -5052,7 +5060,7 @@
       <Change>Subdivisions added: 10 states.</Change>
       <Description_of_Change>Addition of code and its administrative subdivisions to align ISO 3166-1 and ISO 3166-2.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
-      <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SS.</Source>
+      <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
     </Update>
     <Update>
       <Change>Assign code elements.</Change>
@@ -5079,13 +5087,13 @@
   </Country>
   <Country code="SX">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of Netherlands (NL-SX)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SX.</Source>
     </Update>
     <Update>
-      <Change>Correction of the OBP entry error as follows: deletion of “Saint-Martin, partie sud de” in the French name field for Territory.</Change>
+      <Change>Correction of the OBP entry error as follows: deletion of 'Saint-Martin, partie sud de' in the French name field for Territory.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-02-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:SX.</Source>
@@ -5151,13 +5159,13 @@
   </Country>
   <Country code="TC">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TC.</Source>
     </Update>
     <Update>
-      <Change>Correction of the OBP entry error as follows: addition of “Caicos Islands” to the English name field for Territory and “Îles Caicos” to the French name fields for Territory.</Change>
+      <Change>Correction of the OBP entry error as follows: addition of 'Caicos Islands' to the English name field for Territory and 'Îles Caicos' to the French name fields for Territory.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-02-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TC.</Source>
@@ -5186,12 +5194,12 @@
       <Change>Subdivision layout: 14 prefectures -&gt; 18 regions.</Change>
       <Description_of_Change>Modification of the administrative structure.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="TF">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as subdivision of France (FR-TF)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TF.</Source>
@@ -5240,18 +5248,18 @@
     </Update>
     <Update>
       <Change>Spelling change: TJ-RA Nohiyahoi Tobei Jumhurí -&gt; nohiyahoi tobei jumhurí.</Change>
-      <Description_of_Change>Change of subdivision name of TJ-RA; change of spelling of category name in eng, tgk; update List Source; modification of the English remark part 2. (Remark part 2: Remark: The deletion of the region Karategin left one part of the country without name and without code in this part of ISO 3166. This section of the country is designated districts under republic administration (tgk: nohiyahoi tobei jumhurí) and comprises 13 districts (tgk: nohiya) which are administered directly by the central government at first-order level).</Description_of_Change>
+      <Description_of_Change>Change of subdivision name of TJ-RA; change of spelling of category name in eng, tgk; update List Source; modification of the English remark part 2.</Description_of_Change>
       <Date_Issued>2017-11-23</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TJ.</Source>
     </Update>
     <Update>
       <Change>Subdivision added: TJ-RA Nohiyahoi Tobei Jumhurí.</Change>
-      <Description_of_Change>Modification of the remark part 2; addition of category name Districts Under Republic Administration in eng, fra, tgk; addition of Districts Under Republic Administration TJ-RA; update list source. (Remark part 2: Remark: The deletion of the region Karategin left one part of the country without name and without code in this part of ISO 3166. This section of the country is designated districts under republic administration (tgk: nohiyahoi tobei jumhurí) and comprises 13 districts (tgk: nohiya) which are administered directly by the central government at first-order level).</Description_of_Change>
+      <Description_of_Change>Modification of the remark part 2; addition of category name Districts Under Republic Administration in eng, fra, tgk; addition of Districts Under Republic Administration TJ-RA; update list source.</Description_of_Change>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TJ.</Source>
     </Update>
     <Update>
-      <Change>Removed the reference to Dushanbe in remark part 2; correct spelling of DU. (Remark part 2: Remark: The deletion of the region Karategin left one part of the country without name and without code in this part of ISO 3166. This section of the country is designated districts under republic administration (tgk: nohiyahoi tobei jumhurí) and comprises 13 districts (tgk: nohiya) which are administered directly by the central government at first-order level).</Change>
+      <Change>Removed the reference to Dushanbe in remark part 2; correct spelling of DU.</Change>
       <Description_of_Change/>
       <Date_Issued>2015-02-12</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TJ.</Source>
@@ -5271,7 +5279,7 @@
   </Country>
   <Country code="TK">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TK.</Source>
@@ -5291,7 +5299,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TL.</Source>
     </Update>
     <Update>
-      <Change>Spelling change. TL-DI Dili -&gt; Díli.</Change>
+      <Change>Spelling change: TL-DI Dili -&gt; Díli.</Change>
       <Description_of_Change>Update of the language adjustment and source list update.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
       <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
@@ -5366,7 +5374,7 @@
       <Change>Subdivisions added: 5 divisions.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="TR">
@@ -5430,15 +5438,15 @@
     </Update>
     <Update>
       <Change>Codes: Nui: TV-NIU -&gt; TV-NUI.</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
     <Update>
       <Change>Subdivisions added: 1 town council, 7 island councils.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="TW">
@@ -5455,19 +5463,19 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TW.</Source>
     </Update>
     <Update>
-      <Change>(each) district -&gt; county (each) municipality -&gt; city.</Change>
+      <Change>Subdivision category changes: (each) district -&gt; county; (each) municipality -&gt; city.</Change>
       <Description_of_Change>Change of subdivision category from municipality to city and district to county; update List Source.</Description_of_Change>
       <Date_Issued>2016-11-15</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TW.</Source>
     </Update>
     <Update>
-      <Change>Subdivision added: Kinmen (district): TW-KIN Lienchiang (district): TW-LIE New Taipei (special municipality): TW-NWT Subdivision deleted: Kaohsiung (district): TW-KHQ Tainan (district): TW-TNQ Taipei (district): TW-TPQ Taichung (district): TW-TXQ Subdivision category changed: Taoyuan (TW-TAO): district -&gt; special municipality Tainan (TW-TNN): municipality -&gt; special municipality Taichung (TW-TXG): municipality -&gt; special municipality.</Change>
+      <Change>Subdivisions added: TW-KIN Kinmen (district). TW-LIE Lienchiang (district). TW-NWT New Taipei (special municipality). Subdivisions deleted: TW-KHQ Kaohsiung (district). TW-TNQ Tainan (district). TW-TPQ Taipei (district). TW-TXQ Taichung (district). Subdivision category changes: TW-TAO Taoyuan: district -&gt; special municipality. TW-TNN Tainan: municipality -&gt; special municipality. TW-TXG Taichung: municipality -&gt; special municipality.</Change>
       <Description_of_Change>Addition of category name for special municipality in zho; change of spelling of TW-ILA; deletion of districts TW-KHQ, TW-TNQ, TW-TPQ, TW-TXQ; addition of districts TW-KIN, TW-LIE and special municipality TW-NWT; change of subdivision category from municipalities to special municipalities for TW-TXG, TW-TNN; change of subdivision category from district to special municipality for TW-TAO; update List Source.</Description_of_Change>
       <Date_Issued>2015-11-27</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:TW.</Source>
     </Update>
     <Update>
-      <Change>Codes: (to correct duplicate use) Chiayi (district): TW-CYI -&gt; TW-CYQ Hsinchu (district): TW-HSZ -&gt; TW-HSQ Kaohsiung (district): TW-KHH -&gt; TW-KHQ Taichung (district): TW-TXG -&gt; TW-TXQ Tainan (district): TW-TNN -&gt; TW-TNQ Taipei (district): TW-TPE -&gt; TW-TPQ.</Change>
+      <Change>Codes: (to correct duplicate use) Chiayi (district): TW-CYI -&gt; TW-CYQ. Hsinchu (district): TW-HSZ -&gt; TW-HSQ. Kaohsiung (district): TW-KHH -&gt; TW-KHQ. Taichung (district): TW-TXG -&gt; TW-TXQ. Tainan (district): TW-TNN -&gt; TW-TNQ. Taipei (district): TW-TPE -&gt; TW-TPQ.</Change>
       <Description_of_Change>Error correction: Duplicate use of six code elements corrected. Subdivision categories in header re-sorted.</Description_of_Change>
       <Date_Issued>2002-12-10</Date_Issued>
       <Source>Newsletter I-4 - https://web.archive.org/web/20081218103210/http://www.iso.org/iso/iso_3166-2_newsletter_i-4_en.pdf.</Source>
@@ -5539,7 +5547,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:UG.</Source>
     </Update>
     <Update>
-      <Change>Add 32 districts UG-117 to UG- 124, UG-225 to UG-232, UG-322 to UG-331 and UG-420 to UG-425; change subdivision category from district to city for UG-102.</Change>
+      <Change>Add 32 districts UG-117 to UG-124, UG-225 to UG-232, UG-322 to UG-331 and UG-420 to UG-425; change subdivision category from district to city for UG-102.</Change>
       <Description_of_Change/>
       <Date_Issued>2014-11-03</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:UG.</Source>
@@ -5645,7 +5653,7 @@
   </Country>
   <Country code="VA">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VA.</Source>
@@ -5657,10 +5665,10 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VA.</Source>
     </Update>
     <Update>
-      <Change>Short and full names of Vatican City changed from Vatican City State (Holy See) to Holy See (Vatican City State). - 'ISO 3166-1 Change History' - http://www.statoids.com/w3166his.html.</Change>
+      <Change>Short and full names of Vatican City changed from Vatican City State (Holy See) to Holy See (Vatican City State).</Change>
       <Description_of_Change/>
       <Date_Issued>1996-04-03</Date_Issued>
-      <Source>Newsletter IV-1.</Source>
+      <Source>ISO 3166-1 Newsletter IV-1 - https://www.statoids.com/w3166his.html.</Source>
     </Update>
   </Country>
   <Country code="VC">
@@ -5686,7 +5694,7 @@
       <Change>Subdivisions added: 6 parishes.</Change>
       <Description_of_Change>Addition of the administrative subdivisions and of their code elements.</Description_of_Change>
       <Date_Issued>2007-04-17</Date_Issued>
-      <Source>Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
+      <Source>Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.</Source>
     </Update>
   </Country>
   <Country code="VE">
@@ -5741,7 +5749,7 @@
   </Country>
   <Country code="VG">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VG.</Source>
@@ -5749,7 +5757,7 @@
   </Country>
   <Country code="VI">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of the United States (US-VI)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VI.</Source>
@@ -5775,7 +5783,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:VN.</Source>
     </Update>
     <Update>
-      <Change>Subdivision layout: 5 provinces -&gt; 5 municipalities.</Change>
+      <Change>Codes: Can Tho: VN-48 -&gt; VN-CT. Da Nang: VN-60 -&gt; VN-DN. Ha Noi: VN-64 -&gt; VN-HN. Hai Phong: VN-62 -&gt; VN-HP. Ho Chi Minh: VN-65 -&gt; VN-SG. Subdivision category changes: VN-CT, VN-DN, VN-HN, VN-HP, VN-SG province -&gt; municipality.</Change>
       <Description_of_Change>Administrative adjustment update, typo corrections and source list update.</Description_of_Change>
       <Date_Issued>2011-12-13 (corrected 2011-12-15)</Date_Issued>
       <Source>Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf.</Source>
@@ -5802,7 +5810,7 @@
   <Country code="VU"/>
   <Country code="WF">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: Included also as a subdivision of France (FR-WF)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:WF.</Source>
@@ -5849,7 +5857,7 @@
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:YE.</Source>
     </Update>
     <Update>
-      <Change>Subdivision added: YE-SU Arkhabīl Suquţrá. Name changes: YE-AD. YE-AM. YE-BA. YE-DA. YE-MA.</Change>
+      <Change>Subdivision added: YE-SU Arkhabīl Suquţrá. Name changes: YE-AD, YE-AM, YE-BA, YE-DA, YE-MA.</Change>
       <Description_of_Change>Change of subdivision name of YE-DA, YE-AD, YE-BA, YE-AM, YE-MA; addition of governorate YE-SU; addition of romanisation system of YE-RA; update List Source.</Description_of_Change>
       <Date_Issued>2015-11-27</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:YE.</Source>
@@ -5868,9 +5876,9 @@
     </Update>
     <Update>
       <Change>Subdivisions added: YE-SA Şan‘ā' [city].</Change>
-      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter) - 'Statoid Newsletter January 2008' - http://www.statoids.com/n0801.html.</Description_of_Change>
+      <Description_of_Change>Second edition of ISO 3166-2 (this change was not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
     <Update>
       <Change>Subdivisions added: YE-DA Aḑ Ḑāli'. YE-AM 'Amrān.</Change>
@@ -5881,13 +5889,13 @@
   </Country>
   <Country code="YT">
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-976)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2022-11-29</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:YT.</Source>
     </Update>
     <Update>
-      <Change>Modification of remark part 2. (Remark part 2: No subdivisions relevant for this standard. Included also as a subdivision of France (FR-976)).</Change>
+      <Change>Modification of remark part 2.</Change>
       <Description_of_Change/>
       <Date_Issued>2018-11-26</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:YT.</Source>
@@ -5904,7 +5912,7 @@
       <Change>Codes: Gauteng: ZA-GP -&gt; ZA-GT. KwaZulu-Natal: ZA-ZN -&gt; ZA-NL.</Change>
       <Description_of_Change>Second edition of ISO 3166-2 (not announced in a newsletter).</Description_of_Change>
       <Date_Issued>2007-12-13</Date_Issued>
-      <Source>ISO 3166-2:2007 - https://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=39718.</Source>
+      <Source>ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.</Source>
     </Update>
     <Update>
       <Change>Codes: (not marked with red colour in newsletter). Gauteng: ZA-GT -&gt; ZA-GP. KwaZulu-Natal: ZA-NL -&gt; ZA-ZN.</Change>
@@ -5913,7 +5921,7 @@
       <Source>Newsletter I-9 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/newsletter_i-9.pdf.</Source>
     </Update>
     <Update>
-      <Change>Subdivision: ZA-NP Northern Province -&gt; ZA-LP Limpopo.</Change>
+      <Change>Codes: ZA-NP Northern Province -&gt; ZA-LP Limpopo.</Change>
       <Description_of_Change>Change of name of Northern Province to Limpopo.</Description_of_Change>
       <Date_Issued>2004-03-08</Date_Issued>
       <Source>Newsletter I-6 - https://web.archive.org/web/20120112041245/http://www.iso.org/iso/iso_3166-2_newsletter_i-6_en.pdf.</Source>
@@ -5921,7 +5929,7 @@
   </Country>
   <Country code="ZM">
     <Update>
-      <Change>Addition of an asterisk to ZM-01 to ZM-10; Correction du Code Source.</Change>
+      <Change>Addition of an asterisk to ZM-01 to ZM-10; Correction of the Code Source.</Change>
       <Description_of_Change/>
       <Date_Issued>2020-11-24</Date_Issued>
       <Source>Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:ZM.</Source>

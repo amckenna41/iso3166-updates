@@ -3,9 +3,9 @@
 # iso3166-updates 🌎
 
 [![iso3166_updates](https://img.shields.io/pypi/v/iso3166-updates)](https://pypi.org/project/iso3166-updates/)
-[![pytest](https://github.com/amckenna41/iso3166-updates/workflows/Building%20and%20Testing/badge.svg)](https://github.com/amckenna41/iso3166-updates/actions?query=workflow=Building%20and%20Testing)
+[![pytest](https://github.com/amckenna41/iso3166-updates/actions/workflows/build_test.yml/badge.svg?branch=main)](https://github.com/amckenna41/iso3166-updates/actions/workflows/build_test.yml)
 <!-- [![CircleCI](https://dl.circleci.com/status-badge/img/gh/amckenna41/iso3166-updates/tree/main.svg?style=svg&circle-token=9b0c0a9f6cc032f255dc28842c95600401aa4426)](https://dl.circleci.com/status-badge/redirect/gh/amckenna41/iso3166-updates/tree/main) -->
-[![PythonV](https://img.shields.io/pypi/pyversions/iso3166-updates?logo=2)](https://pypi.org/project/iso3166-updates/)
+[![PythonV](https://img.shields.io/pypi/pyversions/iso3166-updates)](https://pypi.org/project/iso3166-updates/)
 [![Platforms](https://img.shields.io/badge/platforms-linux%2C%20macOS%2C%20Windows-green)](https://pypi.org/project/iso3166-updates/)
 [![Documentation Status](https://readthedocs.org/projects/iso3166-updates/badge/?version=latest)](https://iso3166-updates.readthedocs.io/en/latest/?badge=latest)
 [![License: MIT](https://img.shields.io/github/license/amckenna41/iso3166-updates)](https://opensource.org/licenses/MIT)
@@ -23,7 +23,7 @@
 
 Quick Start 🏃
 -------------
-* 🚀 A **demo** of the software and API is available [here][demo_iso3166_updates].
+* 🚀 A **demo** notebook of the software and API is available [here][demo_iso3166_updates] in Google Colab.
 * 💻 The front-end **API** is available [here][api].
 * 📚 The **documentation** for the software & API is available [here](https://iso3166-updates.readthedocs.io/en/latest/).
 * 📄 A **Medium** article that dives deeper into `iso3166-updates` is available [here][medium].
@@ -63,9 +63,9 @@ This software and accompanying API is for anyone working with country data at th
 
 Last Updated
 ------------
-The list of ISO 3166 updates was last updated on **August 2025**, with **911** individual published updates. A log of the latest ISO 3166 updates can be seen in the [UPDATES.md][updates_md]. 
+The list of ISO 3166 updates was last updated on **December 2026**, with **910** individual published updates, the most recent published on 2026-08-26. A log of the latest ISO 3166 updates can be seen in the [UPDATES.md][updates_md]. 
 
-<!-- <strong> The earliest date for any ISO 3166 updates is 1996-03-04, and the most recent is 2024-11-11. </strong> -->
+<!-- <strong> The earliest date for any ISO 3166 updates is 1996-04-03, and the most recent is 2026-08-26. </strong> -->
 
 Requirements
 ------------
@@ -112,8 +112,8 @@ The other endpoints available in the API are `/api/all`, `/api/alpha/<input_alph
 There are three main query string parameters that can be passed through several of the endpoints of the API:
 
 * <b>Change</b>: overall summary of change/update made.
-* <b>Description of Change</b>: more in-depth info about the change/update that was made, including any remarks listed on the official ISO page.
-* <b>Date Issue</b>: date that the change was communicated.
+* <b>Description of Change</b>: more in-depth info about the change/update that was made. Remarks listed on the official ISO page are not included.
+* <b>Date Issued</b>: date that the change was communicated. If the change was in an ISO newsletter that was later corrected and reissued, the date of the corrected version follows in brackets, e.g. `2010-02-03 (corrected 2010-02-19)`.
 * <b>Source</b>: name and or edition of newsletter that the ISO 3166 change/update was communicated in (pre 2013), or the link to the country's ISO Online Browsing Platform page.
 
 ### Query String Parameters
@@ -136,17 +136,13 @@ exact match. By default the match score is returned for each object, e.g ``/api/
 ``/api/search/New York?excludeMatchScore=1`` (default=0).
 
 
-<!-- <p align="center">
-  <img src="https://raw.githubusercontent.com/amckenna41/iso3166-updates/main/iso3166-updates-api/gcp_architecture.png?raw=true" alt="gcp_arch" height="500" width="750"/>
-</p> -->
-
 Staying up to date
 ------------------
-The list of ISO 3166 updates was last updated on <strong>August 2025</strong> (latest date: `iso.last_updated`).
+The list of ISO 3166 updates was last updated on <strong>December 2026</strong> (latest date: `iso.last_updated`).
 
 The object storing all updates - iso3166-updates.json - for the software package is consistently checked for the latest updates using a Google Cloud Run microservice ([iso3166-check-for-updates](https://github.com/amckenna41/iso3166-updates/tree/main/iso3166-check-for-updates)). The application is built using a custom Docker container that uses the `iso3166-updates` Python software to pull all the latest updates/changes from the various data sources, to check for the latest updates within a certain period e.g. the past 6-12 months (this month range is used as the ISO usually publishes their updates at the end of the year with occasional mid-year updates). The app compares the generated output with that of the updates JSON currently in the software package and will replace this json to integrate the latest updates found, such that the API will have the most **up-to-date** and **accurate** data. A Cloud Scheduler is used to call the application on the aforementioned schedule. 
 
-Additionally, a GitHub Issue in the custom-built [`iso3166-updates`](https://github.com/amckenna41/iso3166-updates), [`iso3166-2`](https://github.com/amckenna41/iso3166-2) and [`iso3166-flag-icons`](https://github.com/amckenna41/iso3166-flag-icons) repositories will be automatically created that formats and tabulates all updates/changes that need to be implemented into the JSONs on the aforementioned repos.
+Additionally, a GitHub Issue in the custom-built [`iso3166-updates`](https://github.com/amckenna41/iso3166-updates), [`iso3166-2`](https://github.com/amckenna41/iso3166-2) and [`iso3166-flags`](https://github.com/amckenna41/iso3166-flags) repositories will be automatically created that formats and tabulates all updates/changes that need to be implemented into the JSONs on the aforementioned repos.
 
 Ultimately, this Cloud Run microservice ensures that the software and associated APIs are up-to-date with the **latest, accurate** and **reliable** ISO 3166-2 information for all countries/territories/subdivisions etc.
 
@@ -216,9 +212,9 @@ iso.year("<>2010,2019")
 iso.search("London, Edinburgh")
 ```
 
-**Get all listed ISO 3166 changes/updates published that have Addition or Deletion in them via searching, using a likeness score of 0.8:**
+**Get all listed ISO 3166 changes/updates published that have Addition or Deletion in them via searching, using a likeness score of 80:**
 ```python
-iso.search("addition, deletion", likeness_score=0.8)
+iso.search("addition, deletion", likeness_score=80)
 ```
 
 **Search and return results as a dict sorted alphabetically by country code (no match score):**
@@ -230,12 +226,12 @@ iso.search("correction", include_match_score=False)
 ```python
 iso.stats()
 # {
-#   'total_updates': 911,
-#   'total_countries': 250,
-#   'year_range': [1996, 2025],
-#   'most_updated_country': 'FR',
+#   'total_updates': 910,
+#   'total_countries': 245,
+#   'year_range': [1996, 2026],
+#   'most_updated_country': 'ID',
 #   'most_common_change_type': 'addition',
-#   'last_updated': '2025-07-22'
+#   'last_updated': '2026-08-26'
 # }
 ```
 
@@ -249,7 +245,7 @@ iso.date_range("2012-03-12,2015-06-25")
 iso.date_range("2021-10-02", sort_by_date="dateDesc")
 ```
 
-**Add custom ISO 3166 change/update to main iso3166-updates.json object:**
+**Add custom ISO 3166 change/update to main iso3166-updates.json object (kept in date order; changing the bundled file warns, as an upgrade replaces it, so use `save_new=True` or `custom_updates_filepath` to keep your own):**
 ```python
 iso.custom_update("LI", change="Brand new LI subdivision", date_issued="2025-01-01", description_of_change="Short description here.")
 iso.custom_update("IE", change="Brand new Belfast subdivision", date_issued="2020-05-12", description_of_change="", source="https:...")
@@ -268,7 +264,7 @@ len(iso)
 
 **Get size of dataset in MB:**
 ```python
-iso.__sizeof__()
+iso.size_mb
 ```
 
 **Get the most recently published ISO 3166 update date across the entire dataset:**
@@ -282,11 +278,16 @@ iso.change_type("addition")            # only records that add subdivisions/code
 iso.change_type("correction,amendment")  # records that correct or amend entries
 ```
 
+**Get the history of a subdivision code, every update that mentions it:**
+```python
+iso.history("FR-75")    # exact match, FR-751 and FR-75C don't match
+```
+
 **Check for the latest updates data from the repository:**
 ```python
 result = iso.check_for_updates()           # compares local dataset with the latest version in the repository
 result = iso.check_for_updates(since_date="2024-01-01")     # only records published on/after this date
-result = iso.check_for_updates(since_version="1.8.0")       # diff against version 1.8.0 as baseline
+result = iso.check_for_updates(since_version="1.8.4")       # diff against version 1.8.4 as baseline, needs its release tag (v1.8.4)
 # result is a structured dict: {"updates_found": bool, "total_updates": int, "total_countries": int, "updates": {...}}
 ```
 
@@ -295,6 +296,18 @@ result = iso.check_for_updates(since_version="1.8.0")       # diff against versi
 iso.custom_update("LI", change="Brand new LI subdivision", date_issued="2025-01-01",
                   description_of_change="Short description here.")
 iso.save_to_file("my_custom_iso3166_updates.json")
+```
+
+**Query the data from the command line, output is JSON:**
+```bash
+iso3166-updates FR,DE
+iso3166-updates FR --year ">2020"
+iso3166-updates --date-range 2022-01-01,2023-01-01 --sort dateDesc
+iso3166-updates --search "FR-75" --likeness 80
+iso3166-updates --change-type deletion
+iso3166-updates --history FR-75
+iso3166-updates --stats
+iso3166-updates --check
 ```
 
 **Use the async-compatible wrapper in an async event loop (FastAPI, aiohttp, etc.):**
@@ -315,7 +328,7 @@ asyncio.run(main())
 from iso3166_updates import Iso31663
 
 iso3 = Iso31663()
-iso3.all                   # all 33 bundled formerly-used country codes
+iso3.all                   # all 31 bundled formerly-used country codes
 iso3["DDDE"]               # German Democratic Republic entry
 iso3["YUCS"].Current_Codes # ['BA', 'HR', 'ME', 'MK', 'RS', 'SI']
 ```
@@ -422,8 +435,8 @@ The output files from the <i>get_iso3166_updates.py</i> script for the updates/c
 **Change, Description of Change, Date Issued** and **Source.** For the CSV export, if more than one country input, then an additional primary key column **Country Code** will be prepended to the first column, which will be the 2 letter ISO 3166-1 country code. 
 
 * Change: overall summary of change/update made.
-* Description of Change: more in-depth info about the change/update that was made, including any remarks listed on the official ISO page.
-* Date Issued: date that the change was communicated/published.
+* Description of Change: more in-depth info about the change/update that was made. Remarks listed on the official ISO page are not included.
+* Date Issued: date that the change was communicated/published. Dates are in the `YYYY-MM-DD` format. If the change was in an ISO newsletter that was later corrected and reissued, the date of the corrected version follows in brackets, e.g. `2010-02-03 (corrected 2010-02-19)`. This only applies to Newsletters II-1 (`2010-02-03 (corrected 2010-02-19)`) and II-3 (`2011-12-13 (corrected 2011-12-15)`). When reading the JSON, CSV or XML files directly, use the first 10 characters to get the original date. In the package, `date_range()` matches on either date, while `year()` and sorting use the original date.
 * Source: name and or edition of newsletter that the ISO 3166 change/update was communicated in (pre 2013), or the link to the country's ISO Online Browsing Platform (OBP) page.
 
 E.g. The output format of the exported **CSV** for AD (Andorra) is:
@@ -516,7 +529,7 @@ Below are some of my other custom-built repositories that relate to the ISO 3166
 * [iso3166-updates-api](https://github.com/amckenna41/iso3166-updates-api): frontend API for iso3166-updates.
 * [iso3166-2](https://github.com/amckenna41/iso3166-2): a lightweight bespoke custom-built Python package and dataset, and accompanying API, that can be used to access all of the world's ISO 3166-2 subdivision data. A plethora of data attributes are available per country and subdivision including: name, local name, code, parent code, type, lat/longitude and flag. Currently, the package and API supports data from 250 countries/territories, according to the ISO 3166-1 standard and >5000 subdivisions, according to the ISO 3166-2 standard.
 * [iso3166-2-api](https://github.com/amckenna41/iso3166-2-api): frontend API for iso3166-2.
-* [iso3166-flag-icons](https://github.com/amckenna41/iso3166-flag-icons): a comprehensive library of over 3500 country and regional flags from the ISO 3166-1 and ISO 3166-2 standards.
+* [iso3166-flags](https://github.com/amckenna41/iso3166-flags): a comprehensive library of over 3500 country and regional flags from the ISO 3166-1 and ISO 3166-2 standards.
 
 References
 ----------
@@ -525,16 +538,16 @@ References
 \[3\]: ISO Country Codes Collection: https://www.iso.org/publication/PUB500001 <br>
 \[4\]: ISO Country Codes: https://www.iso.org/iso-3166-country-codes.html <br>
 \[5\]: ISO 3166-1 flag-icons repo: https://github.com/lipis/flag-icons <br>
-\[6\]: ISO 3166-2 flag-icons repo: https://github.com/amckenna41/iso3166-flag-icons <br>
+\[6\]: ISO 3166-2 flag-icons repo: https://github.com/amckenna41/iso3166-flags <br>
 
 Support
 -------
-[<img src="https://img.shields.io/github/stars/amckenna41/iso3166-updates?color=green&label=star%20it%20on%20GitHub" width="132" height="20" alt="Star it on GitHub">](https://github.com/amckenna41/iso3166-updates) <br><br>
+[<img src="https://img.shields.io/github/stars/amckenna41/iso3166-updates?color=green&label=star%20it%20on%20GitHub" alt="Star it on GitHub">](https://github.com/amckenna41/iso3166-updates) <br><br>
 <a href="https://www.buymeacoffee.com/amckenna41" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174"></a>
 
 [Back to top](#TOP)
 
-[demo_iso3166_updates]: https://colab.research.google.com/drive/1oGF3j3_9b_g2qAmBtv3n-xO2GzTYRJjf?usp=sharing
+[demo_iso3166_updates]: https://colab.research.google.com/drive/1jceL3cGn9Scwesz9JzLVMTELvHX7Aq4v?usp=sharing
 [demo_get_all_iso3166_updates]: https://colab.research.google.com/drive/161aclDjGkWQJhis7KxBO1e6H_ghQOPRG?usp=sharing
 [api]: https://iso3166-updates.vercel.app/api
 [medium]: https://medium.com/@ajmckenna69/iso3166-updates-d06b817af3a7
@@ -554,7 +567,6 @@ Support
 [gunicorn]: https://pypi.org/project/gunicorn/
 [selenium]: https://selenium-python.readthedocs.io/index.html
 [webdriver-manager]: https://pypi.org/project/webdriver-manager/
-[lxml]: https://lxml.de/
 [updates_md]: https://github.com/amckenna41/iso3166-updates/blob/main/UPDATES.MD
 [PyPi]: https://pypi.org/project/iso3166-updates/
 [Issues]: https://github.com/amckenna41/iso3166-updates/issues

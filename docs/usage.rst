@@ -224,12 +224,12 @@ Return a concise dict of dataset statistics using the ``stats()`` method — use
    iso = Updates()
    iso.stats()
    # {
-   #   'total_updates': 911,
-   #   'total_countries': 250,
-   #   'year_range': [1996, 2025],
-   #   'most_updated_country': 'FR',
+   #   'total_updates': 910,
+   #   'total_countries': 245,
+   #   'year_range': [1996, 2026],
+   #   'most_updated_country': 'ID',
    #   'most_common_change_type': 'addition',
-   #   'last_updated': '2025-07-22'
+   #   'last_updated': '2026-08-26'
    # }
 
 
@@ -278,6 +278,10 @@ If you need to remove the custom updates you can set the ``delete`` parameter in
 
    #deleting custom update object for Belfast
    iso.custom_update("IE", change="Brand new Belfast subdivision", date_issued="2020-05-12", delete=1)
+
+New updates are kept in date order, newest first, and the file is written atomically. Changing the data file
+bundled with the package gives a ``UserWarning``, as upgrading the package replaces that file: use ``save_new``
+or the ``custom_updates_filepath`` class parameter to keep the updates in your own file.
 
 
 Get all ISO 3166 updates using a custom updates object
@@ -383,6 +387,29 @@ result is a :class:`Map` dict keyed by ISO 3166-1 alpha-2 code, accessible via d
 
    #combine multiple types in a single call
    iso.change_type("correction,amendment")
+
+Get the history of a subdivision code, every update that mentions it, using the ``history()`` method.
+The code is matched exactly, so ``FR-75`` doesn't match ``FR-751`` or ``FR-75C``:
+
+.. code-block:: python
+
+   iso.history("FR-75")
+   iso.history("GB-BDF")
+
+Command line
+------------
+The package installs the ``iso3166-updates`` command, which prints the requested updates as JSON:
+
+.. code-block:: bash
+
+   iso3166-updates FR,DE
+   iso3166-updates FR --year ">2020"
+   iso3166-updates --date-range 2022-01-01,2023-01-01 --sort dateDesc
+   iso3166-updates --search "FR-75" --likeness 80
+   iso3166-updates --change-type deletion
+   iso3166-updates --history FR-75
+   iso3166-updates --stats
+   iso3166-updates --check
 
 
 .. note::

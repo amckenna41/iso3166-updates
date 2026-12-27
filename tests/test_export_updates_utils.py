@@ -6,7 +6,6 @@ import os
 import shutil
 import pandas as pd
 import requests
-from fake_useragent import UserAgent
 import unittest
 unittest.TestLoader.sortTestMethodsUsing = None
 
@@ -284,7 +283,9 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
         test_columns_output_5 = correct_columns(test_columns_5)
         self.assertEqual(test_columns_output_5, [], 
             f"Expected output of correct columns to be an empty array:\n{test_columns_output_5}.")
-#6.)    
+#6.) case & "/" spacing insensitive, as on GB wiki
+        self.assertEqual(correct_columns(["Code / subdivision change", "Short description of change (en-gb)"]), ["Change", "Description of Change"])
+#7.)
         with self.assertRaises(TypeError):
             correct_columns("Changes", "Edition/Newsletter", "Newsletter", "Edition")
             correct_columns(False)
@@ -303,8 +304,7 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
         test_alpha2_error_2 = "abcdefg" #should raise type error
         test_alpha2_error_3 = False #should raise type error
         wiki_base_url = "https://en.wikipedia.org/wiki/ISO_3166-2:"
-        user_agent = UserAgent()
-        user_agent_header = user_agent.random
+        user_agent_header = "wiki-table-reader/1.0 (python-requests)" #Wikipedia returns a 429 error for browser user-agents
         #get html content from wiki of ISO page, convert html content into BS4 object,
         #...get Changes Section/Heading from soup, get table element from section
 #1.)    
@@ -379,7 +379,7 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
         rs_table = table_to_array(table_html, soup)
 
         rs_expected_output1 = ['Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.', 
-            '2007-04-17.', 'Addition of a new country (in accordance with ISO 3166-1 Newsletter V-12).', 'Subdivisions added: 1 city, 2 autonomous republics, 29 districts.']
+            '2007-04-17.', 'Addition of a new country (in accordance with ISO 3166-1 Newsletter V-12).', 'Subdivisions added: 1 city, 2 autonomous provinces, 29 districts.']
         rs_expected_output2 = ['Newsletter II-1 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf.', 
             '2010-02-03  (corrected. 2010-02-19).', 'Addition of the country code prefix as the first code element, administrative update.', '']
         
@@ -409,7 +409,18 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
 
         self.assertIsNone(table_html, "Table should be none as invalid alpha-2 code input.")
         self.assertEqual(test_table, [], "Output from function should be empty array when input param is None.")
-#7.)
+#7.) one update split over rows sharing a date & source cell is merged (IN wiki), a date spanned inside a longer source span isn't (FR wiki)
+        rowspan_html = BeautifulSoup("""<table><tr><th>Date issued</th><th>Description</th><th>Changes</th><th>Source</th></tr>
+            <tr><td rowspan="2">21 May 2002</td><td>Addition of three new states.</td><td>IN-CH Chhattīsgarh</td><td rowspan="2">Newsletter I-2</td></tr>
+            <tr><td>New list source.</td><td>ISO 3166 Maintenance Agency</td></tr>
+            <tr><td rowspan="2">2016-11-15</td><td>Change of regions.</td><td>FR-GUA added</td><td rowspan="3">OBP</td></tr>
+            <tr><td>Correction of the OBP entry error.</td><td></td></tr>
+            <tr><td>2016-12-07</td><td>Other.</td><td></td></tr></table>""", "html.parser")
+        rowspan_table = table_to_array(rowspan_html.find("table"), rowspan_html)
+        self.assertEqual(rowspan_table[1], ["21 May 2002.", "Addition of three new states; New list source.",
+            "IN-CH Chhattīsgarh; ISO 3166 Maintenance Agency.", "Newsletter I-2."])
+        self.assertEqual(len(rowspan_table), 5, f"Expected FR rows to stay unmerged, got {rowspan_table}.")
+#8.)
         with self.assertRaises(TypeError):
            table_to_array(test_alpha2_error_1, soup)
            table_to_array(test_alpha2_error_2, soup)
@@ -598,7 +609,7 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
                 {'Change': 'Update List Source.', 'Description of Change': '', 'Date Issued': '2014-11-03', 
                  'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AD.'}, 
                  {'Change': 'Subdivisions added: 7 parishes.', 'Description of Change': 'Addition of the administrative subdivisions and of their code elements.', 
-                  'Date Issued': '2007-04-17', 'Source': 'Newsletter I-8 - https://web.archive.org/web/20120330105926/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.'}]}
+                  'Date Issued': '2007-04-17', 'Source': 'Newsletter I-8 - https://web.archive.org/web/20081218103230/http://www.iso.org/iso/iso_3166-2_newsletter_i-8_en.pdf.'}]}
 
         self.assertEqual(test_export_updates_ad_json, ad_expected_json, f"Observed and expected output dicts do not match:\n{test_export_updates_ad_json}")
 #2.)
@@ -622,13 +633,13 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
                 'Source': 'Newsletter II-2 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf.'}, 
                 {'Change': 'Subdivisions added: EC-D Orellana.', 'Description of Change': 'Addition of one province.', 'Date Issued': '2002-12-10', 
                 'Source': 'Newsletter I-4 - https://web.archive.org/web/20081218103210/http://www.iso.org/iso/iso_3166-2_newsletter_i-4_en.pdf.'}], 
-                'FI': [{'Change': 'Name change: Satakunda -> Satakunta.', 'Description of Change': 'Change of spelling of FI-17; Update List Source.', 
+                'FI': [{'Change': 'Name change: FI-17 Satakunda -> Satakunta.', 'Description of Change': 'Change of spelling of FI-17; Update List Source.', 
                 'Date Issued': '2022-11-29', 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FI.'}, 
                 {'Change': 'Update Code Source.', 'Description of Change': '', 'Date Issued': '2016-11-15', 
                 'Source': 'Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:FI.'}, 
                 {'Change': 'Subdivision layout: 6 provinces -> 19 regions.', 
                 'Description of Change': 'Administrative re-organization, deletion of useless information and the region names in English and French, source list and source code update.', 
-                'Date Issued': '2011-12-13 (corrected 2011-12-15)', 'Source': "Newsletter II-3 - 'Changes in the list of subdivision names and code elements' - http://www.iso.org/iso/iso_3166-2_newsletter_ii-3_2011-12-13.pdf."}]}
+                'Date Issued': '2011-12-13 (corrected 2011-12-15)', 'Source': "Newsletter II-3 - https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf."}]}
 
         self.assertEqual(test_export_updates_co_ec_fi_json, co_ec_fi_expected_json, f"Observed and expected output dicts do not match:\n{test_export_updates_co_ec_fi_json}")
 #3.)
@@ -746,6 +757,46 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
 
         result = remove_duplicates(df_test_5)
         self.assertEqual(len(result), 1, f"Expected one object in output, got {len(result)}.")
+#6.) Distinct updates on the same date are kept, a source's empty Change doesn't match another's (e.g ME 2018-03-26);
+#    an ISO row is merged into its most similar wiki row, taking the Change when the wiki row has none
+        row = lambda change, desc, origin: {"Change": change, "Description of Change": desc, "Date Issued": "2018-03-26", "Source": "", "_origin": origin}
+        df_test_6 = pd.DataFrame([row("", "Addition of language code cnr.", "wiki"), row("", "Deletion of remark part 2.", "wiki"),
+            row("Addition of the language code cnr.", "", "iso")])
+        result = remove_duplicates(df_test_6)
+        self.assertEqual(result[["Change", "Description of Change"]].values.tolist(),
+            [["Addition of the language code cnr.", ""], ["", "Deletion of remark part 2."]])
+        self.assertEqual(len(remove_duplicates(df_test_6.assign(_origin="iso"))), 3)
+#7.) The wiki's Change is kept & the ISO wording becomes the Description of Change (e.g CN 2017-11-23), an unpaired ISO row
+#    is kept as its own update (e.g MK 2020-03-02)
+        df_test_7 = pd.DataFrame([row("Change of subdivision code: CN-11 -> CN-BJ.", "Change of subdivision codes.", "wiki"),
+            row("Change of subdivision code from CN-11 to CN-BJ.", "", "iso"), row("Addition of the article 'the' before the full name.", "", "iso")])
+        result = remove_duplicates(df_test_7)
+        self.assertEqual(result[["Change", "Description of Change"]].values.tolist(),
+            [["Change of subdivision code: CN-11 -> CN-BJ.", "Change of subdivision code from CN-11 to CN-BJ."],
+             ["Addition of the article 'the' before the full name.", ""]])
+
+    # @unittest.skip("")
+    def test_fix_iso_typos(self):
+        """ Testing the hard coded fixes of known typos in the ISO OBP text, on the published updates data. """
+        with open(os.path.join("iso3166_updates", "iso3166-updates.json"), encoding="utf-8") as f:
+            original = json.load(f)
+        fixed = fix_iso_typos(json.loads(json.dumps(original)))
+        text = lambda update: update["Change"] + " " + update["Description of Change"]
+#1.) every typo is gone from its country & date, with its replacement in place
+        for alpha2, date, find, replace in ISO_TYPO_FIXES:
+            rows = [text(update) for update in fixed[alpha2] if update["Date Issued"][:10] == date]
+            self.assertTrue(rows, f"Expected a {alpha2} update on {date}.")
+            self.assertFalse(any(find in row for row in rows), f"Expected {find!r} to be fixed in {alpha2} {date}.")
+            self.assertTrue(any(replace in row for row in rows), f"Expected {replace!r} in {alpha2} {date}.")
+#2.) running again changes nothing
+        self.assertEqual(fix_iso_typos(json.loads(json.dumps(fixed))), fixed)
+#3.) no other updates change and no updates are added or removed
+        targets = {(alpha2, date) for alpha2, date, _, _ in ISO_TYPO_FIXES}
+        for alpha2, updates in original.items():
+            self.assertEqual(len(fixed[alpha2]), len(updates))
+            for before, after in zip(updates, fixed[alpha2]):
+                if (alpha2, before["Date Issued"][:10]) not in targets:
+                    self.assertEqual(before, after)
 
     # @unittest.skip("")
     def test_export_to_csv_xml(self):

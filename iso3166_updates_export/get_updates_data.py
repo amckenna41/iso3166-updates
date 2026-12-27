@@ -2,8 +2,6 @@ import time
 import pandas as pd
 import requests
 import random
-from typing import List, Dict
-from fake_useragent import UserAgent
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
@@ -73,12 +71,10 @@ def get_updates_df_wiki(alpha_code: str, proxy: str=None, verbose: bool=False) -
     #create requests session with backoff factor & retries
     session = get_session_with_retries()
 
-    #set random user-agent string for requests library to avoid detection, using fake-useragent package
-    if verbose:
-        print("[Wiki] Setting up random user-agent for requests")
-    user_agent = UserAgent()
-    user_agent_header = user_agent.random
-    
+    #Wikipedia returns a 429 error for requests that pose as a browser (e.g a random fake-useragent string), its robot
+    #policy (https://w.wiki/4wJS) wants automated clients to identify themselves as such
+    user_agent_header = "wiki-table-reader/1.0 (python-requests)"
+
     #create proxy addresses for http & https, set to None if not using proxies
     proxy_ip = None
     if (proxy):
@@ -95,7 +91,6 @@ def get_updates_df_wiki(alpha_code: str, proxy: str=None, verbose: bool=False) -
         # response = session.get(wiki_base_url + alpha2, headers={"User-Agent": user_agent_header}, timeout=15)
         response = session.get(wiki_base_url + alpha2, headers={"User-Agent": user_agent_header, "Accept-Language": "en-US,en;q=0.9"}, proxies=proxy_ip, timeout=15)
         response.raise_for_status()
-        # soup = BeautifulSoup(response.content, "html.parser")
     except requests.exceptions.RequestException as e:
         session.close()
         raise requests.exceptions.HTTPError(f"Error retrieving Wikipedia page for {alpha2} ({wiki_base_url + alpha2}): {e}")
@@ -123,49 +118,35 @@ def get_updates_df_wiki(alpha_code: str, proxy: str=None, verbose: bool=False) -
     if not (changes_section):
         if verbose:
             print(f"[Wiki] No 'Changes' section found for {alpha2}")
-        # print(f"\nNo 'Changes' section found for {alpha2} at URL {wiki_base_url + alpha2}.")
         session.close()
         return pd.DataFrame()
 
-    #get table element in Changes Section, raise error if table not found
-    changes_section = changes_section.find_next('table')
-    if not changes_section:
+    #get every updates table in the Changes section, i.e up to the next h2 heading, so tables of later sections aren't
+    #read; only tables with a date column list updates, others list e.g former codes ("Former code", "Before"/"After")
+    changes_tables = []
+    for elem in changes_section.find_all_next(["h2", "table"]):
+        if elem.name == "h2":
+            break
+        header = elem.find("tr")
+        if header and "Date Issued" in correct_columns([cell.get_text().strip() for cell in header.find_all(["th", "td"])]):
+            changes_tables.append(elem)
+
+    #raise error if table not found
+    if not changes_tables:
         if verbose:
             print(f"[Wiki] Error: No table found in Changes section for {alpha2}")
         session.close()
         raise ValueError(f"No table found in the 'Changes' section for {alpha2} at {wiki_base_url + alpha2}.")
+
+    #convert html tables to 2D arrays then into dataframes, fix columns, and concatenate into 1 dataframe
     if verbose:
-        print(f"[Wiki] Found table in Changes section")
+        print(f"[Wiki] Parsing {len(changes_tables)} table(s) in Changes section")
+    iso3166_df_wiki = pd.concat([parse_updates_table(alpha2, table_to_array(table, soup)) for table in changes_tables])
 
-    #convert html table to 2D array
-    if verbose:
-        print(f"[Wiki] Converting HTML table to array")
-    iso3166_table_wiki = table_to_array(changes_section, soup)
-
-    #convert 2D array of updates into dataframe, fix columns, remove duplicate rows etc
-    if verbose:
-        print(f"[Wiki] Parsing updates table to DataFrame")
-    iso3166_df_wiki = parse_updates_table(alpha2, iso3166_table_wiki)
-
-    #some wiki pages have multiple Changes/Updates tables
-    additional_changes_table = changes_section.find_next('table', {"class": "wikitable"})
-
-    #concatenate both updates table to 1 dataframe, if applicable
-    if (additional_changes_table != None):
-        if verbose:
-            print(f"[Wiki] Found additional Changes table, processing...")
-        #convert secondary table into 2D array
-        temp_iso3166_table = table_to_array(additional_changes_table, soup)
-        #several tables have extra unwanted cols meaning we ignore those tables
-        if not any(col.lower().rstrip(".") in ['former code', 'in region', 'before'] for col in temp_iso3166_table[0]):
-            temp_iso3166_df_wiki = parse_updates_table(alpha2, temp_iso3166_table)
-            #concat two dataframes together
-            iso3166_df_wiki = pd.concat([iso3166_df_wiki, temp_iso3166_df_wiki], axis=0)
-
-        #dataframe might need resorted by Date after concatenation with second Changes table
-        iso3166_df_wiki = iso3166_df_wiki.assign(
-            SortDate=pd.to_datetime(iso3166_df_wiki['Date Issued'].str.extract(r'^(\d{4}-\d{2}-\d{2})')[0], errors='coerce')
-        ).sort_values(by='SortDate', ascending=False).drop(columns=['SortDate']).reset_index(drop=True)
+    #dataframe needs resorted by Date after concatenation, stable so same-date updates keep their wiki order
+    iso3166_df_wiki = iso3166_df_wiki.assign(
+        SortDate=pd.to_datetime(iso3166_df_wiki['Date Issued'].str.extract(r'^(\d{4}-\d{2}-\d{2})')[0], errors='coerce')
+    ).sort_values(by='SortDate', ascending=False, kind="stable").drop(columns=['SortDate']).reset_index(drop=True)
 
     #convert columns in dataframe to string
     iso3166_df_wiki = iso3166_df_wiki.astype(str)
@@ -177,6 +158,80 @@ def get_updates_df_wiki(alpha_code: str, proxy: str=None, verbose: bool=False) -
         print(f"[Wiki] Successfully retrieved {len(iso3166_df_wiki)} updates for {alpha2}")
 
     return iso3166_df_wiki
+
+def get_iso_snapshot(alpha2: str) -> pd.DataFrame:
+    """
+    Get a country's updates from the last capture of the ISO website (iso-obp-snapshot.json), used when
+    the website itself can't be read, as it's behind a bot check. Without it, updates that are only listed
+    by ISO (e.g TW 2018-11-26) & ISO's official wording would be missing. The snapshot is rows of
+    [date, short description of change] per country, add any newer rows to it as ISO publishes them.
+    """
+    snapshot_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "iso3166_updates_export", "iso-obp-snapshot.json")
+    with open(snapshot_path, encoding="utf-8") as f:
+        rows = json.load(f)["updates"].get(alpha2, [])
+    return pd.DataFrame([{"Change": text.replace('"', "'").rstrip(".") + "." if text else "", "Description of Change": "", "Date Issued": date_issued,
+        "Source": f"Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:{alpha2}."} for date_issued, text in rows],
+        columns=["Change", "Description of Change", "Date Issued", "Source"])
+
+class ISOWebsiteBlockedError(Exception):
+    """ The ISO website returned a bot check instead of the country's page. """
+
+def parse_obp_change_history(soup: BeautifulSoup) -> list | None:
+    """
+    Get the rows of a country's "Change history of country code" table on the ISO website (OBP), as
+    (date, English short description of change) pairs, or None if the page has no such table. Used
+    by the Selenium scraper & by refresh_snapshot.py for a page saved from a browser.
+
+    Parameters
+    ==========
+    :soup: BeautifulSoup
+        parsed HTML of the country's OBP page.
+
+    Returns
+    =======
+    :change_history: list | None
+        list of (date, English short description of change) pairs, or None if the page has
+        no change history table.
+    """
+    changes_table = None
+    #look for the section heading in heading tags only (h1-h6), a container element's text would match any heading
+    for header in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+        header_text = header.get_text(strip=True).lower()
+        if ('change history of country code' in header_text or 'historique des modifications des codes de pays' in header_text):
+            changes_table = header.find_next("table")
+            if changes_table:
+                break
+    #otherwise use the first table whose header row looks like a change history (date + change/description columns)
+    if not changes_table:
+        terms = {"date", "change", "description", "modification", "correction"}
+        for table in soup.find_all("table"):
+            first_row = table.find("tr")
+            cell_texts = [c.get_text(strip=True).lower() for c in first_row.find_all(["th", "td"])] if first_row else []
+            if sum(1 for term in terms if any(term in cell for cell in cell_texts)) >= 2:
+                changes_table = table
+                break
+    if not changes_table:
+        return None
+
+    rows = changes_table.find_all("tr")
+    #take the English description column, not the French one
+    change_col_idx = 1
+    for idx, cell in enumerate(rows[0].find_all(["th", "td"]) if rows else []):
+        header_text = cell.get_text(strip=True).lower()
+        if "(en)" in header_text or header_text in ("short description of change", "description of change"):
+            change_col_idx = idx
+            break
+    change_history = []
+    for row in rows[1:]:
+        cols = row.find_all("td")
+        if len(cols) < 2 or change_col_idx >= len(cols):
+            continue
+        date_issued = cols[0].get_text(strip=True)
+        #keep the spaces between nested elements, then collapse whitespace
+        change_text = ' '.join(cols[change_col_idx].get_text(" ", strip=True).split())
+        if date_issued and change_text:
+            change_history.append((date_issued, change_text))
+    return change_history
 
 def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_remarks_data: bool=True, verbose: bool=False) -> tuple:
     """
@@ -226,10 +281,10 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
         if driver is not None:
             driver_instance = driver
             if verbose:
-                print(f"[ISO] Using provided webdriver...")
+                print("[ISO] Using provided webdriver...")
         else:
             if verbose:
-                print(f"[ISO] Initializing Selenium webdriver...")
+                print("[ISO] Initializing Selenium webdriver...")
             driver_instance = create_driver()
             driver_created_locally = True
         
@@ -250,7 +305,7 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
 
         # Wait for complete page load
         if verbose:
-            print(f"[ISO] Waiting for page to load...")
+            print("[ISO] Waiting for page to load...")
         WebDriverWait(driver_instance, 45).until(lambda d: d.execute_script("return document.readyState") == "complete")
         time.sleep(4)
 
@@ -259,7 +314,7 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
         # polling page_source.lower() is insufficient because the tab label alone can
         # match before the table content is actually loaded.
         if verbose:
-            print(f"[ISO] Waiting for change history h3 element to appear...")
+            print("[ISO] Waiting for change history h3 element to appear...")
         try:
             WebDriverWait(driver_instance, 45).until(
                 EC.presence_of_element_located((By.XPATH,
@@ -268,14 +323,16 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
                 ))
             )
             if verbose:
-                print(f"[ISO] Change history h3 element detected.")
+                print("[ISO] Change history h3 element detected.")
         except TimeoutException:
             if verbose:
                 print(f"[ISO] Warning: change history h3 not found within 45s for {alpha2}. Attempting to parse anyway.")
+        if "just a moment" in driver_instance.title.lower():
+            raise ISOWebsiteBlockedError(f"ISO website returned a bot check for {alpha2}")
 
         # Parse page content with BeautifulSoup
         if verbose:
-            print(f"[ISO] Parsing page HTML...")
+            print("[ISO] Parsing page HTML...")
         page_html = driver_instance.page_source
         soup = BeautifulSoup(page_html, 'html.parser')
 
@@ -289,107 +346,21 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
         
         # Find the "Change history of country code" table
         if verbose:
-            print(f"[ISO] Searching for change history table...")
+            print("[ISO] Searching for change history table...")
 
-        changes_table = None
-
-        # Pass 1: look for the section heading in heading tags only (h1-h6).
-        # Intentionally excludes span/div to avoid large container elements whose
-        # get_text() returns the entire page (and would match any heading text).
-        for header in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
-            header_text = header.get_text(strip=True).lower()
-            if ('change history of country code' in header_text or
-                    'historique des modifications des codes de pays' in header_text):
-                candidate = header.find_next("table")
-                if candidate:
-                    changes_table = candidate
-                    if verbose:
-                        print(f"[ISO] Found change history table via <{header.name}> heading")
-                    break
-
-        # Pass 2: if no heading matched, fall back to inspecting every table's header row for
-        # a pattern that looks like a change-history table (date + change/description columns).
-        if not changes_table:
-            _CHANGE_HISTORY_TERMS = {"date", "change", "description", "modification", "correction"}
-            for table in soup.find_all("table"):
-                first_row = table.find("tr")
-                if not first_row:
-                    continue
-                cell_texts = [c.get_text(strip=True).lower() for c in first_row.find_all(["th", "td"])]
-                matched = sum(1 for term in _CHANGE_HISTORY_TERMS if any(term in cell for cell in cell_texts))
-                if matched >= 2:
-                    changes_table = table
-                    if verbose:
-                        print(f"[ISO] Found change history table via column-header fallback")
-                    break
-
-        if not changes_table:
+        change_history = parse_obp_change_history(soup)
+        if change_history is None:
             if verbose:
                 print(f"[ISO] No change history table found for {alpha2}")
             # Return empty DataFrame for consistency
             return pd.DataFrame(columns=['Change', 'Description of Change', 'Date Issued', 'Source']), {}
-        
-        # Extract table rows
-        if verbose:
-            print(f"[ISO] Extracting table data...")
-        
-        rows = changes_table.find_all("tr")
 
-        # Determine column indices from the header row so we only extract the
-        # English description column and ignore the French one.
-        date_col_idx = 0
-        change_col_idx = 1  # default: second column
-        if rows:
-            header_cells = rows[0].find_all(["th", "td"])
-            for idx, cell in enumerate(header_cells):
-                header_text = cell.get_text(strip=True).lower()
-                if "(en)" in header_text or header_text in ("short description of change", "description of change"):
-                    change_col_idx = idx
-                    break
-
-        # Skip header row and process data rows
-        for row in rows[1:]:
-            cols = row.find_all("td")
-            
-            # Each row should have at least 2 columns (date and description)
-            if len(cols) >= 2:
-                # Extract effective date (first column)
-                date_raw = cols[date_col_idx].get_text(strip=True)
-                
-                # Extract English description only; Description of Change is left
-                # empty for ISO OBP source (the third column is the French translation).
-                change_text = ' '.join(cols[change_col_idx].get_text(strip=True).split()) if change_col_idx < len(cols) else ""
-                change_text = change_text.replace('"', "'")
-                
-                description_of_change = ""
-                
-                # Skip rows where we couldn't extract essential data
-                if not date_raw or not change_text:
-                    continue
-                
-                # Parse and format the date
-                try:
-                    # Try to parse the date in YYYY-MM-DD format
-                    from datetime import datetime
-                    date_obj = datetime.strptime(date_raw, "%Y-%m-%d")
-                    date_issued = date_obj.strftime("%Y-%m-%d")
-                except ValueError:
-                    # If parsing fails, use the raw date
-                    date_issued = date_raw
-                
-                # Ensure Change text ends with a period if it doesn't already
-                if change_text and not change_text.endswith('.'):
-                    change_text = change_text + "."
-                
-                # Create entry in required format
-                entry = {
-                    "Change": change_text,
-                    "Description of Change": description_of_change,
-                    "Date Issued": date_issued,
-                    "Source": source_field
-                }
-                
-                changes_data.append(entry)
+        for date_issued, change_text in change_history:
+            change_text = change_text.replace('"', "'")
+            # Ensure Change text ends with a period if it doesn't already
+            if not change_text.endswith('.'):
+                change_text = change_text + "."
+            changes_data.append({"Change": change_text, "Description of Change": "", "Date Issued": date_issued, "Source": source_field})
         
         if verbose:
             print(f"[ISO] Successfully extracted {len(changes_data)} entries for {alpha2}")
@@ -404,7 +375,7 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
         
         # Extract remarks data if available
         if verbose:
-            print(f"[ISO] Searching for remarks section...")
+            print("[ISO] Searching for remarks section...")
         
         remarks_data = {}
         try:
@@ -413,14 +384,14 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
             
             if country_summary_table:
                 if verbose:
-                    print(f"[ISO] Found country summary table with remarks")
+                    print("[ISO] Found country summary table with remarks")
                 # Parse remarks from the summary table
                 iso3166_df_selenium, remarks_data = parse_remarks_table(iso3166_df_selenium, country_summary_table)
                 if verbose and remarks_data:
                     print(f"[ISO] Successfully extracted remarks data with {sum(1 for v in remarks_data.values() if v)} parts")
             else:
                 if verbose:
-                    print(f"[ISO] No country summary table found for remarks")
+                    print("[ISO] No country summary table found for remarks")
                 remarks_data = {}
         except Exception as e:
             if verbose:
@@ -439,7 +410,7 @@ def get_updates_df_selenium(alpha_code: str, driver: webdriver=None, include_rem
         # Close the browser only if we created it locally
         if driver_created_locally and driver_instance:
             if verbose:
-                print(f"[ISO] Closing locally-created webdriver...")
+                print("[ISO] Closing locally-created webdriver...")
             try:
                 driver_instance.quit()
             except Exception as e:

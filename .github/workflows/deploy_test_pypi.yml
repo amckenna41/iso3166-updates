@@ -15,16 +15,21 @@ jobs:
     timeout-minutes: 10
     name: Deploy to TestPyPI 📦
     runs-on: ubuntu-latest         # platform: [ubuntu-latest, macos-latest, windows-latest]
-    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    #only a successful test run of a push to main deploys, test runs of pull requests don't
+    if: ${{ (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main') || github.event_name == 'workflow_dispatch' }}
     strategy:
       matrix:
         python-version: [3.10]  #deploying using one Python version on 1 runner
     steps:
-    - uses: actions/checkout@v7
+    #actions pinned to the commit SHA of their tag, like deploy_pypi.yml
+    #build the commit that was tested, not whatever main is now
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
     #build distribution package using poetry tool and upload to the test PYPi server via custom github action
     - name: Build and publish to Test PyPI
-      uses: JRubics/poetry-publish@v2.1
+      uses: JRubics/poetry-publish@4b3306307f536bbfcb559603629b3b4f6aef5ab8 # v2.1
       with:
         pypi_token: ${{ secrets.PYPI_TEST }}
         repository_name: "testpypi"
@@ -32,7 +37,7 @@ jobs:
 
      #sleep for 30 seconds to ensure that distribution package has successfully been uploaded to Test PyPI
     - name: Wait / Sleep
-      uses: jakejarvis/wait-action@v0.1.1
+      uses: jakejarvis/wait-action@919fc193e07906705e5b7a50f90ea9e74d20b2b0 # v0.1.1
       with:
         time: '30s'
 

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3c4043"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#80868b"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: bold; fill: #202124; }
+      .subtitle { font-size: 14px; fill: #5f6368; }
+      .name { font-size: 15px; font-weight: bold; fill: #202124; }
+      .detail { font-size: 12px; fill: #5f6368; }
+      .label { font-size: 12px; fill: #3c4043; }
+      .step-no { font-size: 14px; font-weight: bold; fill: #ffffff; }
+      .group { font-size: 13px; font-weight: bold; fill: #1a73e8; }
+      .gcp { fill: #ffffff; stroke: #4285f4; stroke-width: 2; }
+      .external { fill: #f8f9fa; stroke: #9aa0a6; stroke-width: 1.5; }
+      .github { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.5; }
+      .step { fill: #e8f0fe; stroke: #aecbfa; stroke-width: 1; }
+      .flow { stroke: #3c4043; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .fallback { stroke: #80868b; stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow-grey); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="920" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="40" y="44" class="title">iso3166_check_for_updates: GCP architecture</text>
+  <text x="40" y="68" class="subtitle">A Cloud Run service that exports the latest ISO 3166 updates, compares them with the iso3166-updates package data and reports what is new.</text>
+
+  <!-- deploy row: developer -> GitHub -> GitHub Actions -->
+  <rect x="40" y="96" width="200" height="70" rx="10" class="external"/>
+  <text x="140" y="126" text-anchor="middle" class="name">Developer</text>
+  <text x="140" y="146" text-anchor="middle" class="detail">pushes code to main</text>
+
+  <rect x="320" y="96" width="240" height="70" rx="10" class="github"/>
+  <text x="440" y="126" text-anchor="middle" class="name">GitHub repo</text>
+  <text x="440" y="146" text-anchor="middle" class="detail">amckenna41/iso3166-updates</text>
+
+  <rect x="640" y="96" width="300" height="70" rx="10" class="github"/>
+  <text x="790" y="122" text-anchor="middle" class="name">GitHub Actions</text>
+  <text x="790" y="141" text-anchor="middle" class="detail">check_for_updates.yml (manual run)</text>
+  <text x="790" y="157" text-anchor="middle" class="detail">docker build, push, gcloud run deploy</text>
+
+  <path d="M240,131 L316,131" class="flow"/>
+  <path d="M560,131 L636,131" class="flow"/>
+
+  <!-- Google Cloud project group -->
+  <rect x="30" y="196" width="990" height="684" rx="14" fill="#f8fbff" stroke="#4285f4" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="50" y="222" class="group">Google Cloud project: iso3166-updates (us-central1)</text>
+
+  <!-- Artifact Registry -->
+  <rect x="640" y="236" width="300" height="62" rx="10" class="gcp"/>
+  <text x="790" y="261" text-anchor="middle" class="name">Artifact Registry</text>
+  <text x="790" y="282" text-anchor="middle" class="detail">cloud-run-deployments/check_for_updates image</text>
+  <path d="M790,166 L790,232" class="flow"/>
+  <text x="780" y="186" text-anchor="end" class="label">pushes image</text>
+
+  <!-- Cloud Scheduler -->
+  <rect x="60" y="420" width="230" height="80" rx="10" class="gcp"/>
+  <text x="175" y="450" text-anchor="middle" class="name">Cloud Scheduler</text>
+  <text x="175" y="470" text-anchor="middle" class="detail">CRON job, runs the check</text>
+  <text x="175" y="486" text-anchor="middle" class="detail">periodically</text>
+
+  <!-- env vars -->
+  <rect x="60" y="560" width="230" height="158" rx="10" class="gcp"/>
+  <text x="175" y="588" text-anchor="middle" class="name">Service configuration</text>
+  <text x="76" y="612" class="detail">env.yaml: MONTH_RANGE,</text>
+  <text x="76" y="630" class="detail">EXPORT_JSON / CSV / XML,</text>
+  <text x="76" y="648" class="detail">BUCKET_NAME, BLOB_NAME,</text>
+  <text x="76" y="666" class="detail">CREATE_ISSUE, GITHUB_OWNER,</text>
+  <text x="76" y="684" class="detail">GITHUB_REPOS,</text>
+  <text x="76" y="702" class="detail">GITHUB_API_TOKEN</text>
+
+  <!-- Cloud Run service -->
+  <rect x="340" y="320" width="640" height="420" rx="12" class="gcp"/>
+  <text x="360" y="348" class="name">Cloud Run service: check-for-updates</text>
+  <text x="360" y="366" class="detail">Flask + gunicorn, headless Chrome · 2 GiB memory · 30 min timeout · private (--no-allow-unauthenticated)</text>
+  <path d="M790,298 L790,316" class="flow"/>
+
+  <!-- steps -->
+  <rect x="360" y="382" width="600" height="72" rx="8" class="step"/>
+  <circle cx="386" cy="418" r="13" fill="#1a73e8"/>
+  <text x="386" y="423" text-anchor="middle" class="step-no">1</text>
+  <text x="410" y="412" class="name">Check when the dataset was last updated</text>
+  <text x="410" y="432" class="detail">latest commit to iso3166_updates/iso3166-updates.json, via the GitHub API</text>
+
+  <rect x="360" y="466" width="600" height="84" rx="8" class="step"/>
+  <circle cx="386" cy="508" r="13" fill="#1a73e8"/>
+  <text x="386" y="513" text-anchor="middle" class="step-no">2</text>
+  <text x="410" y="494" class="name">Export every country's updates (get_all_iso3166_updates.py)</text>
+  <text x="410" y="514" class="detail">Wikipedia change tables + the ISO website via Selenium, merged and de-duplicated;</text>
+  <text x="410" y="532" class="detail">uses iso-obp-snapshot.json (in the image) when the ISO website can't be read</text>
+
+  <rect x="360" y="562" width="600" height="72" rx="8" class="step"/>
+  <circle cx="386" cy="598" r="13" fill="#1a73e8"/>
+  <text x="386" y="603" text-anchor="middle" class="step-no">3</text>
+  <text x="410" y="592" class="name">Compare with the installed iso3166-updates package data</text>
+  <text x="410" y="612" class="detail">new updates issued within MONTH_RANGE, and older updates missing from the data</text>
+
+  <rect x="360" y="646" width="600" height="72" rx="8" class="step"/>
+  <circle cx="386" cy="682" r="13" fill="#1a73e8"/>
+  <text x="386" y="687" text-anchor="middle" class="step-no">4</text>
+  <text x="410" y="676" class="name">Publish the results</text>
+  <text x="410" y="696" class="detail">export JSON / CSV / XML to Cloud Storage, open GitHub Issues listing the updates</text>
+
+  <!-- scheduler and config into Cloud Run -->
+  <path d="M290,460 L336,460" class="flow"/>
+  <text x="182" y="404" text-anchor="middle" class="label">authenticated HTTPS GET /</text>
+  <path d="M290,630 L336,630" class="flow"/>
+  <text x="300" y="622" class="label">env</text>
+
+  <!-- Cloud Storage -->
+  <rect x="340" y="780" width="320" height="80" rx="10" class="gcp"/>
+  <text x="500" y="808" text-anchor="middle" class="name">Cloud Storage bucket</text>
+  <text x="500" y="828" text-anchor="middle" class="detail">iso3166-updates-YYYY-MM-DD .json / .csv / .xml,</text>
+  <text x="500" y="845" text-anchor="middle" class="detail">previous file copied to archive_iso3166_updates/</text>
+  <path d="M500,740 L500,776" class="flow"/>
+
+  <!-- external services -->
+  <text x="1060" y="372" class="group" fill="#5f6368" style="fill:#5f6368">External services</text>
+
+  <rect x="1060" y="382" width="310" height="72" rx="10" class="github"/>
+  <text x="1215" y="412" text-anchor="middle" class="name">GitHub API</text>
+  <text x="1215" y="432" text-anchor="middle" class="detail">repo commit history</text>
+  <path d="M960,418 L1056,418" class="flow"/>
+
+  <rect x="1060" y="470" width="310" height="62" rx="10" class="external"/>
+  <text x="1215" y="496" text-anchor="middle" class="name">Wikipedia</text>
+  <text x="1215" y="516" text-anchor="middle" class="detail">ISO_3166-2:XX pages, Changes section</text>
+  <path d="M960,500 L1056,500" class="flow"/>
+
+  <rect x="1060" y="548" width="310" height="72" rx="10" class="external"/>
+  <text x="1215" y="574" text-anchor="middle" class="name">ISO Online Browsing Platform</text>
+  <text x="1215" y="594" text-anchor="middle" class="detail">change history pages, read with Selenium;</text>
+  <text x="1215" y="610" text-anchor="middle" class="detail">often behind a bot check</text>
+  <path d="M960,524 C1010,524 1010,584 1056,584" class="fallback"/>
+
+  <rect x="1060" y="780" width="310" height="80" rx="10" class="github"/>
+  <text x="1215" y="808" text-anchor="middle" class="name">GitHub Issues</text>
+  <text x="1215" y="828" text-anchor="middle" class="detail">iso3166-updates, iso3166-2,</text>
+  <text x="1215" y="845" text-anchor="middle" class="detail">iso3166-flag-icons (when CREATE_ISSUE=1)</text>
+  <path d="M960,700 L1040,700 Q1215,700 1215,740 L1215,776" class="flow"/>
+
+  <!-- legend -->
+  <line x1="40" y1="902" x2="80" y2="902" class="flow"/>
+  <text x="90" y="906" class="label">request or data flow</text>
+  <line x1="250" y1="902" x2="290" y2="902" class="fallback"/>
+  <text x="300" y="906" class="label">best effort, falls back to the snapshot</text>
+</svg>

@@ -7,22 +7,27 @@ This directory has all the associated scripts and functionality for exporting al
 * `driver.py` - initialise the Selenium Chromedriver instance for exporting data from the country ISO pages.
 * `get_updates_data.py` - export the updates data from the ISO and wiki data sources.
 * `main.py` - main entry script for full exporting pipeline.
+* `refresh_snapshot.py` - rebuild countries' rows in `iso-obp-snapshot.json`, the fallback for when the ISO website can't be read, from country pages saved by hand from the ISO website, e.g `python3 iso3166_updates_export/refresh_snapshot.py capture/FR.html`.
 * `parse_updates_data.py` - functionality to parse and validate the data exported from the get_updates_data module.
 * `utils.py` - several utility functions used throughout the exporting pipeline.
 * `requirements.txt` - list of packages required for export functionality. 
-* `iso3166-3.json` - ISO 3166-3 dataset (codes for country names which have been deleted from ISO 3166-1 since its first publication in 1974) (https://en.wikipedia.org/wiki/ISO_3166-3).
+
+**Corrections to the source data:** updates are exported as published by the ISO and Wikipedia, with two exceptions in `utils.py`:
+
+* `manual_updates` corrects errors still on the Wikipedia pages; each correction does nothing once its page is fixed.
+* `fix_iso_typos` corrects known spelling, code and punctuation mistakes in the ISO's own text, listed in `ISO_TYPO_FIXES` (e.g. "coma" -> "comma", `LA-O, A-KH` -> `LA-HO, LA-KH`). Any other ISO wording is kept as published.
 
 Requirements
 ------------
-* [python][python] >= 3.8
-* [iso3166-updates][iso3166-updates] >= 1.7.0
+* [python][python] >= 3.9
 * [pandas][pandas] >= 1.4.4
 * [requests][requests] >= 2.28.1
 * [beautifulsoup4][beautifulsoup4] >= 4.11.1
-* [iso3166][iso3166] >= 2.1.1
+* [pycountry][pycountry] >= 22.3.5
 * [selenium][selenium] >= 4.10.0
 * [tqdm][tqdm] >= 4.64.0
 * [fake_useragent][fake_useragent] >= 1.5.0
+* [free-proxy][free-proxy]
 
 Usage
 -----
@@ -147,8 +152,8 @@ The output files from the <i>get_all_iso3166_updates.py</i> script for the updat
 <b>Change, Description of Change, Date Issued</b> and <b>Source.</b> For the CSV export, if more than one country input, then an additional primary key column <b>Country Code</b> will be prepended to the first column, which will be the 2 letter ISO 3166-1 country code. 
 
 * **Change**: overall summary of change/update made.
-* **Description of Change**: more in-depth info about the change/update that was made, including any remarks listed on the official ISO page.
-* **Date Issued**: date that the change was communicated.
+* **Description of Change**: more in-depth info about the change/update that was made. Remarks listed on the official ISO page are not included by default, they can be added via the `--include_remarks_data` parameter when the ISO page is accessible.
+* **Date Issued**: date that the change was communicated. Dates are in the `YYYY-MM-DD` format. If the change was in an ISO newsletter that was later corrected and reissued, the date of the corrected version follows in brackets, e.g. `2010-02-03 (corrected 2010-02-19)`. This only applies to Newsletters II-1 (`2010-02-03 (corrected 2010-02-19)`) and II-3 (`2011-12-13 (corrected 2011-12-15)`). When reading the JSON, CSV or XML files directly, use the first 10 characters to get the original date. In the package, `date_range()` matches on either date, while `year()` and sorting use the original date.
 * **Source**: name and or edition of newsletter that the ISO 3166 change/update was communicated in (pre 2013), or the link to the country's ISO Online Browsing Platform page.
 
 E.g. The output format of the exported <b>CSV</b> for AD (Andorra) is:
@@ -217,12 +222,12 @@ E.g. The output format of the exported <b>XML</b> for AD (Andorra) is:
 [Back to top](#TOP)
 
 [python]: https://www.python.org/downloads/release/python-360/
+[pycountry]: https://pypi.org/project/pycountry/
+[free-proxy]: https://pypi.org/project/free-proxy/
 [python-dateutil]: https://pypi.org/project/python-dateutil/
 [pandas]: https://pandas.pydata.org/
 [tqdm]: https://github.com/tqdm/tqdm
 [requests]: https://requests.readthedocs.io/
 [beautifulsoup4]: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
 [selenium]: https://selenium-python.readthedocs.io/index.html
-[iso3166]: https://github.com/deactivated/python-iso3166
 [fake_useragent]: https://pypi.org/project/fake-useragent/
-[iso3166-updates]: https://github.com/amckenna41/iso3166-updates

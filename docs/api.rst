@@ -382,4 +382,4 @@ curl::
 
 
 .. note::
-    A demo of the software and API is available `here <https://colab.research.google.com/drive/1btfEx23bgWdkUPiwdwlDqKkmUp1S-_7U?usp=sharing/>`_.
+    A demo of the software and API is available `here <https://colab.research.google.com/github/amckenna41/iso3166-updates/blob/main/iso3166_updates_demo.ipynb>`_.

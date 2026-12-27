@@ -6,10 +6,22 @@ include README.md
 exclude get_all_iso3166_updates.py
 exclude get_all_iso3166_updates.sh
 exclude ToDo.md
+exclude TODO.md
+exclude colab_script.py
+exclude updates_check.txt
+exclude test-iso3166-updates.csv
+exclude test-iso3166-updates.xml
 exclude .gitignore
+exclude .dockerignore
 recursive-exclude .github *
 recursive-exclude .circleci *
 recursive-exclude __pycache__ *
-recursive-exclude iso3166-check-for-updates *
+recursive-exclude iso3166_check_for_updates *
 recursive-exclude iso3166-updates-api *
+recursive-exclude iso3166_updates_export *
+recursive-exclude iso3166_updates_venv *
 recursive-exclude tests *
+recursive-exclude old *
+recursive-exclude build *
+recursive-exclude docs *
+recursive-exclude wiki_fixes *

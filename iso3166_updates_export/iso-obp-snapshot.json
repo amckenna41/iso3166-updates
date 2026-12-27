@@ -1,0 +1,1240 @@
+{
+"captured": "2026-11-22",
+"updates": {
+"AD": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"AE": [
+  ["2015-11-27", "Change of spelling of AE-AJ, AE-RK; addition of local variation of AE-FU, AE-RK, AE-UQ; update List Source"]
+],
+"AF": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Correction of the local short name; change romanization system; change of spelling of categories of pus and fas; change of spelling of AF-KNR; update List Source"],
+  ["2011-12-13", "Language corrections; administrative name corrections, alphabetical re-ordering and source list update"]
+],
+"AG": [
+  ["2014-10-29", "Change spelling of AG-04"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"AI": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"AL": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2015-11-27", "Change of subdivision category from préfecture to comté in French ; deletion of all districts ; update List Source"],
+  ["2014-04-03", "Separation of the variant local short names by semi-colon"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element"]
+],
+"AM": [
+  ["2018-11-26", "Correction of the romanization system label"]
+],
+"AO": [
+  ["2020-11-24", "Change of spelling of AO-CCU, AO-CNO, AO-CUS, AO-LNO, AO-LSU; Addition of local variation for AO-CCU, AO-CNO, AO-CUS; Update List Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2015-02-12", "Correct spelling of AO-CCU"],
+  ["2014-12-18", "Correct spelling of AO-CNO and AO-CUS"],
+  ["2014-10-29", "Change spelling of AO-CNO, AO-CUS, and AO-CCU; update List Source"]
+],
+"AQ": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"AR": [
+  ["2010-06-30", "Typographical correction of a name and update of the list and code sources"]
+],
+"AS": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"AT": [
+  ["2015-11-27", "Change of subdivision category from federal Länder to state; update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"AU": [
+  ["2016-11-15", "Update List Source; update Code Source"],
+  ["2015-11-27", "Update List Source"]
+],
+"AW": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2016-11-15", "Addition of the alpha 3 administrative language code pap"],
+  ["2011-12-13", "Addition of code to align ISO 3166-1 and ISO 3166-2"]
+],
+"AX": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2011-07-14", "Correct administrative languages"],
+  ["2011-06-12", "Correct administrative languages"]
+],
+"AZ": [
+  ["2015-11-27", "Deletion of the romanization system; update List Source"],
+  ["2011-12-13", "Alphabetical re-ordering, name change of administrative places, first level prefix addition and source list update"]
+],
+"BA": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Deletion of all cantons BA-01 to BA-10"],
+  ["2010-12-15", "Correct typographic error for the language code for Croatian"],
+  ["2010-06-30", "Addition of the country code prefix as the first code element, addition of names in administrative languages, update of the administrative structure and of the list source"]
+],
+"BB": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"BD": [
+  ["2020-11-24", "Change of spelling of BD-03, BD-06, BD-08, BD-10, BD-22, BD-A, BD-B; Addition of local variation for BD-10, BD-B; Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of spelling of BD-24, BD-25, BD-29, BD-45; change of parent subdivision of BD-21, BD-34, BD-41, BD-55, BD-57; addition of parent subdivision BD-H; addition of an asterisk to divisions; update list source"],
+  ["2012-02-15", "Correct local short name and align with ISO 3166-2"],
+  ["2011-12-13", "Country name romanization adjustment, first level prefix addition, deletion of generic terms, addition of administrative division and source list update"]
+],
+"BE": [
+  ["2015-11-27", "Addition of the parent subdivisions"],
+  ["2011-12-13", "First level prefix addition, change of administrative languages and list source update"]
+],
+"BF": [
+  ["2016-11-15", "Change of spelling of BF-TUI; update list source"],
+  ["2014-04-15", "Correction of the short name lowercase in French"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"BG": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2018-04-20", "Change of subdivision category from region to district in eng and fra; update List Source"],
+  ["2015-11-27", "Addition of romanization system"],
+  ["2013-02-06", "Alignment with ISO 3166-2 of the local short name Alignment with ISO 3166-2 of the local short name"],
+  ["2011-12-13", "Local country name romanization system adjustment and source list update"],
+  ["2011-07-14", "Add the second romanized local name for Bulgaria"],
+  ["2011-06-12", "Add the second romanized local name for Bulgaria"]
+],
+"BH": [
+  ["2015-11-27", "Change of subdivision name for BH-13; deletion of a governorate BH-16; update List Source"]
+],
+"BI": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2015-11-27", "Addition of one province BI-RM; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"BJ": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2015-11-27", "Change of spelling of BJ-AK, BJ-KO; update List Source"]
+],
+"BL": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2015-02-26", "Correction of the OBP entry error as follows: deletion of “Saint-Barthélemy” in the French name field for Territory"],
+  ["2008-04-08", "Correction to Newsletter VI-1"],
+  ["2007-09-21", "Add new entry"]
+],
+"BM": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"BN": [
+  ["2019-11-22", "Change of subdivision name of BN-BM; Update List Source"],
+  ["2015-11-27", "Addition of subdivision category name in Malay; update List Source"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM; update of the remarks in French"],
+  ["2014-11-03", "Update List Source"]
+],
+"BO": [
+  ["2024-02-29", "Change of short name upper case: replace the parentheses with a coma"],
+  ["2014-12-18", "Alignment of the English and French short names upper and lower case with UNTERM"],
+  ["2014-11-03", "Update List Source"],
+  ["2010-02-19", "Change of short form country name in accordance with ISO 3166-1, NL VI-6 (2009-05-08)"],
+  ["2009-05-08", "Change of short and full names"]
+],
+"BQ": [
+  ["2019-11-22", "Typographical correction of subdivision name of BQ-BO in pap (deleted leading space)"],
+  ["2015-11-27", "Change in lower case the local short name"],
+  ["2012-02-15", "Correct local short name and align with ISO 3166-2"],
+  ["2011-12-13", "Addition of code to align ISO 3166-1 and ISO 3166-2, addition of two divisions and update of the number of divisions"],
+  ["2011-07-14", "Correct the English name to Sint Eustatius in alignment with United Nations Terminology and Reference Section (UNTERM)"],
+  ["2011-06-12", "Correct the English name to Sint Eustatius in alignment with United Nations Terminology and Reference Section (UNTERM)"],
+  ["2010-12-15", "Add new entry"]
+],
+"BR": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2016-11-15", "Deletion of asterisk from state BR-TO; update list source"]
+],
+"BS": [
+  ["2025-07-22", "By a letter dated 10 April 2025, the Permanent Representative of The Bahamas confirmed the name of the country, which should be styled with a capital T"],
+  ["2018-11-26", "Addition of island BS-NP; Addition of Remark; Update List Source"],
+  ["2011-12-13", "Correction of NL II-2 for toponyms and typographical errors, one deletion and source list update"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"BT": [
+  ["2020-11-24", "Change of spelling of BT-43; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of spelling of BT-13, BT-45; update list source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"BV": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2014-04-03", "Correct administrative language code from nbo to nob"],
+  ["2013-02-06", "Add local short names"]
+],
+"BW": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2014-10-29", "Add 1 district BW-CH, 2 cities BW-FR and BW-GA, 4 towns BW-JW, BW-LO, BW-SP, BW-ST; remove hyphens from BW-NE, BW-NW, and BW-SE; update List Source"]
+],
+"BY": [
+  ["2020-11-24", "Correction of spelling for BY-HR of BGN/PCGN 1979"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Change romanization system from \"GOST 1983\" to \"Belarusian Lacinka\" of bel; change romanization system of BY-HM* of bel and rus"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"BZ": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"CA": [
+  ["2014-10-29", "Change spelling of CA-YT; update List Source"]
+],
+"CC": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"CD": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2016-11-15", "Change of subdivision name of CD-BC, CD-KE; deletion of provinces CD-BN, CD-KA, CD-KW, CD-OR; addition of provinces CD-BU, CD-HK, CD-HL,CD-HU, CD-IT, CD-KC, CD-KG, CD-KL, CD-KS, CD-LO, CD-LU, CD-MN, CD-MO, CD-NU, CD-SA, CD-SU, CD-TA, CD-TO, CD-TU; update List Source"]
+],
+"CF": [
+  ["2012-02-15", "Correct French full name and local short name to align with ISO 3166-2"],
+  ["2010-06-30", "Consistency between ISO 3166-1 and ISO 3166-2, addition of names in administrative languages, and update of the administrative structure and of the list source"],
+  ["2009-01-07", "Addition of administrative language Sango (sg, sag)"]
+],
+"CG": [
+  ["2015-02-26", "Correction of the OBP entry error as follows: change of the font character from a dash to a hyphen in the name for Pointe-Noire"],
+  ["2015-02-12", "Add 1 department CG-16"],
+  ["2014-12-18", "Alignment of the English short name lower case with UNTERM"],
+  ["2014-10-29", "Change Subdivision category ‘region’ to ‘department’; change ‘capital’ to ‘department’; update List Source"]
+],
+"CH": [
+  ["2020-11-24", "Deletion of canton CH-GR in fra; Update List Source"]
+],
+"CI": [
+  ["2022-09-02", "Correction of the French full name"],
+  ["2016-11-15", "Update Code Source"],
+  ["2015-11-27", "Deletion of all regions CI-01 to CI-19; addition of districts CI-BS, CI-CM, CI-DN, CI-GD, CI-LC, CI-LG, CI-MG, CI-SM, CI-SV, CI-VB, CI-WR, CI-ZZ; addition of autonomous districts CI-AB, CI-YM; update List Source"]
+],
+"CK": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"CL": [
+  ["2018-11-26", "Addition of region CL-NB; Update List Source"],
+  ["2016-11-15", "Change of spelling of CL-AR, CL-AI; addition of local variation of CL-AI, CL-LI; update list source"],
+  ["2014-10-29", "Change spelling of CL-AI and CL-BI; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"CM": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"CN": [
+  ["2021-11-25", "Change of spelling of CN-NX; Update List Source"],
+  ["2019-11-22", "Change language from mon to zho for CN-NM"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2017-11-23", "Change of subdivision code from CN-15 to CN-NM, CN-45 to CN-GX, CN-54 to CN-XZ, CN-64 to CN-NX, CN-65 to CN-XJ, CN-11 to CN-BJ, CN-12 to CN-TJ, CN-31 to CN-SH, CN-50 to CN-CQ, CN-13 to CN-HE, CN-14 to CN-SX, CN-21 to CN-LN, CN-22 to CN-JL, CN-23 to CN-HL, CN-32 to CN-JS, CN-33 to CN-ZJ, CN-34 to CN-AH, CN-35 to CN-FJ, CN-36 to CN-JX, CN-37 to CN-SD, CN-41 to CN-HA, CN-42 to CN-HB, CN-43 to CN-HN, CN-44 to CN-GD, CN-46 to CN-HI, CN-51 to CN-SC, CN-52 to CN-GZ, CN-53 to CN-YN, CN-61 to CN-SN, CN-62 to CN-GS, CN-63 to CN-QH, CN-71 to CN-TW, CN-91 to CN-HK, CN-92 to CN-MO; change of subdivision name of CN-NM, CN-GX, CN-XZ, CN-NX, CN-XJ, CN-BJ, CN-TJ, CN-SH, CN-CQ, CN-HE, CN-SX, CN-LN, CN-JL, CN-HL CN-JS, CN-ZJ, CN-AH, CN-FJ, CN-JX, CN-SD, CN-HA, CN-HB, CN-HN, CN-GD, CN-HI, CN-SC, CN-GZ, CN-YN, CN-SN, CN-GS, CN-QH, CN-TW, CN-HK, CN-MO; addition of remark in parentheses to subdivision name for CN-HK, CN-MO in eng; addition of region CN-MO in por; update Code Source; update List Source"]
+],
+"CO": [
+  ["2016-11-15", "Addition of local variation of CO-DC, CO-SAP, CO-VAC; update list source"]
+],
+"CR": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"CU": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-10-29", "Add 2 provinces CU-15 and CU-16; delete CU-02; change name of CU-03; update List Source"]
+],
+"CV": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2014-03-03", "Modification of the French remark"],
+  ["2013-11-26", "UN notification of name change for both short and full names"],
+  ["2011-12-13", "Correction of NL II-2 for toponyms and typographical errors and source list update"],
+  ["2010-06-30", "Addition of the country code prefix as the first code element, update of the administrative structure and of the list source"]
+],
+"CW": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2011-12-13", "Addition of code to align ISO 3166-1 and ISO 3166-2"],
+  ["2010-12-15", "Add new entry"]
+],
+"CX": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"CY": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2018-04-20", "Update Code Source; update List Source"],
+  ["2017-11-23", "Update List Source; change of spelling of CY-02, CY-04 (tur)"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"CZ": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2020-03-02", "Typographical correction of subdivision name of CZ-10, CZ-802; Typographical correction of subdivision category name in ces"],
+  ["2018-11-26", "Deletion of districts CZ-101, CZ-102, CZ-103, CZ-104, CZ-105, CZ-106, CZ-107, CZ-108, CZ-109, CZ-110, CZ-111, CZ-112, CZ-113, CZ-114, CZ-115, CZ-116, CZ-117, CZ-118, CZ-119, CZ-120, CZ-121, CZ-122 ; Update List Source"],
+  ["2016-11-15", "Addition of category name of “capital city” in eng, fra, ces; change of subdivision category of CZ-10 from region to capital city; change of spelling of CZ-802, CZ-806, CZ-63; typographical correction of CZ-615; addition of districts CZ-116 to CZ-122; change of parent subdivision from CZ-JC to CZ-31, CZ-JM to CZ-64, CZ-KA to CZ-41, CZ-KR to CZ-52, CZ-LI to CZ-51, Z-O to CZ-80, CZ-OL to CZ-71, CZ-PA to CZ-53, CZ-PL to CZ-32, CZ-ST to CZ-20, CZ-US to CZ-42, CZ-VY to CZ-63, CZ-ZL to CZ-72; change of subdivision code from CZ-621 to CZ 641, CZ-624 to CZ 644; CZ-622 to CZ 642, CZ-623 to CZ 643, CZ-625 to 645, CZ-611 to CZ 631, CZ-612 to CZ 632, CZ-613 to CZ 633, CZ-10A to CZ 110, CZ-10B to CZ 111, CZ-10C to CZ 112, CZ-10D to CZ 113, CZ-10E to CZ 114, CZ-10F to CZ 115, CZ-614 to CZ 634, CZ-626 to CZ 646, CZ-615 to CZ 635, CZ-627 to CZ 647, CZ-PR to CZ-10; update List Source"],
+  ["2016-09-28", "Change of the short name"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, alphabetical re-ordering"]
+],
+"DE": [
+  ["2017-11-23", "Change of spelling of category name in eng"],
+  ["2013-07-02", "Reinstate the remarks in Column 7 concerning the use of the code 280 which is transitionally reserved until 2040-10"],
+  ["2012-08-02", "Reinstate the remarks in Column 7 concerning the use of the code 280 provisionally until 2013-11-03"],
+  ["2012-02-15", "Delete the remarks in Column 7 concerning the use of the code 280"]
+],
+"DJ": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2016-11-15", "Change of spelling of DJ-OB in ara"],
+  ["2015-11-27", "Add romanization system for Arabic; typographical correction of DJ-AS; update List Source"],
+  ["2014-11-03", "Update List Source"],
+  ["2011-12-13", "Language adjustment and source list update"]
+],
+"DK": [
+  ["2011-12-13", "Local generic term is changed to singular, alphabetical re-ordering by generic term suppression and source list update"]
+],
+"DM": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"DO": [
+  ["2016-11-15", "Change of subdivision name of DO-07; update List Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Assign parent subdivision to DO-01"],
+  ["2014-10-29", "Add región (region) as top-level of subdivisions; add 10 regions DO-33 to DO-42; change subdivision name of DO-03, DO-08 and DO-19; update List Source"]
+],
+"DZ": [
+  ["2022-11-29", "Addition of province DZ-49, DZ-50, DZ-51, DZ-52, DZ-53, DZ-54, DZ-55, DZ-56, DZ-57, DZ-58; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of spelling of DZ-28; update list source"],
+  ["2014-10-29", "Change subdivision name of DZ-11; update List Source"]
+],
+"EC": [
+  ["2017-11-23", "Change of spelling of EC-S, EC-Z; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"EE": [
+  ["2020-11-24", "Addition of category urban municipality, rural municipality; Addition of urban municipality EE-184, EE-296, EE-321, EE-424, EE-446, EE-511, EE-514, EE-567, EE-624, EE-663, EE-735, EE-784, EE-793, EE-897, EE-919; Addition of rural municipality EE-130, EE-141, EE-142, EE-171, EE-191, EE-198, EE-205, EE-214, EE-245, EE-247, EE-251, EE-255, EE-272, EE-283, EE-284, EE-291, EE-293, EE-303, EE-305, EE-317, EE-338, EE-353, EE-430, EE-431, EE-432, EE-441, EE-442, EE-478, EE-480, EE-486, EE-503, EE-528, EE-557, EE-586, EE-615, EE-618, EE-622, EE-638, EE-651, EE-653, EE-661, EE-668, EE-689, EE-698, EE-708, EE-712, EE-714, EE-719, EE-726, EE-732, EE-792, EE-796, EE-803, EE-809, EE-824, EE-834, EE-855, EE-890, EE-899, EE-901, EE-903, EE-907, EE-917, EE-928; Change of subdivision code from EE-44 to EE-45, EE-49 to EE-50, EE-51 to EE-52, EE-57 to EE-56, EE-59 to EE-60, EE-65 to EE-64, EE-67 to EE-68, EE-70 to EE-71, EE-78 to EE-79, EE-82 to EE-81, EE-86 to EE-87; Update List Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"EG": [
+  ["2015-11-27", "Addition of conventional/anglicised names as local variation to EG-BA, EG-ALX, EG-GZ, EG-C, EG-LX, EG-WAD, EG-SUZ, EG-PTS, EG-DT, EG-JS, EG-SIN, EG-SHG"],
+  ["2014-10-29", "Delete EG-HU and EG-SU; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"EH": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"ER": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Add romanization system for Arabic; change of subdivision category name in Arabic from iqlīm to minţaqah; update List Source"],
+  ["2014-11-03", "Update List Source"],
+  ["2012-08-02", "Change the full name"],
+  ["2012-02-15", "Correct local short name and align with ISO 3166-2"],
+  ["2011-12-13", "Country name romanization adjustment, language adjustment, alphabetical re-ordering and source list update"]
+],
+"ES": [
+  ["2020-11-24", "Change of subdivision name of ES-PM; Update List Source; Correction of the Code Source"],
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2016-11-15", "Modification of the English remark part 2; deletion of asterisk ES-BI, ES-SS"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-10-30", "Delete ES-SS Guipúzcoa spa and ES-BI Vizcaya spa; update List Source"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, reallocation of 3166-2 alpha-2 codes to avoid duplication, update of the administrative structure, addition of names in administrative languages"]
+],
+"ET": [
+  ["2022-11-29", "Addition of regional state ET-SW; Update List Source"],
+  ["2021-11-25", "Addition of regional state ET-SI; Update List Source"],
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2019-04-09", "Change of eng subdivision category from state to regional state; Update List Source"],
+  ["2015-11-27", "Deletion of the romanization system for subdivisions in eng; update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"FI": [
+  ["2022-11-29", "Change of spelling of FI-17; Update List Source"],
+  ["2016-11-15", "Update Code Source"],
+  ["2011-12-13", "Administrative re-organization, deletion of useless information and the region names in English and French, source list and source code update"]
+],
+"FJ": [
+  ["2016-11-22", "Reinstatement of provinces deleted due to a technical glitch"],
+  ["2016-11-15", "Assign parent subdivision to FJ-01, FJ-02, FJ-03, FJ-04, FJ-05, FJ-06, FJ-07, FJ-08, FJ-09, FJ-10, FJ-11, FJ-12, FJ-13, FJ-14"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-10-30", "Add provinces FJ-01 to FJ 14; update List Source"],
+  ["2011-07-14", "Official name change of long name"],
+  ["2011-06-12", "Official name change of long name"]
+],
+"FK": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"FM": [
+  ["2024-02-29", "Change of short name upper case: replace the parentheses with a coma and correct the remark in English of the entry of Micronesia Federate states (removing duplicated text)"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the English and French short names upper and lower case with UNTERM"],
+  ["2014-11-03", "Update List Source"]
+],
+"FO": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"FR": [
+  ["2021-11-25", "Addition of category European collectivity in eng & fra; Addition of European collectivity FR-6AE; Addition of metropolitan collectivity with special status FR-69M; Change of category name from metropolitan department to metropolitan collectivity with special status for FR-75; Change of subdivision code from FR-75 to FR-75C; Addition of category overseas departemental collectivity in eng & fra; Change of category name from overseas department to overseas departemental collectivity for FR-971, FR-974, FR-976; Addition of category overseas unique territorial collectivity in eng & fra; Change of category name from overseas department to overseas unique territorial collectivity for FR-972, FR-973; Deletion of category name overseas department; Deletion of overseas region FR-GF, FR-GP, FR-MQ, FR-RE, FR-YT; Deletion of category name overseas region; Change of parent subdivision of FR-67, FR-68; Deletion of parent subdivion of FR-971, FR-972, FR-973, FR-974, FR-976; Modification of Remark part 2; Update List Source and Code Source"],
+  ["2020-11-24", "Change of category name from collectivity to metropolitan collectivity with special status for FR-COR; Change of category name from overseas department to overseas region for FR-GP, FR-RE, FR-YT; Deletion of parent subdivision of FR-GP, FR-RE, FR-YT; Change of category name from overseas region to overseas department for FR-GUA, FR-LRE, FR-MAY; Change of subdivision code from FR-COR to FR-20R, FR-GUA to FR-971, FR-LRE to FR-974, FR-MAY to FR-976; Assign parent subdivision to FR-971, FR-974, FR-976; Change of parent subdivision of FR-972, FR-973; Change of category name from overseas territorial collectivity to overseas collectivity for FR-BL, FR-MF, FR-PF, FR-PM, FR-WF; Addition of category overseas territory with specific status, overseas territory; Change of category name from overseas territorial collectivity to overseas collectivity with special status for FR-NC; Change of category name from overseas territorial collectivity to overseas territory for FR-TF; Update List Source and Code Source"],
+  ["2018-11-26", "Addition of category name \"collectivity\" in eng/fra; Change of category name from metropolitan region to collectivity for FR-COR; Update List Source"],
+  ["2016-12-07", "Correction of parent subdivision of FR-02, FR-60, FR-80 from FR-PDL to FR-HDF"],
+  ["2016-11-15", "Correction of the OBP entry error as follows: deletion of Clipperton Island, France, Metropolitan in the name field for Territory"],
+  ["2016-11-15", "Change of the delimitation of the regions, reducing their number from 22 to 13 in metropolitan France, change of parent subdivision of metropolitan departments; addition of overseas regions FR-GUA, FR-LRE, FR-MAY; change of subdivision category from overseas department to overseas territorial collectivity for FR-GR, FR-MQ; update List Source"],
+  ["2011-12-13", "NL II-2 correction for ultramarine administrative organisation change and alphabetical re-ordering"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, alphabetical re-ordering"],
+  ["2007-09-21", "Add Saint Barthélemy, Saint Martin and the Clipperton Island"]
+],
+"GA": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"GB": [
+  ["2022-11-29", "Deletion of two-tier county GB-NTH; Addition of unitary authority GB-NNH, GB-WNH; Change of category name from two-tier county to unitary authority for GB-BKM; Update List Source"],
+  ["2022-03-03", "Correction of parent subdivision of GB-PEM"],
+  ["2021-11-25", "Addition of subdivision categories country and province in eng & fra; Modification of remark part 2; Addition of country GB-ENG, GB-WLS, GB-SCT; Addition of province GB-NIR; Addition of parent subdivisions"],
+  ["2020-11-24", "Deletion of GB-BMH, GB-POL; Addition of GB-BCP; Correction of spelling for GB-BFS, GB-DRS, GB-DUR, GB-MUL, GB-RCT, GB-SCB; Modification of remark, part 2; Update List Source"],
+  ["2019-11-22", "Change of subdivision name of GB-ABC, GB-DRS; Modification of remark part 2; Update List Source"],
+  ["2015-11-27", "Deletion of district council areas GB-ANT, GB-ARD, GB-ARM, GB-BLA, GB-BLY, GB-BNB, GB-CKF, GB-CSR, GB-CLR, GB-CKT, GB-CGV, GB-DRY, GB-DOW, GB-DGN, GB-FER, GB-LRN, GB-LMV, GB-LSB, GB-MFT, GB-MYL, GB-NYM, GB-NTA, GB-NDN, GB-OMH, GB-STB; change of subdivision category from district council area to district GB-BFS; addition of districts GB-ANN, GB-AND, GB-ABC, GB-CCG, GB-DRS, GB-FMO, GB-LBC, GB-MEA, GB-MUL, GB-NMD; update List Source"],
+  ["2014-12-18", "Alignment of the English and French short names upper and lower case with UNTERM; update of the remarks in French"],
+  ["2014-10-30", "Add GB-IOS"],
+  ["2011-12-13", "NL II-2 correction for administrative name changes"],
+  ["2010-06-30", "Update and reorganization of the subdivision data and update of the list source"]
+],
+"GD": [
+  ["2016-11-15", "Addition of local variation of GD-10; update list source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"GE": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"]
+],
+"GF": [
+  ["2022-11-29", "Modification of remark part 2"],
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"GG": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2009-03-03", "Typographical correction"],
+  ["2008-09-09", "Addition of remark and administrative language French (fr, fra); Addition of the islands mentioned in the Remarks column (Column 7)"]
+],
+"GH": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2019-11-22", "Deletion of region GH-BA; Addition of regions GH-AF, GH-BE, GH-BO, GH-NE, GH-OT, GH-SV, GH-WN; Update List Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"GI": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"GL": [
+  ["2018-11-26", "Deletion of municipality GL-QA; Addition of municipality GL-AV, GL-QT; Update List Source"],
+  ["2010-06-30", "Addition and update of the administrative structure and of the list and code sources"],
+  ["2008-09-09", "Correction of administrative language from Inuktitut (iu, iku) to Greenlandic or Kalaallit (kl, kal)"]
+],
+"GM": [
+  ["2017-03-17", "Change of the full name"],
+  ["2016-03-31", "Change of the full name"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the English short name lower case and the English full name with UNTERM"],
+  ["2014-11-03", "Update List Source"]
+],
+"GN": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2014-10-30", "Change Subdivision category special zone to governorate (GN-C); change governorates to administrative regions; update List Source"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, deletion of the generic term in subdivision names"]
+],
+"GP": [
+  ["2022-11-29", "Modification of remark part 2"],
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2007-09-21", "Delete Saint Barthélemy and Saint Martin"]
+],
+"GQ": [
+  ["2020-11-24", "Addition of province GQ-DJ; Update List Source"],
+  ["2012-02-15", "Add the local short name and align with ISO 3166-2"],
+  ["2011-12-13", "Language adjustment, typo correction, first level prefix addition and source list update"]
+],
+"GR": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2020-03-02", "Typographical correction of subdivision name of GR-J"],
+  ["2019-11-22", "Grammar corrrection of GR-J, GR-K, GR-L"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of spelling of GR-M; deletion of subdivision category department; deletion of departments GR-01, GR-11, GR-12, GR-31, GR-A1, GR-64, GR-94, GR-85, GR-81, GR-52,GR-71, GR-05, GR-04, GR-63, GR-07, GR-06, GR-51, GR-14, GR-53, GR-33, GR-91, GR-41, GR-56, GR-55, GR-23, GR-22, GR-57, GR-15, GR-58, GR-82, GR-16, GR-42, GR-92, GR-24, GR-83, GR-43, R-7, GR-59, GR-61, GR-34, GR-93, GR-73, GR-84, GR-62, GR-32, GR-54, GR-44, GR-03, GR-72, GR-21; update list source"],
+  ["2015-11-27", "Change of the local short name"],
+  ["2014-10-30", "Correct spelling of GR-01, GR-81, GR-23, GR-93, GR-69; correct diacritic marks; update List Source"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, reallocation of 3166-2 alpha-2 codes to avoid duplication, addition of names in administrative languages"]
+],
+"GS": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"GT": [
+  ["2021-11-25", "Change of subdivision code from GT-AV to GT-16, GT-BV to GT-15, GT-CM to GT-04, GT-CQ to GT-20, GT-ES to GT-05, GT-GU to GT-01, GT-HU to GT-13, GT-IZ to GT-18, GT-JA to GT-21, GT-JU to GT-22, GT-PE to GT-17, GT-PR to GT-02, GT-QC to GT-14, GT-QZ to GT-09, GT-RE to GT-11, GT-SA to GT-03, GT-SM to GT-12, GT-SO to GT-07, GT-SR to GT-06, GT-SU to GT-10, GT-TO to GT-08, GT-ZA to GT-19; Update Code Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"GU": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"GW": [
+  ["2020-11-24", "Change of subdivision name of GW-BL; Addition of local variation of GW-BS; Update List Source"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element"]
+],
+"GY": [
+  ["2018-11-06", "Change of the full name"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"HK": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2017-11-23", "Modification of remark part 2"]
+],
+"HM": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"HN": [
+  ["2011-12-13", "Comment taken into account and source list update"]
+],
+"HR": [
+  ["2011-12-13", "Alphabetical re-ordering"],
+  ["2010-12-15", "Correct typographic error for the language code for Croatian"]
+],
+"HT": [
+  ["2015-11-27", "Change of spelling of HT-GA; update List Source"],
+  ["2011-12-13", "Language adjustment"]
+],
+"HU": [
+  ["2021-11-25", "Change of name of HU-CS; Update List Source"],
+  ["2017-11-23", "Change of spelling of category name in eng; update List Source"],
+  ["2012-02-15", "Change the full name"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"ID": [
+  ["2026-08-26", "Province name corrected - typo : modification from Papua Pengunungan to Papua Pegunungan"],
+  ["2023-11-23", "Addition of province ID-PD; Update List Source"],
+  ["2022-11-29", "Addition of provinces ID-PE, ID-PS and ID-PT; Update List Source"],
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2017-11-23", "Change of spelling of category name in eng/fra from special district to capital district (ID-JK); change of category name from autonomous province to province for ID-AC; deletion of category autonomous province (eng) / province autonome (fra) / nanggroe (ind); update List Source"],
+  ["2016-11-15", "Addition of local variation of ID-JK, ID-YO; change of spelling of ID-BB, update list source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-10-30", "Add province ID-KU; change code for Papua formely ID-IJ; update List Source"],
+  ["2011-12-13", "Removal of duplicate code"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, alphabetical re-ordering, administrative update"]
+],
+"IE": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"],
+  ["2011-12-13", "Removal of duplicate code"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element"]
+],
+"IL": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2018-04-20", "Correction of the local variation of IL-Z"],
+  ["2016-11-15", "Change romanization system from \"BGN/PCGN (ara)\" to \"BGN/PCGN 1956\"; change romanization system from \"Israeli national romanization 1957, updated to 2006 (he)\" to \" Israeli national romanization 1957, updated to 2006\"; addition of local variation of IL-JM, IL-M, IL-D, IL-Z, IL-HA, IL-TA; change of spelling of IL-M, IL-D, IL-Z, IL-HA, IL-TA in heb"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"IM": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"IN": [
+  ["2023-11-23", "Change of subdivision code from IN-OR to IN-OD, from IN-CT to IN-CG, from IN-TG to IN-TS, from IN-UT to IN-UK; Deletion of the asterisk from IN-JH; Update Code Source"],
+  ["2020-11-24", "Deletion of Union territory IN-DD, IN-DN; Addition of Union territory IN-DH; Correction of spelling for IN-AR, IN-BR, IN-CH, IN-CT, IN-DH, IN-GJ, IN-HP, IN-HR, IN-JH, IN-JK, IN-KA, IN-LA, IN-MH, IN-ML, IN-NL, IN-RJ, IN-TG, IN-TN, IN-UT; Addition of romanization system \"Indian System of Transliteration\"; Update List Source; Correction of the Code Source"],
+  ["2019-11-22", "Change of subdivision category from state to Union territory for IN-JK; Addition of Union territory IN-LA; Update List Source"],
+  ["2014-10-30", "Add 1 state IN-TG; change spelling of IN-OR; update List Source and Code Source"],
+  ["2011-12-13", "Addition of local generic administrative terms, update of the official languages according to ISO 3166-2, addition of a comment and source list update"]
+],
+"IO": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"IQ": [
+  ["2022-03-03", "Addition of category region in eng, fra, ara, kur; Addition of region IQ-KR; Assign parent subdivision to IQ-AR, IQ-DA, IQ-SU; Update List and Code Source"],
+  ["2016-11-15", "Addition of the alpha 2 and alpha 3 administrative language codes ku, kur"],
+  ["2016-11-15", "Addition of romanization system BGN/PCGN 2007 (kur); addition of the remark; addition of governorate IQ-SU, IQ-DA, IQ-AR in kur, update list source"],
+  ["2015-11-27", "Typographical correction of IQ-KA; update List Source"],
+  ["2014-10-30", "Change subdivision code from IQ-TS to IQ-KI; update List Source"]
+],
+"IR": [
+  ["2024-02-29", "Change of short name upper case: replace the parentheses with a coma"],
+  ["2020-11-24", "Change of subdivision code from IR-01 to IR-03, IR-02 to IR-04, IR-03 to IR-24, IR-04 to IR-10, IR-05 to IR-16, IR-06 to IR-18, IR-07 to IR-23, IR-08 to IR-14, IR-10 to IR-06, IR-11 to IR-19, IR-12 to IR-20, IR-13 to IR-11, IR-14 to IR-07, IR-15 to IR-08, IR-16 to IR-12, IR-17 to IR-05, IR-18 to IR-17, IR-19 to IR-01, IR-20 to IR-15, IR-21 to IR-02, IR-22 to IR-00, IR-23 to IR-22, IR-24 to IR-13, IR-25 to IR-21, IR-26 to IR-25, IR-28 to IR-26, IR-30 to IR-09, IR-31 to IR-28, IR-32 to IR-30 ; Update Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Change of subdivision name for IR-08, IR-18, IR-29, IR-30, IR-31; update List Source"],
+  ["2014-12-18", "Alignment of the English short name upper and lower case with UNTERM"],
+  ["2014-10-30", "Add 1 province IR-32; update List Source"]
+],
+"IS": [
+  ["2022-11-29", "Deletion of municipality IS-AKH, IS-BLO, IS-HEL, IS-HUT, IS-SBH, IS-SKU, IS-SSF; Addition of municipality IS-HUG, IS-SKR"],
+  ["2022-11-21", "Change of the full name"],
+  ["2021-11-25", "Deletion of municipality IS-BFJ, IS-DJU, IS-FLD, IS-SEY; Addition of municipality IS-MUL; Update List Source"],
+  ["2020-11-24", "Addition of category municipality; Addition of municipality IS-AKH, IS-AKN, IS-AKU, IS-ARN, IS-ASA, IS-BFJ, IS-BLA, IS-BLO, IS-BOG, IS-BOL, IS-DAB, IS-DAV, IS-DJU, IS-EOM, IS-EYF, IS-FJD, IS-FJL, IS-FLA, IS-FLD, IS-FLR, IS-GAR, IS-GOG, IS-GRN, IS-GRU, IS-GRY, IS-HAF, IS-HEL, IS-HRG, IS-HRU, IS-HUT, IS-HUV, IS-HVA, IS-HVE, IS-ISA, IS-KAL, IS-KJO, IS-KOP, IS-LAN, IS-MOS, IS-MYR, IS-NOR, IS-RGE, IS-RGY, IS-RHH, IS-RHN, IS-RKV, IS-SBH, IS-SBT, IS-SDN, IS-SDV, IS-SEL, IS-SEY, IS-SFA, IS-SHF, IS-SKF, IS-SKG, IS-SKO, IS-SKU, IS-SNF, IS-SOG, IS-SOL, IS-SSF, IS-SSS, IS-STR, IS-STY, IS-SVG, IS-TAL, IS-THG, IS-TJO, IS-VEM, IS-VER, IS-VOP; Update List Source; Update Code Source"],
+  ["2017-11-23", "Change of spelling of IS-1; update List Source"],
+  ["2015-11-27", "Deletion of region IS-0"]
+],
+"IT": [
+  ["2020-11-24", "Correction of subdivision code from IT-SD to IT-SU; Addition of category decentralized regional entity; addition of decentralized regional entity IT-GO, IT-PN, IT-TS, IT-UD; Update List Source"],
+  ["2019-11-22", "Change of spelling of IT-36; Deletion of province IT-AO; Change of spelling of category name in eng from free communal consortia to free municipal consortium; Change of spelling of category name in ita from libero consorzion communale to libero consorzio comunale ; Change of spelling of category name in ita from città metropolitan to città metropolitana; Addition of category name autonomous region and autonomous province; Change of category name from region to autonomous region for IT-23, IT-32, IT-36, IT-82, IT-88; Change of category name from province to autonomous province for IT-BZ, IT-TN; Update List Source"],
+  ["2019-04-09", "Addition of province IT-SD; Addition of category names free communal consortia and metropolitan cities in eng,fra and ita; Change of category name from province to free communal consortia for IT-AG, IT-CL, IT-EN, IT-RG, IT-SR, IT-TP; Change of category name from province to metropolitan city for IT-BA, IT-BO, IT-CA, IT-CT, IT-FI, IT-GE, IT-ME, IT-MI, IT-NA, IT-PA, IT-RC, IT-RM, IT-TO, IT-VE; Deletion of provinces IT-CI, IT-GO, IT-OG, IT-OT, IT-PN, IT-TS, IT-UD, IT-VS; Update List Source"],
+  ["2010-06-30", "Corrections from Newsletters I-1 and I-8"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, administrative update"]
+],
+"JE": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2013-02-06", "Add local short names"]
+],
+"JM": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"JO": [
+  ["2015-11-27", "Change of subdivision name for JO-AM, JO-AJ, JO-AQ, JO-BA, JO-AZ, JO-MN; addition of local variations JO-AM, JO-AQ; update List Source"],
+  ["2011-12-13", "Alphabetical re-ordering, administrative names precision and evolution and source list update"]
+],
+"JP": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Delation of the romanization system for subdivisions in eng"]
+],
+"KE": [
+  ["2016-11-15", "Update Code Source"],
+  ["2014-10-30", "Delete provinces; add 47 counties; update List Source"],
+  ["2010-06-30", "Update of the list source"]
+],
+"KG": [
+  ["2020-11-24", "Correction of subdivision category in kir replacing oblast with oblus; Correction of subdivision names KG-GB, KG-GO in kir; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of spelling of KG-C"],
+  ["2014-10-31", "Add 1 city KG-GO; update List Source"]
+],
+"KH": [
+  ["2021-11-25", "Change of spelling of KH-1"],
+  ["2020-11-24", "Correction of spelling of KH-22, KH-1, KH-18"],
+  ["2018-11-26", "Change of subdivision name of KH-18, KH-23, KH24; Correction of the romanization system label; Addition of local variation of KH-01, KH-02, KH-03, KH-05, KH-06, KH-08, KH-09, KH-10, KH-11, KH-14, KH-15, KH-16, KH-17, KH-18, KH-19, KH-20, KH-21, KH-22, KH-23"],
+  ["2016-11-15", "Change of spelling of KH-25"],
+  ["2015-11-27", "Change of subdivision category from autonomous municipalities to provinces for KH-18, KH-23, KH-24; addition of province KH-25, update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"KI": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM; update of the remarks in French"],
+  ["2014-11-03", "Update List Source"],
+  ["2009-03-03", "Addition of administrative language Gilbertese (-, gil)"]
+],
+"KM": [
+  ["2020-11-24", "Correction of subdivision category in ara replacing jazā’ir (plural) with jazīrah (singular)"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Correction of quotation marks in the remark"],
+  ["2015-02-26", "Correction of the Remarks to Parts 1 and 2 concerning the language code “002” to read “The language code \"002\" refers to the administrative language “Shikomor” that has not been assigned an ISO 639 language code"],
+  ["2014-12-18", "Alignment of the English short name lower case with UNTERM"],
+  ["2010-06-30", "Consistency between ISO 3166-1 and ISO 3166-2, addition of names in administrative languages, and update of the administrative structure and of the list source"],
+  ["2009-01-07", "Addition of administrative language Shikomor (-,-)"]
+],
+"KN": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"],
+  ["2013-08-22", ""],
+  ["2010-02-19", "Addition of the country code prefix as the first code element"]
+],
+"KP": [
+  ["2024-02-29", "Change of short name upper case in eng: replace the parentheses with a coma"],
+  ["2022-11-29", "Addition of metropolitan city KP-15; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2017-11-23", "Change of spelling of KP-10, KP-13 (McCune-Reischauer, 1939); addition of metropolitan city KP-14; update List Source"],
+  ["2014-12-18", "Deletion of the space between \"de\" and the parenthesis in the short French name lower case"],
+  ["2010-02-19", "Administrative update, replacement of alphabetical characters with numeric characters in second code element"]
+],
+"KR": [
+  ["2023-11-23", "Change of category name from province to special self-governing province for KR-42; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Deletion of the romanization systems \"ISO/TR 11941\" and \"Ministry of Home Affairs, Republic of Korea 1984\"; move the short or contracted forms of subdivision names to local variation; deletion of the remark part 2"],
+  ["2014-10-31", "Change to national romanization system and add short forms in brackets; add one special self-governing city; update List Source"]
+],
+"KW": [
+  ["2015-11-27", "Swap subdivision name with local variation of KW-KU"],
+  ["2011-12-13", "Administrative name update and liste source update"]
+],
+"KY": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"KZ": [
+  ["2022-11-29", "Change of subdivision code from KZ-ALA to KZ-75, KZ-AST to KZ-71, KZ-SHY to KZ-79, KZ-ALM to KZ-19, KZ-AKM to KZ-11, KZ-AKT to KZ-15, KZ-ATY to KZ-23, KZ-VOS to KZ-63, KZ-MAN to KZ-47, KZ-SEV to KZ-59, KZ-YUZ to KZ-61, KZ-PAV to KZ-55, KZ-KAR to KZ-35, KZ-KUS to KZ-39, KZ-KZY to KZ-43, KZ-ZAP to KZ-27, KZ-ZHA to KZ-31; Addition of region KZ-10, KZ-33, KZ-62; Change of subdivision name for KZ-71 in kaz and rus; Update List Source; Update Code Source"],
+  ["2020-11-24", "Deletion of city KZ-BAY; Change of subdivision name of KZ-AST; Correction of the Code Source; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label; Addition of city KZ-SHY; Change of subdivision name of KZ-YUZ; Update List Source"],
+  ["2016-11-15", "Addition of city KZ-BAY; update List Source"]
+],
+"LA": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2019-02-15", "Modification of the French short name lower case"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2017-11-23", "Addition of local variation of LA-AT, LA-BL, LA-CH, LA-HO, LA-KH, LA-LM, LA-LP, LA-OU, LA-PH, LA-SL, LA-SV, LA-XA, LA-XE, LA-XI, LA-XS; update List Source"],
+  ["2016-11-15", "Deletion of the romanization system \"Taken from old French maps still in use in the Lao People's Democratic Republic\"; addition of romanization system “Lao Commission Nationale de Toponymie (CNT)”; change of spelling of LA-VT, LA-VI; addition of local variation of LA-VT, LA-VI; change of the romanization system of LA-VT, LA-AT, LA-BK, LA-BL, LA-CH, LA-O, A-KH, LA-LM, LA-LP, LA-OU, LA-PH, LA-SL, LA-SV, LA-VI, LA-XA, LA-XS, LA-XE, LA-XI, LA-XI"],
+  ["2015-11-27", "Deletion of special zone LA-XN; addition of province LA-XS; update List Source"],
+  ["2014-10-31", "Change spelling of LA-XI; update List Source"]
+],
+"LB": [
+  ["2018-11-26", "Correction of the romanization system label"]
+],
+"LC": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-10-31", "Change subdivision category to district; add 1 district LC-12; delete 2 districts LC-04 and LC-09; update List Source"]
+],
+"LI": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"LK": [
+  ["2019-11-22", "Correction of parent subdivision of LK-11, LK-12, LK-13, LK-21, LK-22, LK-23, LK-31, LK-32, LK-41, LK-43, LK-44, LK-45, LK-51, LK-52, LK-53, LK-61, LK-62, LK-71, LK-81, LK-82, LK-91, LK-92; Update List Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM; update of the remarks in French"],
+  ["2012-08-02", "Add administrative language"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, addition of names in administrative languages"]
+],
+"LR": [
+  ["2015-11-27", "Change of spelling and addition of local variation of LR-RI; update List Source"]
+],
+"LS": [
+  ["2020-11-24", "Change of spelling of LS-B; Addition of local variation of LS-B; Update List Source"],
+  ["2011-12-13", "Addition of loca l generic administrative term, update of the official languages according to ISO 3166-2 and source list update"]
+],
+"LT": [
+  ["2021-11-25", "Change of spelling of LT-05, LT-14, LT-39; Assign parent subdivision to LT-01 through LT-60; Update List Source"],
+  ["2014-10-31", "Add of 7 city municipality, 44 district municipality and 9 municipality"]
+],
+"LU": [
+  ["2015-11-27", "Addition of cantons LU-CA, LU-CL, LU-DI, LU-EC, LU-ES, LU-GR, LU-LU, LU-ME, LU-RD, LU-RM, LU-VD, LU-WI; update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"LV": [
+  ["2021-11-25", "Deletion of republican city LV-JKB, LV-VMR; Deletion of municipality LV-001, LV-003, LV-004, LV-005, LV-006, LV-008, LV-009, LV-010, LV-012, LV-013, LV-014, LV-017, LV-018, LV-019, LV-020, LV-021, LV-023, LV-024, LV-025, LV-027, LV-028, LV-029, LV-030, LV-031, LV-032, LV-034, LV-035, LV-036, LV-037, LV-038, LV-039, LV-040, LV-043, LV-044, LV-045, LV-046, LV-048, LV-049, LV-051, LV-053, LV-055, LV-057, LV-060, LV-061, LV-063, LV-064, LV-065, LV-066, LV-069, LV-070, LV-071, LV-072, LV-074, LV-075, LV-076, LV-078, LV-079, LV-081, LV-082, LV-083, LV-084, LV-085, LV-086, LV-090, LV-092, LV-093, LV-095, LV-096, LV-098, LV-100, LV-103, LV-104, LV-105, LV-107, LV-108, LV-109, LV-110; Change of category name from republican city to state city for LV-DGV, LV-JEL, LV-JUR, LV-LPX, LV-REZ, LV-RIX, LV-VEN; Addition of municipality LV-111, LV-112, LV-113; Update List Source"],
+  ["2011-12-13", "Administrative re-organization and source list update"]
+],
+"LY": [
+  ["2020-11-24", "Modification of remark part 2; Correction of the Code Source"],
+  ["2018-02-05", "Change of the full name"],
+  ["2015-11-27", "Change of spelling of LY-JI"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM"],
+  ["2011-11-08", "Name change"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"MA": [
+  ["2020-11-24", "Change of spelling of MA-KHE, MA-KHN, MA-TAR; Deletion of an asterisk of the local variation of MA-CAS; Update List Source"],
+  ["2019-04-09", "Correction of parent subdivision of MA-CAS, MA-SET, MA-SIK; Typographical correction of MA-03"],
+  ["2018-11-26", "Change of spelling of MA-05; Change of (EH) to (EH-partial) for MA-ESM; Correction of the romanization system label"],
+  ["2018-04-20", "Modification of remark part 2; deletion of regions MA-01 to MA-16; addition of new regions MA-01 to MA-12; change of spelling of MA-AGD, MA-BES, MA-ESM, MA-FAH, MA-FES, MA-JRA, MA-KES, MA-OUD; change of category name from prefecture to province for MA-AOU, MA-FAH, MA-TET; addition of prefectures MA-MAR, MA-MDF; deletion of prefectures, MA-MMD, MA-MMN, MA-SYB; addition of provinces MA-BRR, MA-DRI, MA-FQH, MA-GUF, MA-MID, MA-OUZ, MA-REH, MA-SIF, MA-SIL, MA-SIB, MA-TAF, MA-TIN, MA-YUS; change of parent subdivision for MA-AGD, MA-AOU, MA-FES, MA-INE, MA-MEK, MA-MOH, MA-OUJ, MA-RAB, MA-SAL, MA-SKH, MA-ASZ, MA-AZI, MA-BEM, MA-BER, MA-BES, MA-BOD, MA-BOM, MA-CHI, MA-CHT, MA-ERR, MA-ESI, MA-ESM, MA-FIG, MA-GUE, MA-HAJ, MA-HAO, MA-HOC, MA-IFR, MA-JDI, MA-JRA, MA-KEN, MA-KES, MA-KHE, MA-KHN, MA-KHO, MA-LAA, MA-MED, MA-MOU, MA-NAD, MA-NOU, MA-OUA, MA-OUD, MA-SAF, MA-SEF, MA-SET, MA-SIK, MA-TAI, MA-TAR, MA-TAT, MA-TIZ, MA-TNT, MA-ZAG; addition of (EH) to MA-LAA; addition of (EH-partial) to MA-ASZ, MA-TNT; update List Source"],
+  ["2014-11-03", "Change spelling of MA-14; update List Source"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, addition of names in administrative languages"]
+],
+"MC": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2011-12-13", "Administrative subdivisions addition"]
+],
+"MD": [
+  ["2019-02-15", "Modification of the French short name lower case"],
+  ["2017-11-23", "Update List Source"],
+  ["2015-08-04", "Correction of the administrative language codes from mo, mol to ro, ron"],
+  ["2014-11-03", "Change subdivision name of MD-BD"],
+  ["2010-06-30", "Consistency between ISO 3166-1 and ISO 3166-2, addition of names in administrative languages, and update of the administrative structure and of the list source"],
+  ["2009-01-07", "Change of short name"],
+  ["2008-09-09", "Correction of administrative language from Romanian (ro, ron) to Moldavian (mo, mol)"],
+  ["2008-04-08", "Change of short name"]
+],
+"ME": [
+  ["2023-11-23", "Addition of municipality ME-25; Update List Source"],
+  ["2020-11-24", "Update List Source; Correction of the Code Source"],
+  ["2019-11-22", "Addition of municipality ME-24; Update List Source"],
+  ["2018-03-26", "Deletion of remark part 2"],
+  ["2018-03-26", "Addition of the alpha 3 administrative language code cnr. Modification of remark part 1"],
+  ["2015-11-27", "Correction of quotation marks in the remark"],
+  ["2015-02-26", "Correction of the Remarks to Parts 1 and 2 concerning the language code “001” to read “The language code \"001\" refers to the administrative language “Montenegrin” that has not been assigned an ISO 639 language code.”"],
+  ["2014-11-03", "Add two municipalities ME-22 and ME-23"],
+  ["2011-12-13", "Local generic administrative term addition and suppression of the comment"],
+  ["2008-04-08", "Change of full name"]
+],
+"MF": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2015-02-26", "Correction of the OBP entry error as follows: deletion of “Saint-Martin, partie nord de” in the French name field for Territory"],
+  ["2013-02-06", "Correct spelling error in the French remarks"],
+  ["2007-09-21", "Add new entry"]
+],
+"MG": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"],
+  ["2008-04-08", "Inclusion of English as official language in Article 4 of the Constitution of Madagascar, April 2007"]
+],
+"MH": [
+  ["2019-02-15", "Modification of the French short name lower case"],
+  ["2017-11-23", "Change of spelling of subdivision name in mah of MH-ALK, MH-ALL, MH-ARN, MH-EBO, MH-JAB, MH-JAL, MH-KWA, MH-LIB, MH-MAJ, MH-MAL, MH-MEJ, MH-MIL, MH-NMK, MH-NMU, MH-RON, MH-UTI, MH-WTH, WTJ; in mah/eng of MH-ENI, MH-KIL; update List Source"],
+  ["2014-11-03", "Spelling changes to MH-ENI, MH-KIL, MH-NMK and MH-UTI; update the List Source"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, addition of names in administrative languages"]
+],
+"MK": [
+  ["2020-03-02", "Addition of the article \"the\" before the full name"],
+  ["2020-03-02", "Deletion of municipality MK-85; Change of subdivision code from MK-02 to MK-802, MK-03 to MK-201, MK-04 to MK-501, MK-05 to MK-401, MK-06 to MK-601, MK-07 to MK-402, MK-08 to MK-602, MK-10 to MK-403, MK-11 to MK-404, MK-12 to MK-301, MK-13 to MK-101, MK-14 to MK-202, MK-16 to MK-603, MK-18 to MK-405, MK-19 to MK-604, MK-20 to MK-102, MK-21 to MK-303, MK-22 to MK-304, MK-23 to MK-203, MK-24 to MK-103, MK-25 to MK-502, MK-26 to MK-406, MK-27 to MK-503, MK-30 to MK-605, MK-32 to MK-806, MK-33 to MK-204, MK-34 to MK-807, MK-35 to MK-606, MK-36 to MK-104, MK-37 to MK-205, MK-40 to MK-307, MK-41 to MK-407, MK-42 to MK-206, MK-43 to MK-701, MK-44 to MK-702, MK-45 to MK-504, MK-46 to MK-505, MK-47 to MK-703, MK-48 to MK-704, MK-49 to MK-105, MK-50 to MK-607, MK-51 to MK-207, MK-52 to MK-308, MK-53 to MK-506, MK-54 to MK-106, MK-55 to MK-507, MK-56 to MK-408, MK-58 to MK-310, MK-59 to MK-810, MK-60 to MK-208, MK-61 to MK-311, MK-62 to MK-508, MK-63 to MK-209, MK-64 to MK-409, MK-65 to MK-705, MK-66 to MK-509, MK-67 to MK-107, MK-69 to MK-108, MK-70 to MK-812, MK-71 to MK-706, MK-72 to MK-312, MK-73 to MK-410, MK-74 to MK-813, MK-75 to MK-608, MK-76 to MK-609, MK-78 to MK-313, MK-80 to MK-109, MK-81 to MK-210, MK-82 to MK-816, MK-83 to MK-211; Typographical correction of subdivision name of MK-816, addition of municipality MK-801, MK-803, MK-804, MK-805, MK-808, MK-809, MK-811, MK-814, MK-815, MK-817; Change of subdivision name of MK-304, MK-607; Update List Source; Update Code Source"],
+  ["2019-03-13", "Change of the short and full name"],
+  ["2015-11-27", "Deletion of municipalities MK-01, MK-09, MK-15, MK-17, MK-28, MK-29, MK-31, MK-38, MK-39, MK-57, MK-68, MK-77, MK-79, MK-84; deletion of remark; change romanization system; addition of municipality MK-85; update List Source"],
+  ["2011-12-13", "Alphabetical re-ordering"]
+],
+"ML": [
+  ["2017-11-23", "Addition of regions ML-9, ML-10; update List Source"]
+],
+"MM": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of spelling of MM-07, MM-05; update list source"],
+  ["2014-11-03", "Change subdivision category divisions to regions; change spellings of MM-05 and MM-07; add one union territory MM-18"],
+  ["2011-12-13", "Addition of local generic administrative terms, source list update and addition of a comment"],
+  ["2011-07-14", "Official name change of long name"],
+  ["2011-06-12", "Official name change of long name"]
+],
+"MN": [
+  ["2018-11-26", "Correction of the romanization system label"]
+],
+"MO": [
+  ["2017-11-23", "Modification of remark part 2"]
+],
+"MP": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"MQ": [
+  ["2022-11-29", "Modification of remark part 2"],
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"MR": [
+  ["2019-11-22", "Deletion of the romanization system for MR-13, MR-14, MR-15 in fra"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Addition of regions MR-13, MR-14, MR-15; deletion of district MR-NKC; update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"MS": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"MT": [
+  ["2020-11-24", "Correction of subdivision category in mlt"],
+  ["2015-11-27", "Correction of quotation marks in the List Source"]
+],
+"MU": [
+  ["2020-11-24", "Deletion of city MU-BR, MU-CU, MU-PU, MU-QB, MU-VP; Update List Source; Correction of the Code Source"]
+],
+"MV": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-11-26", "Change of spelling in div of MV-00, MV-02, MV-04, MV-14, MV-17, MV-26, MV-27, MV-28; Change of spelling in eng of MV-00, MV-01, MV-02, MV-03, MV-04, MV-05, MV-07, MV-08, MV-12, MV-13, MV-14, MV-17, MV-20, MV-23, MV-24, MV-25, MV-26, MV-27, MV-28, MV-29; Addition of local variation of MV-00, MV-01, MV-02, MV-03, MV-04, MV-05, MV-07, MV-08, MV-12, MV-13, MV-14, MV-17, MV-20, MV-23, MV-24, MV-25, MV-26, MV-27, MV-28, MV-29; Change of category name from capital to city for MV-MLE; Change of category name from administrative atoll to city for MV-01; Removal of parent subdivision of MV-MLE, MV-00, MV-01, MV-02, MV-03, MV-04, MV-05, MV-07, MV-08, MV-12, MV-13, MV-14, MV-17, MV-20, MV-23, MV-24, MV-25, MV-26, MV-27, MV-28, MV-29; Deletion of provinces MV-CE, MV-NC, MV-NO, MV-SC, MV-SU, MV-UN and. MV-US; Update List Source"],
+  ["2016-11-15", "Change of spelling of MV-05"],
+  ["2011-12-13", "Administrative re-organization, addition of local generic administrative terms, language adjustment and source list update"]
+],
+"MW": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2010-06-30", "Addition of the country code prefix as the first code element, addition of names in administrative languages, typographical error correction, update of the administrative structure and of the list source"]
+],
+"MX": [
+  ["2022-11-29", "Change of subdivision category from federal district to federal entity; Update List Source"],
+  ["2017-11-23", "Typographical correction of MX-CMX; update List source"],
+  ["2016-11-15", "Change of subdivision code from MX-DIF to MX-CMX; change of name of MX-CMX, MX-COA, MX-MIC, MX-VER; addition of local variation of MX-COA, MX-MIC, MX-VER; update list source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-04", "Update List Source"]
+],
+"NA": [
+  ["2020-11-24", "Change of subdivision name of NA-KA; Change of local variation of NA-KA; Addition of local variation of NA-KA; Update List Source"],
+  ["2016-11-15", "Addition of local variation of NA-KA; update list source"],
+  ["2014-11-03", "Delete 1 region NA-OK; add two regions NA-KE and NA-KW; change subdivision name of NA-CA"]
+],
+"NC": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"NE": [
+  ["2014-11-03", "Change subdivision category from department to region; update List Source"]
+],
+"NF": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"NG": [
+  ["2014-11-03", "Change spelling of NG-NA; update List Source"],
+  ["2010-06-30", "Consistency between ISO 3166-1 and ISO 3166-2, addition of names in administrative languages"],
+  ["2008-09-09", "Deletion of French (fr, fra) as an administrative language"]
+],
+"NI": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-04-20", "Change of subdivision name of NI-AN, NI-AS; update List Source"]
+],
+"NL": [
+  ["2023-04-04", "Change of the short name"],
+  ["2011-12-13", "Update resulting from the addition of the administrative readjustment and source list update"],
+  ["2011-07-14", "Correct the English name to Sint Eustatius in alignment with UNTERM"],
+  ["2011-06-12", "Correct the English name to Sint Eustatius in alignment with UNTERM"],
+  ["2010-12-15", "Add Bonaire, Saint Eustatius and Saba Islands"]
+],
+"NO": [
+  ["2020-11-24", "Deletion of county NO-01, NO-02, NO-04, NO-05, NO-06, NO-07, NO-08, NO-09, NO-10, NO-12, NO-14, NO-19, NO-20; Addition of county NO-30, NO-34, NO-38, NO-42, NO-46, NO-54; Addition of county NO-50 in sma; Update List Source"],
+  ["2019-04-09", "Change of subdivision code from NO-23 to NO-50"],
+  ["2018-11-26", "Deletion of counties NO-16 and NO-17; Addition of county NO-23; Update List Source"],
+  ["2011-12-13", "Alphabetical re-ordering"]
+],
+"NP": [
+  ["2023-11-23", "Change of subdivision name of NP-P1; Update List Source"],
+  ["2022-11-29", "Deletion of development regions NP-1, NP-2, NP-3, NP-4, NP-5; Change of subdivision name of NP-P4, NP-P6 in nep; Change of subdivision name of NP-P2, NP-P7 in eng and nep; Change of subdivision name of NP-P3 in eng; Addition of location variation for NP-2 in eng and nep; Modification of local variation for NP-P7 in eng and nep; Deletion of zones NP-BA, NP-BH, NP-DH, NP-GA, NP-JA, NP-KA, NP-KO, NP-LU, NP-MA, NP-ME, NP-NA, NP-RA, NP-SA, NP-SE: Update List Source; Modification of remark part 2"],
+  ["2021-11-25", "Change of spelling of NP-P5; Modification of remark part 2; Update List Source"],
+  ["2021-01-20", "Change of the full name"],
+  ["2020-11-24", "Change of subdivision name of NP-P3, NP-P7; Addition of local variation of NP-P3, NP-P7; Update List Source"],
+  ["2019-11-22", "Update Code Source"],
+  ["2018-11-26", "Correction of the romanization system label; Addition of provinces NP-P1, NP-P2, NP-P3, NP-P4, NP-P5, NP-P6, NP-P7; Addition of local variation for NP-P4 and NP-P6; Update List Source; Addition of remark"],
+  ["2011-12-13", "First level prefix addition, language adjustment, comment addition, deletion of the romanization system and source list update"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element"],
+  ["2008-09-09", "Modification of the formal name"]
+],
+"NR": [
+  ["2026-08-26", "Modification from Nauru to Naoero"],
+  ["2017-11-23", "Change of subdivision name of NR-05; addition of local variation of NR-05, update List Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2011-12-13", "Local generic administrative term addition"]
+],
+"NU": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2011-07-14", "Correct the long name which was incorrect"],
+  ["2011-06-12", "Correct the long name which was incorrect"]
+],
+"NZ": [
+  ["2023-11-23", "Deletion of the space before the dash of NZ-AUK in mri"],
+  ["2022-11-29", "Change of subdivision name of NZ-AUK, NZ-BOP, NZ-STL, NZ-GIS, NZ-HKB, NZ-NTL, NZ-WTC in mri; Change of subdivision name of NZ-WGN, NZ-MWT in eng and mri; Addition of subdivision name for NZ-WKO in eng; Addition of subdivision name for NZ-TAS in mri; Update List Source"],
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2015-11-27", "Deletion of all unitary authorities; deletion of islands NZ-N, NZ-S; Change of subdivision name of NZ-GIS, NZ-MBH, NZ-NSN, NZ-TAS, change of subdivision category from regional council to region; update List Source"],
+  ["2014-11-03", "Change subdivision category of NZ-AUK"],
+  ["2010-06-30", "Addition of the country code prefix as the first code element, addition of names in administrative languages, update of the administrative structure and of the list source"]
+],
+"OM": [
+  ["2015-11-27", "Change of subdivision category from region to governate for OM-BA, OM-DA, OM-SH, OM-WU, OM-ZA; change of subdivision code from OM-BA to OM-BJ, from OM-SH to OM-SJ; change of spelling of OM-BJ, OM-SJ; addition of governorates OM-BS, OM-SS; addition of local variations of OM-MA, OM-ZU; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"PA": [
+  ["2022-11-29", "Change of spelling of subdivision name of PA-NB; Update List Source"],
+  ["2021-11-25", "Addition of indigenous region PA-NT; Update List Source"],
+  ["2017-11-23", "Change of subdivision name of PA-KY; addition of local variation of PA-KY, update List Source"],
+  ["2014-11-03", "Add 1 province PA-10; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"PE": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2014-11-03", "Change Subdivision categories from department and constitutional province to region; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"PF": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2007-09-21", "Delete the Clipperton Island"]
+],
+"PG": [
+  ["2014-11-03", "Add two provinces PG-HLA and PG-JWK; change subdivision name of PG-SAN; update List Source"],
+  ["2014-03-03", "Add \"the\" before the English full name"],
+  ["2013-05-10", "UN notification of full name"],
+  ["2011-12-13", "Administrative readjustment, local generic administrative term addition and source list and source code update"]
+],
+"PH": [
+  ["2023-11-23", "Deletion of province PH-MAG; Addition of province PH-MGN, PH-MGS"],
+  ["2020-11-24", "Change of subdivision name of PH-COM in eng; Deletion of subdivision name of PH-COM in tgl; Update List Source ; Correction of the Code Source"],
+  ["2015-11-27", "Addition of province PH-DVO"],
+  ["2010-06-30", "Addition of the country code prefix as the first code element, update of the administrative structure and of the list source"]
+],
+"PK": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2019-11-22", "Deletion of territory PK-TA; Update List Source"],
+  ["2017-11-23", "Change of spelling of category name from ilaqa to ‘alāqahilaqa, from suba to sūbah, from wafaqi dar-ul-hakumat ka ilaqa to wafāqī dār al ḩikūmat ‘alāqah; change of subdivision name of PK-JK (eng & urd); addition of local variation of PK-JK in eng; update List Source"],
+  ["2015-11-27", "Addition of romanization system for urd"],
+  ["2011-12-13", "Name change, language readjustment and source list update"]
+],
+"PL": [
+  ["2023-11-23", "Change of spelling of PL-04, PL-28; Update Code Source and List Source"],
+  ["2018-11-26", "Change of category name from province to voivodship in eng and from région to voïvodie in fra; Change of subdivision code from PL-DS to PL-02, PL-KP to PL-04, PL-LB to PL-08, PL-LD to PL-10, PL-LU to PL-06, PL-MA to PL-12, PL-MZ to PL-14, PL-OP to PL-16, PL-PD to PL-20, PL-PK to PL-18, PL-PM to PL-22, PL-SK to PL-26, PL-SL to PL-24, PL-WN to PL-28, PL-WP to PL-30 and PL-ZP to PL-32; Update List Source; Update Code Source"],
+  ["2011-12-13", "Alphabetical re-ordering and source list update"]
+],
+"PM": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"PN": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"PR": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"PS": [
+  ["2015-11-27", "Addition of romanization system for ara; change of spelling of category name in ara; change of spelling of PS-QQA, PS-JRH, PS-RBH; update List Source"],
+  ["2013-02-06", "UN notification of full name"],
+  ["2011-12-13", "Administrative division taken into account"],
+  ["2008-04-08", "Correction of local name"]
+],
+"PT": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"PW": [
+  ["2016-11-15", "Change of spelling of PW-050 in eng, pau; update list source"]
+],
+"QA": [
+  ["2017-11-23", "Addition of municipality QA-SH"],
+  ["2011-12-13", "Update resulting from the addition of names in administrative languages, and update of the administrative structure and of the list source"]
+],
+"RE": [
+  ["2022-11-29", "Modification of remark part 2"],
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2007-09-21", "Delete the French scattered Indian Ocean Islands"]
+],
+"RO": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"RS": [
+  ["2020-11-24", "Addition of an asterisk to RS-KM, RS-VO; Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, administrative update"]
+],
+"RU": [
+  ["2021-11-25", "Correction of language from ‘urd’ to ‘rus’ for RU-PSK, RU-ROS, RU-PRI"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2010-06-30", "Update of the administrative structure and of the list source"]
+],
+"RW": [
+  ["2016-11-15", "Change of subdivision category from town council to city; change of spelling of category name in kin"],
+  ["2015-11-27", "Change of spelling of RW-01, RW-02, RW-03, RW-04, RW-05; addition of category name in kin; update List Source"]
+],
+"SA": [
+  ["2018-11-26", "Change of subdivision category from province to region"],
+  ["2014-11-03", "Change subdivision names of SA-02, SA-03 and SA-09; update List Source"],
+  ["2011-12-13", "Alphabetical re-ordering"]
+],
+"SB": [
+  ["2019-02-15", "Modification of the French short name lower case"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the English short name lower case with UNTERM"],
+  ["2014-11-03", "Update List Source"]
+],
+"SC": [
+  ["2020-11-24", "Addition of district SC-26, SC-27; Update List Source"],
+  ["2013-02-06", "Correct the local language code for the local short name"],
+  ["2010-06-30", "Update of the administrative structure and languages and update of the list source"]
+],
+"SD": [
+  ["2020-11-24", "Typographical correction of subdivision name of SD-KN, SD-DC; Addition of local variation of SD-DC"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Additions of state SD-GK; change spelling of SD-NR, SD-NO, SD-DN, SD-KN, SD-DC; update List Source"],
+  ["2011-12-13", "Administrative adjustment and update"],
+  ["2011-08-09", "Correct numeric code after split"]
+],
+"SE": [
+  ["2011-12-13", "Name precision of the administrative division, Alphabetical re-ordering and source list update"]
+],
+"SH": [
+  ["2011-12-13", "Administrative subdivisions addition"],
+  ["2010-06-30", "Consistency between ISO 3166-1 and ISO 3166-2 for change of name"],
+  ["2010-02-22", "Change of name; Addition of islands given in Clauses 9 and 10"]
+],
+"SI": [
+  ["2022-11-29", "Change of spelling of SI-044, SI-197; Addition of category urban municipality; Change of category name from municipality to urban municipality for SI-011, SI-050, SI-052, SI-054, SI-061, SI-070, SI-080, SI-084, SI-085, SI-096, SI-112, SI-133; Update List Source"],
+  ["2021-11-25", "Addition of remark part 2"],
+  ["2020-11-24", "Correction of spelling for SI-065, SI-116, SI-169, SI-182, SI-204, SI-210; Deletion of asterisk from SI-212; Update List Source"],
+  ["2016-11-15", "Change of subdivision category from commune to municipality; addition of municipality SI-213"],
+  ["2014-11-03", "Add 1 commune SI-212; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and languages and update of the list source"]
+],
+"SJ": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"SL": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2019-11-22", "Addition of an asterisk to SL-NW; Update Code Source"],
+  ["2018-11-26", "Addition of province SL-NW; Update List Source"]
+],
+"SM": [
+  ["2020-11-24", "Change of spelling of SM-07; Addition of local variation for SM-07; Update List Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"SN": [
+  ["2010-06-30", "Update of the administrative structure and languages and update of the list source"]
+],
+"SO": [
+  ["2014-03-03", "Add \"the\" before the English full name"],
+  ["2013-07-11", "UN notification of full name"]
+],
+"SR": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"SS": [
+  ["2021-11-25", "Typographical correction of SS-BW (deletion of the extra space between el and Ghazal)"],
+  ["2014-12-18", "Deletion of the space after the short English name lower case"],
+  ["2011-12-13", "Addition of code and its administrative subdivisions to align ISO 3166-1 and ISO 3166-2"],
+  ["2011-08-09", "Assign code elements"]
+],
+"ST": [
+  ["2020-11-24", "Deletion of province ST-S; Change of subdivision category from province to autonomous region for ST-P; Addition of district ST-01, ST-02, ST-03, ST-04, ST-05, ST-06; Update List Source"]
+],
+"SV": [
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM; update of the remarks in French"],
+  ["2014-12-18", ""]
+],
+"SX": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2015-02-26", "Correction of the OBP entry error as follows: deletion of “Saint-Martin, partie sud de” in the French name field for Territory"],
+  ["2013-02-06", "Correct spelling error in the French remarks"],
+  ["2011-12-13", "Addition of code to align ISO 3166-1 and ISO 3166-2"],
+  ["2010-12-15", "Add new entry"]
+],
+"SY": [
+  ["2019-02-15", "Modification of the English short name lower case"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the English short name lower case with UNTERM"],
+  ["2014-11-03", "Update List Source"]
+],
+"SZ": [
+  ["2018-11-26", "Change of subdivision category from district to region; Update List Source"],
+  ["2018-07-16", "Change of the short name, full name and local short name in eng"]
+],
+"TC": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2015-02-26", "Correction of the OBP entry error as follows: addition of “Caicos Islands” to the English name field for Territory and “Îles Caicos” to the French name fields for Territory"]
+],
+"TD": [
+  ["2020-11-24", "Change of subdivision category region to province; Modification of spelling for TD-BA, TD-LO, TD-LR, TD-TA, TD-WF in ara; Addition of local variation for TD-BG in fra; Addition of subdivision name of TD-EE, TD-EO in ara; Update List Source"],
+  ["2014-11-03", "Add two regions TD-EE and TD-EO; correct spelling of TD-BA; delete TD-EN; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and languages and update of the list source"]
+],
+"TF": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2007-09-21", "Add the French scattered Indian Ocean Islands"]
+],
+"TG": [
+  ["2017-11-23", "Change of spelling of TG-S; update List Source"],
+  ["2016-11-15", "Change of spelling of TG-C; update list source"]
+],
+"TH": [
+  ["2018-11-26", "Correction of the romanization system label"]
+],
+"TJ": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2017-11-23", "Change of subdivision name of TJ-RA; change of spelling of category name in eng, tgk; update List Source; modification of the English remark part 2"],
+  ["2016-11-15", "Modification of the remark part 2; addition of category name Districts Under Republic Administration in eng, fra, tgk; addition of Districts Under Republic Administration TJ-RA; update list source"],
+  ["2015-02-12", "Removed the reference to Dushanbe in remark part 2; correct spelling of DU"],
+  ["2014-11-03", "Add 1 capital territory TJ-DU"]
+],
+"TK": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2016-07-25", "Addition of the alpha 3 administrative language code tkl"]
+],
+"TL": [
+  ["2018-11-26", "Change of subdivision category name from district to municipality; Addition of category name in tet; Change of category name from district to special administrative region for TL-OE ; Change of spelling in por of TL-OE ; Change of spelling of TL-LA; Addition of local variation of TL-OE; Update List Source"],
+  ["2011-12-13", "Update of the language adjustment and source list update"]
+],
+"TM": [
+  ["2010-06-30", "Update of the administrative structure and update of the list source"]
+],
+"TN": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2015-11-27", "Correction of the local short name; change of spelling of TN-12, TN-73, TN-82; update List Source"],
+  ["2011-12-13", "Toponym evolution, alphabetical re-ordering and source list update"]
+],
+"TR": [
+  ["2022-07-11", "Change of the short and full name"],
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2011-12-13", "Toponym evolution and source list update"]
+],
+"TT": [
+  ["2020-11-24", "Change of category name from municipality to borough for TT-ARI, TT-CHA, TT-PTF; Change of subdivision category name from municipality to city for TT-POS, TT-SFO; Update List Source"],
+  ["2015-11-27", "Deletion of regions TT-ETO, TT-RCM, TT-WTO; addition of region TT-MRC; addition of one ward TT-TOB; update List Source"]
+],
+"TV": [
+  ["2016-11-15", "Change of spelling of TV-NMG; update List Source"],
+  ["2009-03-03", "Addition of administrative language Tuvaluan (-, tvl)"]
+],
+"TW": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2016-11-15", "Change of subdivision category from municipality to city and district to county; update List Source"],
+  ["2015-11-27", "Addition of category name for special municipality in zho; change of spelling of TW-ILA; deletion of districts TW-KHQ, TW-TNQ, TW-TPQ, TW-TXQ; addition of districts TW-KIN,TW-LIE and special municipality TW-NWT; change of subdivision category from municipalities to special municipalities for TW-TXG, TW-TNN; change of subdivision category from district to special municipality for TW-TAO; update List Source"]
+],
+"TZ": [
+  ["2019-02-15", "Modification of the English and French short name lower case"],
+  ["2018-11-26", "Addition of region TZ-31; Update List Source"],
+  ["2014-11-03", "Add 4 regions TZ-27 to TZ-30; update List Source"]
+],
+"UA": [
+  ["2018-11-26", "Correction of the romanization system label"],
+  ["2014-11-03", "Update subdivision name of UA-43; update List Source"]
+],
+"UG": [
+  ["2020-11-24", "Addition of district UG-237, UG-335, UG-336, UG-337, UG-433, UG-434, UG-435; Change of spelling of UG-220; Removal of an asterisk from UG-125, UG-126, UG-233, UG-234, UG-235, UG-236, UG-331, UG-332, UG-333, UG-334, UG-427, UG-428, UG-429, UG-430, UG-431, UG-432"],
+  ["2018-11-26", "Addition of districts UG-126, UG-235, UG-236, UG-333, UG-334, UG-432; Update List Source"],
+  ["2017-11-23", "Addition of districts UG-125, UG-233, UG-234, UG-331, UG-332, UG-427, UG-428, UG-429, UG-430, UG-431; update List Source"],
+  ["2016-11-15", "Update Code Source; update List Source; change of parent subdivision of UG-325; deletion of asterisks from districts; change of subdivision code from UG-114 to UG-115, UG-115 to UG-116, UG-116 to UG-114, UG-218 to UG-220, UG-219 to UG-221, UG-220 to UG-222, UG-221 to UG-223, UG-222 to UG-224, UG-223 to UG-218, UG-224 to UG-219, UG-314 to G-315, UG-315 to UG-318, UG-316 to UG-319, UG-317 to UG-314, UG-318 to UG-317, UG-319 to UG-316, UG-325 to UG-420, UG-326 to UG-325, UG-327 to UG-326, UG-328 to UG-327, UG-329 to UG-328, UG-330 to UG-329, UG-331 to UG-330, UG-416 to UG-417, UG-417 to UG-418, UG-418 to UG-419, UG-419 to UG-416, UG-420 to UG-421, UG-421 to UG-22, G-422 to UG-423, UG-423 to UG-424, UG-424 to UG-425, UG-425 to UG-426"],
+  ["2014-11-03", "Add 32 districts UG-117 to UG- 124, UG-225 to UG-232 , UG-322 to UG-331 and UG-420 to UG-425; change subdivision category from district to city for UG-102"],
+  ["2010-02-19", "Addition of the country code prefix as the first code element, administrative update, alphabetical re-ordering"]
+],
+"UM": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"US": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the English and French short names upper and lower case with UNTERM; update of the remarks in French"],
+  ["2014-11-03", "Update List Source"]
+],
+"UY": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-11-03", "Update List Source"]
+],
+"UZ": [
+  ["2020-11-24", "Addition of an asterisk to region UZ-XO; Correction of the Code Source"]
+],
+"VA": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2014-12-18", "Alignment of the English and French short names upper and lower case with UNTERM"]
+],
+"VC": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM"],
+  ["2014-11-03", "Update List Source"]
+],
+"VE": [
+  ["2024-02-29", "Change of short name upper case: replace the parentheses with a coma"],
+  ["2020-11-24", "Change of subdivision name of VE-X; Update List Source; Correction of the Code Source"],
+  ["2015-11-27", "Change of spelling of category name in fra and spa"],
+  ["2014-12-18", "Alignment of the English and French short names upper and lower case with UNTERM; update of the remarks in French"],
+  ["2010-02-19", "Change of short form country name in accordance with ISO 3166-1 NL VI-5 (2009-03-03)"],
+  ["2009-03-03", "Change of short name"]
+],
+"VG": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"VI": [
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"VN": [
+  ["2020-11-24", "Change of spelling of VN-CT, VN-DN, VN-HN, VN-HP, VN-SG; Update List Source"],
+  ["2014-11-03", "Delete subdivision VN-15; change spelling for all the provinces except for VN-28, VN-30, VN-41 and VN-44; update List Source"],
+  ["2013-02-06", "Correct spelling error in French long name"],
+  ["2011-12-13", "Administrative adjustment update, typo corrections and source list update"]
+],
+"WF": [
+  ["2018-11-26", "Modification of remark part 2"],
+  ["2015-11-27", "Addition of administrative precinct WF-AL, WF-SG, WF-UV; update List Source code source and categories"]
+],
+"WS": [
+  ["2015-11-27", "Update List Source"],
+  ["2014-12-18", "Alignment of the French short name lower case with UNTERM; update of the remarks in French"],
+  ["2014-11-03", "Update List Source"]
+],
+"YE": [
+  ["2020-11-24", "Correction of the Code Source"],
+  ["2016-11-15", "Change of spelling of YE-AB; update list source"],
+  ["2015-11-27", "Change of subdivision name of YE-DA, YE-AD, YE-BA, YE-AM, YE-MA; addition of governorate YE-SU; addition of romanisation system of YE-RA; update List Source"],
+  ["2014-11-17", "Change spelling for YE-SA; update List Source"],
+  ["2010-06-30", "Update of the administrative structure and its alphabetical order and update of the list source"]
+],
+"YT": [
+  ["2022-11-29", "Modification of remark part 2"],
+  ["2018-11-26", "Modification of remark part 2"]
+],
+"ZA": [
+  ["2020-03-02", "Change of subdivision code from ZA-GT to ZA-GP, ZA-NL to ZA-KZN; Update Code Source"]
+],
+"ZM": [
+  ["2020-11-24", "Addition of an asterisk to ZM-01 to ZM-10; Correction du Code Source"],
+  ["2015-11-27", "Update List Source and Code Source"],
+  ["2014-11-03", "Add 1 province ZM-10; update List Source and Code Source"]
+],
+"ZW": [
+  ["2015-11-27", "Update List Source"]
+]
+}
+}

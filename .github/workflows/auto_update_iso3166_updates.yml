@@ -18,15 +18,17 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        #actions pinned to the commit SHA of their major tag, so a retagged/moved
+        #tag can't silently change what runs in CI
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.11'
 
       - name: Set up Chromedriver
-        uses: nanasess/setup-chromedriver@v3
+        uses: nanasess/setup-chromedriver@e913548694400f275b4070efcd90f47dbbc8914c # v3
 
       - name: Start Chromedriver
         run: |
@@ -43,8 +45,6 @@ jobs:
           fi
 
       - name: Run ISO 3166 updates export script
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           mkdir -p /tmp/iso3166-updates-output
           python3 iso3166_updates_export/main.py \
@@ -152,7 +152,7 @@ jobs:
                        "(.github/workflows/auto_update_iso3166_updates.yml) workflow. The newly exported "
                        "`iso3166-updates.json` contains changes compared to the existing file in "
                        "the repository and has been applied to both `iso3166_updates/iso3166-updates.json` "
-                       "and `tests/iso3166-updates.json`.")
+                       "and `tests/test-iso3166-updates.json`.")
           lines.append("")
           lines.append("---")
           lines.append("")
@@ -265,7 +265,7 @@ jobs:
               gh_out.write(f"old_version={old_version}\n")
               gh_out.write(f"new_version={new_version}\n")
               # Create a short one-line title
-              gh_out.write(f"pr_title=chore: automated ISO 3166 data update, bump to v{new_version} ({today})\n")
+              gh_out.write(f"pr_title=Automated ISO 3166 Updates - {today}\n")
           PYEOF
 
       - name: Copy updated JSON files into repository
@@ -305,8 +305,11 @@ jobs:
         run: |
           python3 - <<'PYEOF'
           import os
+          import re
 
           old_version = os.environ["OLD_VERSION"]
+          # only match the whole version, not e.g "1.8.8" inside "11.8.81" or a dependency pin
+          version_pattern = re.compile(r"(?<![\d.])" + re.escape(old_version) + r"(?![\d.])")
           new_version = os.environ["NEW_VERSION"]
 
           # Files where the current package version is referenced and must be kept in sync.
@@ -324,17 +327,17 @@ jobs:
                   continue
               with open(path, "r", encoding="utf-8") as f:
                   content = f.read()
-              if old_version not in content:
+              if not version_pattern.search(content):
                   print(f"WARNING: version {old_version} not found in {path}, skipping")
                   continue
               with open(path, "w", encoding="utf-8") as f:
-                  f.write(content.replace(old_version, new_version))
+                  f.write(version_pattern.sub(new_version, content))
               print(f"Bumped {path}: {old_version} -> {new_version}")
           PYEOF
 
       - name: Create Pull Request
         if: steps.compare.outputs.has_changes == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "chore: update iso3166-updates.json and bump to v${{ steps.compare.outputs.new_version }}"
