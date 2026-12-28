@@ -15,8 +15,8 @@ JSON_DATA_FILEPATHS = [
     os.path.join(REPO_ROOT, "iso3166_updates", "iso3166-updates.json"),
     os.path.join(REPO_ROOT, "tests", "test-iso3166-updates.json")
 ]
-CSV_DATA_FILEPATH = os.path.join(REPO_ROOT, "iso3166-updates.csv")
-XML_DATA_FILEPATH = os.path.join(REPO_ROOT, "iso3166-updates.xml")
+CSV_DATA_FILEPATH = os.path.join(REPO_ROOT, "iso3166_updates_export", "export_files", "iso3166-updates.csv")
+XML_DATA_FILEPATH = os.path.join(REPO_ROOT, "iso3166_updates_export", "export_files", "iso3166-updates.xml")
 
 #regex to extract the ISO 3166-1 alpha-2 code embedded in an ISO OBP source URL,
 #non-OBP sources (newsletters/archive links) carry no country code and are skipped

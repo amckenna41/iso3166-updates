@@ -1,0 +1,5 @@
+[report]
+# ponytail: command line entry points & verbose-only print blocks, no logic to test
+exclude_also =
+    if __name__ == .__main__.:
+    if \(?verbose\)?:

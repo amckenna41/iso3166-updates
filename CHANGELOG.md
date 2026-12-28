@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Offline tests for the export scripts, raising test coverage from 76% to 90%: export filenames and per-country files, remarks, manual corrections, year filters and merging update files (`utils.py`); the Selenium scraper with a fake driver serving a saved OBP page; and the full `get_iso3166_updates` pipeline with its Wikipedia and ISO scrapers mocked. A `.coveragerc` excludes command-line entry points and verbose-only `print` blocks
+
+### Changed
+- The exported CSV and XML (`iso3166-updates.csv`, `iso3166-updates.xml`) moved from the repository root to `iso3166_updates_export/export_files/`; the data-integrity tests and the auto-update workflow use the new location
+- Changes to only Markdown files in `iso3166_updates/` (e.g. its README) no longer trigger a TestPyPI/PyPI deployment
+- The actions in `build_test.yml` are pinned to exact commit SHAs, like the other workflows
+- `.gitignore` ignores key and credential files (`.env.*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `.pypirc`, service-account and credentials JSON)
+
 ## [1.9.1] - 2026-12-28
 
 ### Changed

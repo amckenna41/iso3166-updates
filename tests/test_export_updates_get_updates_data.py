@@ -8,6 +8,7 @@ import warnings
 from fake_useragent import UserAgent
 from pandas.testing import assert_frame_equal
 import unittest
+from unittest.mock import patch
 unittest.TestLoader.sortTestMethodsUsing = None
 warnings.simplefilter("ignore", ResourceWarning)
 
@@ -357,3 +358,66 @@ class ISO3166_Refresh_Snapshot_Tests(unittest.TestCase):
         #a page saved before its table loaded doesn't wipe the country's rows
         self.assertEqual(snapshot["updates"]["DE"], old_de)
         self.assertIn("skipped", summary[-1])
+
+class FakeDriver:
+    """ Stand-in for a Selenium driver that serves a saved OBP page, so the scraper runs without Chrome or the network. """
+    def __init__(self, page_source, title="Andorra"):
+        self.page_source, self.title, self.urls, self.quit_called = page_source, title, [], False
+    def get(self, url):
+        self.urls.append(url)
+    def execute_script(self, script):
+        return "complete"
+    def find_element(self, by, value):
+        return object()
+    def quit(self):
+        self.quit_called = True
+
+class ISO3166_Selenium_Offline_Tests(unittest.TestCase):
+    """ Testing get_updates_df_selenium parses a country's OBP page, using a fake driver. """
+    page = """<html><h3>Change history of country code</h3><table>
+        <tr><th>Effective date of change</th><th>Short description of change (en)</th><th>Short description of change (fr)</th></tr>
+        <tr><td>2015-11-27</td><td>Update "List Source"</td><td>Mise à jour</td></tr>
+        <tr><td>2014-11-03</td><td>Change of name of AD-02 (remark part 1).</td><td>Modification</td></tr></table>
+        <div class="core-view-summary">
+        <div class="core-view-line"><div class="core-view-field-name">Remark part 1</div><div class="core-view-field-value">Remark   text.</div></div>
+        <div class="core-view-line"><div class="core-view-field-name">Short name</div><div class="core-view-field-value">ANDORRA</div></div>
+        </div></html>"""
+
+    def setUp(self):
+        patcher = patch("iso3166_updates_export.get_updates_data.time.sleep")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_get_updates_df_selenium_offline(self):
+        """ Testing the parsed updates, remarks & driver handling of the Selenium scraper. """
+        source = "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AD."
+#1.) updates & remarks parsed from the page of a driver passed in, which is left open
+        driver = FakeDriver(self.page)
+        df, remarks = get_updates_df_selenium("AND", driver, verbose=True)
+        self.assertEqual(driver.urls, ["https://www.iso.org/obp/ui/en/#iso:code:3166:AD"])
+        self.assertEqual(df["Change"].tolist(), ["Update 'List Source'.", "Change of name of AD-02 (remark part 1)."])
+        self.assertEqual(df["Date Issued"].tolist(), ["2015-11-27", "2014-11-03"])
+        self.assertEqual(set(df["Source"]), {source})
+        self.assertEqual(set(df["Description of Change"]), {""})
+        self.assertEqual(remarks["part1"], "Remark text")
+        self.assertFalse(driver.quit_called, "Expected a driver passed in to be left open.")
+#2.) a driver it creates itself is closed afterwards
+        created = FakeDriver(self.page)
+        with patch("iso3166_updates_export.get_updates_data.create_driver", return_value=created):
+            df, _ = get_updates_df_selenium("AD")
+        self.assertEqual(len(df), 2)
+        self.assertTrue(created.quit_called, "Expected the driver it created to be closed.")
+#3.) a page without a change history gives an empty dataframe
+        df, remarks = get_updates_df_selenium("AD", FakeDriver("<html><p>No table</p></html>"))
+        self.assertTrue(df.empty)
+        self.assertEqual(list(df.columns), ["Change", "Description of Change", "Date Issued", "Source"])
+        self.assertEqual(remarks, {})
+#4.) a bot check page raises ISOWebsiteBlockedError, still closing a driver it created
+        blocked = FakeDriver(self.page, title="Just a moment...")
+        with patch("iso3166_updates_export.get_updates_data.create_driver", return_value=blocked):
+            with self.assertRaises(ISOWebsiteBlockedError):
+                get_updates_df_selenium("AD")
+        self.assertTrue(blocked.quit_called)
+#5.) invalid country code
+        with self.assertRaises(ValueError):
+            get_updates_df_selenium("ZZZZ", FakeDriver(self.page))

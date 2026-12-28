@@ -47,6 +47,14 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
         testing the functionality for exporting the exported updates data to the JSON, CSV and XML.
     test_remove_duplicates:
         testing the functionality that removes duplicate objects from the dataframe export. 
+    test_export_updates_filenames_and_separate_files:
+        testing the export filenames for each alpha code & year option, and exporting each country to its own file.
+    test_add_remarks_data:
+        testing remarks are appended to the updates that mention them.
+    test_manual_updates:
+        testing the manual corrections, sorting, normalising and year filtering of the updates.
+    test_merge_update_files:
+        testing individually exported update files are merged into one file.
     test_export_to_csv_xml:
         testing the functionality that just exports an input JSON into XML and CSV.
     """
@@ -797,6 +805,110 @@ class ISO3166_Export_Updates_Utils_Tests(unittest.TestCase):
             for before, after in zip(updates, fixed[alpha2]):
                 if (alpha2, before["Date Issued"][:10]) not in targets:
                     self.assertEqual(before, after)
+
+    # @unittest.skip("")
+    def test_export_updates_filenames_and_separate_files(self):
+        """ Testing the export filenames for each alpha code & year option, and exporting each country to its own file. """
+        folder = self.test_export_folder
+        exists = lambda name: os.path.isfile(os.path.join(folder, name))
+        co_ec = {"CO": self.iso3166_data["CO"], "EC": self.iso3166_data["EC"]}
+#1.) nothing exported when every format is off, errors on empty or non-dict data
+        self.assertIsNone(export_updates(co_ec, export_folder=folder, export_json=False, export_csv=False, export_xml=False))
+        self.assertEqual(os.listdir(folder), [], "Expected no files exported.")
+        with self.assertRaises(ValueError):
+            export_updates({}, export_folder=folder)
+        with self.assertRaises(TypeError):
+            export_updates(["CO"], export_folder=folder)
+#2.) one file, named after the alpha codes or range & year option
+        for kwargs, filename in [
+                ({"alpha_codes": "CO,EC"}, "f_CO,EC.json"),
+                ({"alpha_codes_range": "CO-EC"}, "f_CO-EC.json"),
+                ({"year": ["2010"]}, "f_2010.json"),
+                ({"year": ["2010"], "year_greater_than": True}, "f_>2010.json"),
+                ({"year": ["2010"], "year_less_than": True}, "f_<2010.json"),
+                ({"year": ["2002", "2010"], "year_range": True}, "f_2002-2010.json"),
+                ({"year": ["2010"], "year_not_equal": True}, "f_<>2010.json")]:
+            export_updates(co_ec, export_folder=folder, export_filename="f", **kwargs)
+            self.assertTrue(exists(filename), f"Expected {filename} for {kwargs}.")
+#3.) a file per country in each format, holding only that country's updates
+        export_updates(co_ec, export_folder=folder, export_filename="sep", export_json=True, export_csv=True, export_xml=True, concat_updates=False)
+        for code in co_ec:
+            for ext in ("json", "csv", "xml"):
+                self.assertTrue(exists(f"sep_{code}.{ext}"), f"Expected sep_{code}.{ext}.")
+            with open(os.path.join(folder, f"sep_{code}.json"), encoding="utf-8") as f:
+                self.assertEqual(json.load(f), co_ec[code])
+            csv_df = pd.read_csv(os.path.join(folder, f"sep_{code}.csv"))
+            self.assertNotIn("Country Code", csv_df.columns)
+            self.assertEqual(len(csv_df), len(co_ec[code]))
+#4.) per country filenames with each year option
+        for kwargs, suffix in [({"year": ["2010"]}, "-2010"), ({"year": ["2010"], "year_greater_than": True}, "_>2010"),
+                ({"year": ["2010"], "year_less_than": True}, "_<2010"), ({"year": ["2002", "2010"], "year_range": True}, "_2002-2010"),
+                ({"year": ["2010"], "year_not_equal": True}, "_<>2010")]:
+            export_updates({"CO": co_ec["CO"]}, export_folder=folder, export_filename="yr", concat_updates=False, **kwargs)
+            self.assertTrue(exists(f"yr_CO{suffix}.json"), f"Expected yr_CO{suffix}.json for {kwargs}.")
+
+    # @unittest.skip("")
+    def test_add_remarks_data(self):
+        """ Testing remarks are appended to each update that mentions them, or once per remark part. """
+        remarks = {"part1": "Remark one", "part2": "Remark two"}
+        rows = lambda: pd.DataFrame([
+            {"Change": "Name change (remark part 1).", "Description of Change": "See remark part 2"},
+            {"Change": "Codes changed, remark part 1", "Description of Change": ""},
+            {"Change": "No remarks", "Description of Change": "Nothing; remark part 3."}])
+#1.) every mention gets its remark, every value ends in a full stop, empty values stay empty
+        df = add_remarks_data(rows(), remarks)
+        self.assertEqual(df["Change"].tolist(), ["Name change (remark part 1). (Remark part 1: Remark one).",
+            "Codes changed, remark part 1. (Remark part 1: Remark one).", "No remarks."])
+        self.assertEqual(df["Description of Change"].tolist(), ["See remark part 2. (Remark part 2: Remark two).", "", "Nothing; remark part 3."])
+#2.) add_once_per_part only adds each remark to its first mention
+        df = add_remarks_data(rows(), remarks, add_once_per_part=True)
+        self.assertEqual(df["Change"].tolist(), ["Name change (remark part 1). (Remark part 1: Remark one).", "Codes changed, remark part 1.", "No remarks."])
+#3.) no remarks data leaves the text as is, apart from the full stop
+        df = add_remarks_data(rows(), {})
+        self.assertEqual(df["Change"].tolist(), ["Name change (remark part 1).", "Codes changed, remark part 1.", "No remarks."])
+
+    # @unittest.skip("")
+    def test_manual_updates(self):
+        """ Testing the manual corrections, date sorting, normalising and year filtering of the updates. """
+        obp = lambda code: f"Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:{code}."
+        data = lambda: {
+            "CA": [{"Change": "Codes: CA-NF Newfoundland -> CA-NL Newfoundland and Labrador.", "Description of Change": "", "Date Issued": "2002-05-21", "Source": obp("CA")}],
+            "GN": [{"Change": "Old.", "Description of Change": "Old.", "Date Issued": "2007-12-13", "Source": "Old."}],
+            "AD": [{"Change": "Update A\u2010B.", "Description of Change": "", "Date Issued": "2010-06-30", "Source": obp("FR")},
+                   {"Change": "Second.", "Description of Change": "", "Date Issued": "2020-11-24", "Source": obp("AD")},
+                   {"Change": "First.", "Description of Change": "", "Date Issued": "2002-05-21", "Source": obp("AD")}]}
+#1.) text replaced, update overwritten, sorted newest first, hyphens & OBP country code normalised
+        updates = manual_updates(data(), year=[''])
+        self.assertEqual(updates["CA"][0]["Change"], "Name change: CA-NF Newfoundland -> Newfoundland and Labrador.")
+        self.assertEqual(updates["GN"][0]["Change"], "Updated or new codes listed in the second edition of ISO 3166-2 (details not given).")
+        self.assertEqual(updates["GN"][0]["Source"], "ISO 3166-2:2007 - https://www.iso.org/standard/39718.html.")
+        self.assertEqual([u["Date Issued"] for u in updates["AD"]], ["2020-11-24", "2010-06-30", "2002-05-21"])
+        self.assertEqual(updates["AD"][1]["Change"], "Update A-B.")
+        self.assertEqual(updates["AD"][1]["Source"], obp("AD"))
+#2.) year filters
+        years = lambda **kwargs: [u["Date Issued"][:4] for u in manual_updates(data(), **kwargs)["AD"]]
+        self.assertEqual(years(year=["2010"]), ["2010"])
+        self.assertEqual(years(year=["2010"], year_greater_than=True), ["2020", "2010"])
+        self.assertEqual(years(year=["2010"], year_less_than=True), ["2002"])
+        self.assertEqual(years(year=["2002", "2010"], year_range=True), ["2010", "2002"])
+        self.assertEqual(years(year=["2010"], year_not_equal=True), ["2020", "2002"])
+
+    # @unittest.skip("")
+    def test_merge_update_files(self):
+        """ Testing individually exported update files are merged into one file. """
+        folder = self.test_export_folder
+        for name, content in [("iso3166_updates_AD.json", json.dumps({"AD": []})), ("iso3166_updates_EC.json", json.dumps({"EC": []})),
+                ("iso3166_updates_bad.json", "{not json"), ("other.json", json.dumps({"XX": []}))]:
+            with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
+                f.write(content)
+#1.) only valid iso3166_updates_*.json files are merged
+        merge_update_files(folder)
+        with open(os.path.join(folder, "merged_iso3166_updates.json"), encoding="utf-8") as f:
+            merged = json.load(f)
+        self.assertCountEqual(merged, [{"AD": []}, {"EC": []}])
+#2.) error on a missing folder
+        with self.assertRaises(OSError):
+            merge_update_files(os.path.join(folder, "missing"))
 
     # @unittest.skip("")
     def test_export_to_csv_xml(self):

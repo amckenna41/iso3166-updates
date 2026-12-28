@@ -273,8 +273,8 @@ jobs:
         run: |
           cp /tmp/iso3166-updates-output/iso3166-updates.json iso3166_updates/iso3166-updates.json
           cp /tmp/iso3166-updates-output/iso3166-updates.json tests/test-iso3166-updates.json
-          cp /tmp/iso3166-updates-output/iso3166-updates.csv iso3166-updates.csv
-          cp /tmp/iso3166-updates-output/iso3166-updates.xml iso3166-updates.xml
+          cp /tmp/iso3166-updates-output/iso3166-updates.csv iso3166_updates_export/export_files/iso3166-updates.csv
+          cp /tmp/iso3166-updates-output/iso3166-updates.xml iso3166_updates_export/export_files/iso3166-updates.xml
 
       - name: Prepend changelog entry
         if: steps.compare.outputs.has_changes == 'true'

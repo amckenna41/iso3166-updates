@@ -660,6 +660,75 @@ class ISO3166_Export_Updates_Main_Tests(unittest.TestCase):
         # Remove temporary test directory
         shutil.rmtree(self.test_export_folder)
 
+class ISO3166_Export_Main_Offline_Tests(unittest.TestCase):
+    """ Testing the get_iso3166_updates pipeline with its Wikipedia & ISO scrapers mocked, so it runs offline. """
+    def setUp(self):
+        self.folder = os.path.join("tests", "temp_main_offline_dir")
+        self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)
+        patcher = patch("iso3166_updates_export.main.time.sleep")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        obp = "Online Browsing Platform (OBP) - https://www.iso.org/obp/ui/#iso:code:3166:AD."
+        self.wiki_df = lambda *args, **kwargs: pd.DataFrame([
+            {"Change": "", "Description of Change": "Addition of the parishes.", "Date Issued": "2007-04-17", "Source": "Newsletter I-8."}])
+        self.iso_df = pd.DataFrame([
+            {"Change": "Update List Source (remark part 1).", "Description of Change": "", "Date Issued": "2015-11-27", "Source": obp},
+            {"Change": "Update List Source.", "Description of Change": "", "Date Issued": "2014-11-03", "Source": obp}])
+
+    def run_export(self, **kwargs):
+        options = dict(alpha_codes="AD", export_folder=self.folder, export_csv=False, export_xml=False, verbose=False, save_each_iteration=False)
+        return get_iso3166_updates(**{**options, **kwargs})
+
+    @patch("iso3166_updates_export.main.get_updates_df_selenium")
+    @patch("iso3166_updates_export.main.get_updates_df_wiki")
+    @patch("iso3166_updates_export.main.create_driver")
+    def test_get_iso3166_updates_offline(self, create_driver, wiki, selenium):
+        """ Testing the merged, sorted & exported updates for each scraper outcome. """
+        wiki.side_effect = self.wiki_df
+        selenium.return_value = (self.iso_df.copy(), {"part1": "Remark one"})
+        driver = create_driver.return_value
+#1.) Wikipedia & ISO updates merged newest first, empty Change filled from the description, remarks added, JSON exported & driver closed
+        updates = self.run_export(include_remarks_data=True, save_each_iteration=True, verbose=True)
+        self.assertEqual([u["Date Issued"] for u in updates["AD"]], ["2015-11-27", "2014-11-03", "2007-04-17"])
+        self.assertEqual(updates["AD"][0]["Change"], "Update List Source (remark part 1). (Remark part 1: Remark one).")
+        self.assertEqual(updates["AD"][2]["Change"], "Addition of the parishes.")
+        self.assertEqual(updates["AD"][2]["Description of Change"], "")
+        self.assertTrue(os.path.isfile(os.path.join(self.folder, "iso3166-updates_AD.json")))
+        driver.quit.assert_called()
+#2.) year filter
+        selenium.return_value = (self.iso_df.copy(), {})
+        updates = self.run_export(year="2014")
+        self.assertEqual([u["Date Issued"] for u in updates["AD"]], ["2014-11-03"])
+#3.) ISO blocked: Selenium turned off & the driver closed, the ISO snapshot used instead
+        selenium.reset_mock()
+        driver.reset_mock()
+        selenium.side_effect = ISOWebsiteBlockedError("bot check")
+        updates = self.run_export(alpha_codes="AD,EC")
+        self.assertEqual(selenium.call_count, 1, "Expected Selenium not to be retried once blocked.")
+        driver.quit.assert_called_once()
+        self.assertIn("2015-11-27", [u["Date Issued"] for u in updates["AD"]])
+        self.assertTrue(updates["EC"], "Expected EC's updates from the ISO snapshot.")
+#4.) ISO errors are retried once, then the snapshot is used
+        selenium.reset_mock()
+        selenium.side_effect = RuntimeError("timeout")
+        updates = self.run_export()
+        self.assertEqual(selenium.call_count, 2)
+        self.assertIn("2015-11-27", [u["Date Issued"] for u in updates["AD"]])
+#5.) no Chrome & a Wikipedia error: the ISO snapshot alone is exported
+        create_driver.side_effect = RuntimeError("no chrome")
+        wiki.side_effect = RuntimeError("wiki down")
+        selenium.reset_mock()
+        updates = self.run_export()
+        selenium.assert_not_called()
+        self.assertEqual([u["Date Issued"] for u in updates["AD"]], ["2015-11-27", "2014-11-03"])
+#6.) with both sources off, Wikipedia is used anyway
+        wiki.side_effect = self.wiki_df
+        updates = self.run_export(use_wiki=False, use_selenium=False)
+        self.assertIn("2007-04-17", [u["Date Issued"] for u in updates["AD"]])
+#7.) alpha codes must be a string
+        with self.assertRaises(TypeError):
+            self.run_export(alpha_codes=["AD"])
+
 if __name__ == '__main__':
     #run all unit tests
     unittest.main(verbosity=2)
