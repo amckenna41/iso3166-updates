@@ -34,19 +34,19 @@ jobs:
             os: [ubuntu-latest, macos-latest]
             python-version: ["3.10", "3.11", "3.12"]   #testing on multiple python versions
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: Cache pip dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements*.txt', 'pyproject.toml') }}
         restore-keys: |
           ${{ runner.os }}-pip-
     - name: Set up Python ${{ matrix.python-version }} #checkout repo
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: ${{ matrix.python-version }} #install python version
-    - uses: nanasess/setup-chromedriver@v3
+    - uses: nanasess/setup-chromedriver@7e553dedcb968f1fde07d1566c39f3f97ea60b5b # v3.1.0
 
     #install all required modules and dependencies using pip and requirements.txt file
     - name: Install dependencies
@@ -74,7 +74,7 @@ jobs:
 
     #upload coverage report to Codecov
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v7
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: coverage.xml
@@ -91,16 +91,16 @@ jobs:
             os: [ubuntu-latest]
             python-version: ["3.10"]   #testing on multiple python versions
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: Cache pip dependencies
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements*.txt', 'pyproject.toml') }}
         restore-keys: |
           ${{ runner.os }}-pip-
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -128,7 +128,7 @@ jobs:
 
     #upload test artifacts to workflow
     - name: Upload Test Artifacts
-      uses: actions/upload-artifact@v7.0.2
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: test_artifacts
         path: |
@@ -145,7 +145,7 @@ jobs:
     steps:
       #checkout repo
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       #install all required modules and dependencies using pip installation
       - name: Install dependencies
@@ -169,7 +169,7 @@ jobs:
       
       #upload artifacts to repo
       - name: Upload flake8 Artifact
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flake8_artifact
           path: flake8_artifacts/flake8_output.txt
@@ -185,7 +185,7 @@ jobs:
     steps:
       #Checkout repo
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       #Install dependencies
       - name: Install dependencies
@@ -204,7 +204,7 @@ jobs:
           
       #Upload coverage report as an artifact
       - name: Upload Coverage Report Artifact
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-report
           path: coverage.xml
@@ -212,8 +212,8 @@ jobs:
 
       #Upload coverage report to Codecov
       - name: Upload Coverage to Codecov
-        # uses: actions/checkout@v7
-        uses: codecov/codecov-action@v7
+        # uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:

@@ -31,10 +31,10 @@ jobs:
         last_release=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
         if [ -z "$last_release" ]; then
           echo "No release tag found, deploying"; changed=true
-        elif git diff --quiet "$last_release" HEAD -- iso3166_updates pyproject.toml; then
+        elif git diff --quiet "$last_release" HEAD -- iso3166_updates pyproject.toml ':(exclude)iso3166_updates/*.md'; then
           echo "Package unchanged since $last_release, not deploying"; changed=false
         else
-          echo "Package changed since $last_release:"; git diff --stat "$last_release" HEAD -- iso3166_updates pyproject.toml; changed=true
+          echo "Package changed since $last_release:"; git diff --stat "$last_release" HEAD -- iso3166_updates pyproject.toml ':(exclude)iso3166_updates/*.md'; changed=true
         fi
         echo "changed=$changed" >> "$GITHUB_OUTPUT"
 

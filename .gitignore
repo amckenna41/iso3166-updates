@@ -183,3 +183,15 @@ skills-lock.json
 test-selenium/
 
 /audit
+# Secrets and credentials
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.pypirc
+*credentials*.json
+*service-account*.json
+*service_account*.json
+*-sa-key*.json
+gcp-key*.json
